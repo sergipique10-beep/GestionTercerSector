@@ -6,9 +6,15 @@ Maqueta de trabajo del rediseño de gestiontercersector.org. No es la web en pro
 |---|---|
 | Home con el hero «El árbol de circuitos» | `index.html` |
 | Índice de Servicios | `servicios.html` |
+| Ficha de servicio (ejemplo: Laboral) | `servicio-laboral.html` |
+| Club Gestión | `club-gestion.html` |
+| Ficha de programa (ejemplo: Laboratorio Digital) | `programa-laboratorio-digital.html` |
+| Recursos | `recursos.html` |
+| Contacta | `contacta.html` |
+| Conócenos | `conocenos.html` |
 | Esquema de arquitectura de la información | `arquitectura.html` |
 
-`js/dc-lite.js` es un motor mínimo que rellena las plantillas de las maquetas (huecos `{{ }}`, repeticiones y estados). No hace falta instalar nada ni compilar.
+Las páginas interiores comparten `css/base.css`, `css/pie.css` y `js/gts.js`. La home usa `js/dc-lite.js`, un motor mínimo que rellena las plantillas de las maquetas (huecos `{{ }}`, repeticiones y estados). No hace falta instalar nada ni compilar.
 
 ## Verla en local
 

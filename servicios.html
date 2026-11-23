@@ -3,143 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestión Tercer Sector · Maqueta de Servicios</title>
-<meta name="description" content="Maqueta del índice de servicios de gestiontercersector.org">
+<title>Servicios · Gestión Tercer Sector</title>
+<meta name="description" content="Servicios de gestión, digitalización, ayudas y formación para entidades del tercer sector.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#f1f5ee}
-a{color:#12261a}a:hover{color:#b4098f}
-.w{max-width:1280px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 24px;font:600 15px/1 'Archivo',sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.btn:hover{transform:translateY(-2px)}
-.b-lima{background:#c4f21d;color:#12261a}.b-osc{background:#12261a;color:#f1f5ee}.b-lin{box-shadow:inset 0 0 0 1.5px currentColor;background:transparent}
-.nav a{color:#f1f5ee;text-decoration:none;font:500 14px 'Archivo',sans-serif;opacity:.86}
-.nav a:hover{opacity:1;color:#c4f21d}
-.filt{border:1px solid #dfe3d6;background:#fff;border-radius:999px;padding:12px 18px;font:600 14px 'Archivo',sans-serif;color:#12261a;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.filt:hover{border-color:#12261a}
-.filt.on{background:#12261a;color:#f1f5ee;border-color:#12261a}
-.grp{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;padding:48px 0;border-top:1px solid #dfe3d6;animation:inn .7s cubic-bezier(.16,1,.3,1) both}
-@keyframes inn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.svc{position:relative;display:flex;flex-direction:column;gap:10px;min-height:190px;padding:26px;border-radius:26px;background:#fff;border:1px solid #dfe3d6;text-decoration:none;color:#12261a;overflow:hidden;transition:background .45s,color .45s,transform .5s cubic-bezier(.16,1,.3,1)}
-.svc:hover{background:#12261a;color:#f1f5ee;transform:translateY(-6px)}
-.svc:hover .svc-sub{color:#c3cdc5}
-.svc:hover .svc-go{background:#c4f21d;transform:rotate(-45deg)}
-.svc::after{content:'';position:absolute;right:-60px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(196,242,29,.35),rgba(196,242,29,0) 70%);opacity:0;transition:opacity .5s}
-.svc:hover::after{opacity:1}
-.svc-sub{font-size:14px;line-height:1.5;color:#4d5f53;transition:color .45s}
-.svc-go{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;background:#f1f5ee;color:#12261a;display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s}
-.tag{display:inline-flex;align-self:flex-start;border-radius:999px;padding:5px 10px;font:600 11px 'Archivo',sans-serif;background:#e6f7b0;color:#2b3a06}
-.matrix{position:absolute;inset:0;background-image:linear-gradient(rgba(196,242,29,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(196,242,29,.10) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 70%);animation:mx 14s linear infinite}
-@keyframes mx{to{background-position:44px 44px}}
-.tex{position:absolute;inset:-6%;background:url(img/verde.jpg) 60% 30%/cover;animation:kb 38s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate3d(-2%,1.5%,0)}}
-.node{position:absolute;width:8px;height:8px;border-radius:50%;background:#c4f21d;box-shadow:0 0 0 0 rgba(196,242,29,.6);animation:ping 2.4s ease-out infinite}
-@keyframes ping{to{box-shadow:0 0 0 22px rgba(196,242,29,0)}}
-@media (max-width:900px){.grp{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.nav{display:none !important}}
-@media (prefers-reduced-motion:reduce){.grp,.matrix,.node,.tex{animation:none}}
-</style>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pie.css">
 </head>
 <body>
-<!-- Maqueta navegable · Gestión Tercer Sector (Sergi Pique - 2026-11-23) -->
-<div id="app"></div>
-<template id="tpl">
-<div style="font-family:'Archivo',system-ui,sans-serif;color:#12261a;background:#f1f5ee">
-<section style="position:relative;background:linear-gradient(170deg,#08110c 0%,#12261a 70%);color:#f1f5ee;padding-bottom:90px;overflow:hidden">
+<!-- Maqueta navegable · Servicios (Sergi Pique - 2026-11-23) -->
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="hubbar"><div class="w"><a href="#">Fundación Conecta+</a><span class="me">Gestión Tercer Sector</span><a href="#">Conecta IA</a><a href="#">Voluntariado.net</a><a class="usr" href="#">Área de usuario</a></div></div>
+<header class="ph">
 <div class="matrix" aria-hidden="true"></div>
-<span class="node" aria-hidden="true" style="left:72%;top:38%"></span><span class="node" aria-hidden="true" style="left:84%;top:58%;animation-delay:.8s;background:#e048be"></span><span class="node" aria-hidden="true" style="left:63%;top:66%;animation-delay:1.6s"></span>
-<div class="w" style="position:relative;display:flex;align-items:center;gap:32px;padding-top:26px;padding-bottom:22px;flex-wrap:wrap">
-<a href="index.html" style="font:700 19px 'Archivo',sans-serif;color:#f1f5ee;text-decoration:none">gestión<span style="color:#c4f21d">tercer</span>sector</a>
-<nav class="nav" aria-label="Principal" style="display:flex;gap:26px;margin-left:auto"><a href="servicios.html" style="color:#c4f21d;opacity:1">Servicios</a><a href="index.html#club">Club Gestión</a><a href="index.html#programas">Programas</a><a href="index.html#actualidad">Recursos</a><a href="index.html#contacto">Conócenos</a></nav>
-<a class="btn b-lima" href="#caso" style="padding:13px 20px;font-size:14px">Pide una propuesta →</a>
+<span class="node" aria-hidden="true" style="left:72%;top:38%"></span><span class="node m" aria-hidden="true" style="left:84%;top:58%"></span><span class="node" aria-hidden="true" style="left:63%;top:70%;animation-delay:1.6s"></span>
+<div class="hd"><div class="w">
+<a class="logo" href="index.html">gestión<span>tercer</span>sector</a>
+<nav class="nav" aria-label="Principal"><a href="servicios.html" aria-current="page">Servicios</a><a href="club-gestion.html">Club Gestión</a><a href="programa-laboratorio-digital.html">Programas</a><a href="recursos.html">Recursos</a><a href="conocenos.html">Conócenos</a></nav>
+<a class="ic" href="recursos.html#buscar" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></a>
+<details class="mnav"><summary class="ic" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav aria-label="Principal (móvil)"><a href="servicios.html">Servicios</a><a href="club-gestion.html">Club Gestión</a><a href="programa-laboratorio-digital.html">Programas</a><a href="recursos.html">Recursos</a><a href="conocenos.html">Conócenos</a></nav></details>
+<a class="btn b-lima" href="contacta.html" style="min-height:44px;padding:0 20px;font-size:14px">Pide una propuesta →</a>
+</div></div>
+<div class="w ph-body solo">
+<div><nav aria-label="Migas de pan"><p class="crumb"><a href="index.html">Inicio</a> <span>/</span> <span aria-current="page">Servicios</span></p></nav>
+<h1 class="h1">Todo lo que tu entidad <em>necesita para funcionar.</em></h1>
+<p class="lead">Gestión, digitalización, ayudas y formación para entidades del tercer sector. Elige por lo que necesitas, no por cómo se llama el área por dentro.</p>
 </div>
-<div class="w" style="position:relative;padding-top:110px">
-<p class="mono" style="margin:0 0 22px;font-size:13px;color:#c4f21d">Inicio / Servicios</p>
-<h1 style="margin:0;max-width:900px;font:400 clamp(56px,7vw,104px)/.92 'Instrument Serif',serif">Todo lo que tu entidad <em style="color:#c4f21d">necesita para funcionar.</em></h1>
-<p style="margin:26px 0 0;max-width:600px;font-size:18px;line-height:1.55;color:#c9d4cc">Elige por necesidad. Si sois del Club Gestión, tenéis hasta un 20 % de descuento.</p>
-</div>
-</section>
 
-<section style="position:sticky;top:0;z-index:5;background:rgba(241,245,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #dfe3d6">
-<div class="w" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px" role="group" aria-label="Filtrar servicios por necesidad">
-<sc-for list="{{ filters }}" as="f" hint-placeholder-count="6"><button type="button" class="{{ f.cls }}" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }}</button></sc-for>
 </div>
-</section>
+</header>
+<main id="main">
+<section style="position:sticky;top:0;z-index:5;background:rgba(241,245,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)"><div class="w chips" style="padding-top:16px;padding-bottom:16px" role="group" aria-label="Filtrar servicios por necesidad" data-filters="#grupos"><button type="button" class="chip" data-filter="todos" aria-pressed="true">Todos</button><button type="button" class="chip" data-filter="digitalizacion" aria-pressed="false">Digitalización</button><button type="button" class="chip" data-filter="ayudas" aria-pressed="false">Ayudas</button><button type="button" class="chip" data-filter="gestion" aria-pressed="false">Gestión de la entidad</button><button type="button" class="chip" data-filter="formacion" aria-pressed="false">Formación</button><button type="button" class="chip" data-filter="administraciones" aria-pressed="false">Administraciones</button></div></section>
+<section style="padding:20px 0 80px"><div class="w" id="grupos"><div class="side rv" data-cat="digitalizacion" id="digitalizacion" style="padding:48px 0;border-top:1px solid var(--line)"><div><p class="eb">01</p><h2 class="h2" style="font-size:46px">Digitalización</h2><p class="p" style="margin-top:12px;font-size:15px">Lo que más piden las entidades: que la tecnología trabaje para vosotras.</p></div><div class="g3"><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><span class="pill" style="align-self:flex-start">Destacado</span><h3 style="padding-right:44px">Transformación digital</h3><p>Webs, ciberseguridad, sistemas, e-learning, mentoría de software y equipamiento.</p></a><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Soporte informático</h3><p>Mantenimiento y seguridad, proyectos TIC y gestión de socios.</p></a><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><span class="pill" style="align-self:flex-start">Punto de partida</span><h3 style="padding-right:44px">Autodiagnóstico digital</h3><p>Mide la madurez digital de tu entidad y descubre por dónde empezar.</p></a></div></div><div class="side rv" data-cat="ayudas" id="ayudas" style="padding:48px 0;border-top:1px solid var(--line)"><div><p class="eb">02</p><h2 class="h2" style="font-size:46px">Ayudas</h2><p class="p" style="margin-top:12px;font-size:15px">Financiación para digitalizaros.</p></div><div class="g3"><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Kit Digital</h3><p>Web, oficina virtual, redes, comunicaciones seguras y más.</p></a><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Kit Consulting</h3><p>Asesoramiento en IA, datos, procesos, ciberseguridad o 360.</p></a></div></div><div class="side rv" data-cat="gestion" id="gestion" style="padding:48px 0;border-top:1px solid var(--line)"><div><p class="eb">03</p><h2 class="h2" style="font-size:46px">Gestión de la entidad</h2><p class="p" style="margin-top:12px;font-size:15px">El día a día legal, laboral y económico, resuelto.</p></div><div class="g3"><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Jurídico</h3><p>Trámites con la administración y consultoría.</p></a><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Laboral</h3><p>Contratos, nóminas, asistencia laboral y trámites.</p></a><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Económico y fiscal</h3><p>Contabilidad y fiscalidad.</p></a><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Seguros</h3><p>Asegura la actividad de tu entidad.</p></a><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Gestión integral</h3><p>Todo lo anterior con un solo equipo de referencia.</p></a></div></div><div class="side rv" data-cat="formacion" id="formacion" style="padding:48px 0;border-top:1px solid var(--line)"><div><p class="eb">04</p><h2 class="h2" style="font-size:46px">Formación</h2><p class="p" style="margin-top:12px;font-size:15px">Para equipos y juntas.</p></div><div class="g3"><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Formación</h3><p>Cursos para equipos y juntas directivas.</p></a><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Igualdad de género</h3><p>Planes y formación en igualdad.</p></a></div></div><div class="side rv" data-cat="administraciones" id="administraciones" style="padding:48px 0;border-top:1px solid var(--line)"><div><p class="eb">05</p><h2 class="h2" style="font-size:46px">Administraciones</h2><p class="p" style="margin-top:12px;font-size:15px">Para ayuntamientos.</p></div><div class="g3"><a class="card" href="servicio-laboral.html" style="min-height:190px"><span class="go" aria-hidden="true">→</span><h3 style="padding-right:44px">Asesorías municipales</h3><p>Asesoramiento a entidades y colectivos de tu municipio.</p></a></div></div></div></section>
+<section class="sec mag"><div class="w head" style="margin:0"><div style="flex:1 1 520px"><p class="eb">¿No sabes por dónde empezar?</p><h2 class="h2">Mide la madurez digital de tu entidad.</h2></div><a class="btn b-lima" href="#">Haz el autodiagnóstico</a></div></section>
+<section class="sec dark"><div class="w"><div class="head rv" style="margin:0"><div style="flex:1 1 520px"><p class="eb">Club Gestión</p><h2 class="h2">Socias del Club: <em>hasta un 20 % de descuento</em> en los servicios.</h2></div><a class="btn b-lima" href="club-gestion.html">Conoce el Club</a></div></div></section>
+<section class="sec " id="caso"><div class="w"><div class="split"><div class="rv"><p class="eb">Cuéntanos tu caso</p><h2 class="h2">En dos líneas, <em>te decimos qué servicio encaja.</em></h2><p class="p" style="margin-top:14px">Te respondemos en un día laborable.</p></div><div class="rv"><form class="form" onsubmit="return false"><label>Entidad<input type="text" autocomplete="organization"></label><label>Correo<input type="email" autocomplete="email"></label><label class="full">¿Qué necesitáis?<textarea rows="4"></textarea></label><label class="ck full"><input type="checkbox" required> Acepto la política de privacidad</label><button type="submit" class="btn b-lima">Enviar</button></form></div></div></div></section>
 
-<section style="padding:20px 0 80px">
-<div class="w">
-<sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
-<div class="grp" key="{{ g.key }}">
-<div><p class="mono" style="margin:0 0 12px;font-size:13px;color:#b4098f">{{ g.n }}</p><h2 style="margin:0;font:400 46px/1 'Instrument Serif',serif">{{ g.name }}</h2><p style="margin:14px 0 0;font-size:15px;line-height:1.55;color:#4d5f53">{{ g.desc }}</p></div>
-<div class="cards">
-<sc-for list="{{ g.items }}" as="s" hint-placeholder-count="3">
-<a class="svc" href="servicios.html"><span class="svc-go" aria-hidden="true">→</span><sc-if value="{{ s.tag }}" hint-placeholder-val="{{ false }}"><span class="tag">{{ s.tag }}</span></sc-if><strong style="font:400 30px/1.02 'Instrument Serif',serif;padding-right:44px">{{ s.t }}</strong><span class="svc-sub">{{ s.d }}</span></a>
-</sc-for>
+</main>
+<footer id="pie" class="fx" aria-label="Contacto y pie de página">
+<div class="w" style="flex:0 0 auto;width:100%">
+<div class="fx-row fx-status">
+<a href="index.html" style="text-decoration:none;color:#f1f5ee" aria-label="Gestión Tercer Sector, inicio"><svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="none" stroke="#c4f21d" stroke-width="1.5"></rect><circle cx="11" cy="12" r="3" fill="#c4f21d"></circle><circle cx="23" cy="12" r="3" fill="#e048be"></circle><circle cx="17" cy="23" r="3" fill="#f1f5ee"></circle></svg><span style="font:700 16px 'Archivo',sans-serif">gestión<span style="color:#c4f21d">tercer</span>sector</span></a>
+<span><span class="fx-dot" data-fx="dot" aria-hidden="true"></span><span style="color:#f1f5ee" data-fx="state">Abierto ahora</span><span data-fx="next">· hasta las 18:00</span></span>
+<span class="fx-mono">Madrid · <time style="color:#f1f5ee" data-fx="clock">--:--:--</time></span>
+</div>
+<div class="fx-row fx-cta">
+<div class="fx-cta-l">
+<h2 class="fx-h">¿Hablamos de<br>tu <em>entidad</em>?</h2>
+<p class="fx-lead">Somos una entidad y solo trabajamos con entidades.</p>
+</div>
+<div class="fx-cta-r">
+<a class="fx-act prim" href="contacta.html"><b>Pide una propuesta <span class="fx-arr" aria-hidden="true">↗</span></b></a>
+<button type="button" class="fx-act" data-fx="copy" aria-label="Copiar el correo info@gestiontercersector.org"><span class="fx-mono" data-fx="hint">Clic para copiar</span><b style="font-size:24px">info@gestiontercersector.org <small aria-live="polite" data-fx="done">⧉</small></b></button>
 </div>
 </div>
-</sc-for>
+<svg class="fx-bus" viewBox="0 0 1280 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 H1280" vector-effect="non-scaling-stroke"></path><path class="t1" d="M10 18 V34" vector-effect="non-scaling-stroke"></path><path class="t2" d="M347 18 V34" vector-effect="non-scaling-stroke"></path><path class="t3" d="M667 18 V34" vector-effect="non-scaling-stroke"></path><path class="t4" d="M987 18 V34" vector-effect="non-scaling-stroke"></path><path class="pulse" d="M0 18 H1280" vector-effect="non-scaling-stroke"></path><path class="pulse b" d="M0 18 H1280" vector-effect="non-scaling-stroke"></path><rect class="n1" x="4" y="12" width="12" height="12"></rect><rect class="n2" x="341" y="12" width="12" height="12"></rect><rect class="n3" x="661" y="12" width="12" height="12"></rect><rect class="n4" x="981" y="12" width="12" height="12"></rect></svg>
+<div class="fx-row fx-sedes"><a class="fx-sede s1" href="tel:+34951255260"><strong>Málaga</strong><span class="tel">951 255 260</span></a><a class="fx-sede s2" href="tel:+34934745546"><strong>El Prat de Llobregat</strong><span class="tel">93 474 55 46</span></a><a class="fx-sede s3" href="tel:+34986201871"><strong>Vigo</strong><span class="tel">986 20 18 71</span></a><a class="fx-sede s4" href="tel:+34911681686"><strong>Madrid</strong><span class="tel">91 168 168 6</span></a></div>
+<div class="fx-row fx-nav">
+<nav aria-label="Servicios"><h4>Servicios</h4><a href="servicios.html">Digitalización</a><a href="servicios.html">Ayudas</a><a href="servicios.html">Gestión</a><a href="servicios.html">Formación</a></nav>
+<nav aria-label="Gestión Tercer Sector"><h4>Gestión Tercer Sector</h4><a href="club-gestion.html">Club Gestión</a><a href="programa-laboratorio-digital.html">Programas</a><a href="recursos.html">Recursos</a><a href="conocenos.html">Conócenos</a></nav>
+<nav aria-label="Ecosistema Conecta+"><h4>Ecosistema</h4><a href="#">Fundación Conecta+</a><a href="#">Conecta IA</a><a href="#">Voluntariado.net</a></nav>
+<div><h4>Horario</h4><p class="fx-hr">L–J · 9–18 h<br>V · 9–15 h</p><span class="fx-soc"><a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"></circle></svg></a><a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg></a><a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z" fill="currentColor"></path></svg></a><a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"></path></svg></a><a href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></a></span></div>
 </div>
-</section>
-
-<section style="position:relative;background:#b4098f;color:#fff;padding:96px 0;overflow:hidden">
-<div class="w" style="display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:center">
-<div style="flex:1 1 520px"><p class="mono" style="margin:0 0 12px;font-size:13px;color:#f6dcef">¿No sabes por dónde empezar?</p><h2 style="margin:0;font:400 clamp(40px,4.6vw,64px)/1 'Instrument Serif',serif">Mide la madurez digital de tu entidad.</h2></div>
-<a class="btn b-lima" href="servicios.html">Haz el autodiagnóstico</a>
+<div class="fx-legal"><span>© 2026 Fundación Conecta+</span><span class="fx-ll"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Accesibilidad</a><a href="#">Transparencia</a></span></div>
 </div>
-</section>
-
-<section id="caso" style="background:#12261a;color:#f1f5ee;padding:100px 0;border-radius:0 0 56px 56px">
-<div class="w" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;justify-content:space-between">
-<div style="flex:1 1 420px"><h2 style="margin:0;font:400 clamp(44px,5vw,72px)/.98 'Instrument Serif',serif">Cuéntanos tu caso <em style="color:#c4f21d">en dos líneas.</em></h2><p style="margin:16px 0 0;color:#c9d4cc">Te decimos qué servicio encaja.</p></div>
-<form style="flex:1 1 440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-<label style="display:flex;flex-direction:column;gap:6px;font:600 13px 'Archivo',sans-serif">Entidad<input type="text" style="border:0;border-radius:14px;padding:14px 16px;font:400 15px 'Archivo',sans-serif"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font:600 13px 'Archivo',sans-serif">Correo<input type="email" style="border:0;border-radius:14px;padding:14px 16px;font:400 15px 'Archivo',sans-serif"></label>
-<label style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font:600 13px 'Archivo',sans-serif">¿Qué necesitáis?<textarea rows="3" style="border:0;border-radius:14px;padding:14px 16px;font:400 15px 'Archivo',sans-serif"></textarea></label>
-<button type="button" class="btn b-lima" style="grid-column:1/-1;justify-content:center">Enviar</button>
-</form>
-</div>
-</section>
-</div>
-</template>
+<div class="fx-wm"><svg class="fx-word" viewBox="0 0 1440 176" aria-hidden="true"><defs><clipPath id="fxclip"><circle id="fxlens-c" cx="-400" cy="-400" r="190"></circle></clipPath></defs><text class="base" x="0" y="150" textLength="1440" lengthAdjust="spacingAndGlyphs">gestióntercersector</text><text class="lit" x="0" y="150" textLength="1440" lengthAdjust="spacingAndGlyphs" clip-path="url(#fxclip)">gestióntercersector</text></svg></div>
+</footer>
 <a href="arquitectura.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#12261a;color:#c4f21d;font:600 13px Archivo,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)">Maqueta · ver arquitectura</a>
-<script src="js/dc-lite.js"></script>
-<script>
-class Component extends DCLogic {
-constructor(p) { super(p); this.state = { f: 'Todos' }; }
-renderVals() {
-const G = [
-{ key: 'dig', n: '01', name: 'Digitalización', desc: 'Lo que más piden las entidades: que la tecnología trabaje para vosotras.', items: [
-{ t: 'Transformación digital', d: 'Webs, ciberseguridad, sistemas, e-learning, mentoría de software y equipamiento.', tag: 'Destacado' },
-{ t: 'Soporte informático', d: 'Mantenimiento y seguridad, proyectos TIC y gestión de socios.', tag: '' },
-{ t: 'Autodiagnóstico digital', d: 'Mide la madurez digital de tu entidad y descubre por dónde empezar.', tag: 'Punto de partida' } ] },
-{ key: 'ayu', n: '02', name: 'Ayudas', desc: 'Financiación para digitalizaros.', items: [
-{ t: 'Kit Digital', d: 'Web, oficina virtual, redes, comunicaciones seguras y más.', tag: '' },
-{ t: 'Kit Consulting', d: 'Asesoramiento en IA, datos, procesos, ciberseguridad o 360.', tag: '' } ] },
-{ key: 'ges', n: '03', name: 'Gestión de la entidad', desc: 'El día a día legal, laboral y económico, resuelto.', items: [
-{ t: 'Jurídico', d: 'Trámites con la administración y consultoría.', tag: '' },
-{ t: 'Laboral', d: 'Contratos, nóminas, asistencia laboral y trámites.', tag: '' },
-{ t: 'Económico y fiscal', d: 'Contabilidad y fiscalidad.', tag: '' },
-{ t: 'Seguros', d: 'Asegura la actividad de tu entidad.', tag: '' },
-{ t: 'Gestión integral', d: 'Todo lo anterior con un solo equipo de referencia.', tag: '' } ] },
-{ key: 'for', n: '04', name: 'Formación', desc: 'Para equipos y juntas.', items: [
-{ t: 'Formación', d: 'Cursos para equipos y juntas directivas.', tag: '' },
-{ t: 'Igualdad de género', d: 'Planes y formación en igualdad.', tag: '' } ] },
-{ key: 'adm', n: '05', name: 'Administraciones', desc: 'Para ayuntamientos.', items: [
-{ t: 'Asesorías municipales', d: 'Asesoramiento a entidades y colectivos de tu municipio.', tag: '' } ] }
-];
-const labels = ['Todos', 'Digitalización', 'Ayudas', 'Gestión de la entidad', 'Formación', 'Administraciones'];
-const f = this.state.f;
-return {
-filters: labels.map((l) => ({ label: l, on: l === f ? 'true' : 'false', cls: l === f ? 'filt on' : 'filt', pick: () => this.setState({ f: l }) })),
-groups: G.filter((g) => f === 'Todos' || g.name === f)
-};
-}
-}
-DCLite.mount(document.getElementById('app'), document.getElementById('tpl'), Component, {});
-</script>
+<script src="js/gts.js"></script>
 </body>
 </html>
