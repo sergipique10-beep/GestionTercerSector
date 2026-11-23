@@ -174,3 +174,34 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .home .nl .b-lima{background:#0D0A0D;color:#fff}
 .home .nl .b-lima:hover{background:#1D141B}
 .sec.mag{background:var(--magsolid)}
+
+/* Más fondos para contrastar secciones: foto en duotono, ciruela con rejilla y malla de luz (Sergi Pique - 2026-11-23) */
+.home .st,.home .hm-prog,.home #entidades,.sec.tex,.sec.dark{position:relative;isolation:isolate;overflow:hidden}
+
+/* 1 · Foto en duotono magenta: cifras de la home y bloques .dark de las páginas */
+.home .st,.sec.dark{background:#0D0A0D !important}
+.home .st::before,.sec.dark::before{content:"";position:absolute;inset:0;z-index:-2;background:url(../img/fotos/contacta.webp) center 40%/cover;filter:grayscale(1) contrast(1.15) brightness(.55)}
+.home .st::after,.sec.dark::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,rgba(206,11,165,.78) 0%,rgba(80,6,66,.86) 45%,rgba(13,10,13,.92) 100%);mix-blend-mode:multiply}
+.home .st-g>div{border-color:rgba(255,255,255,.14)}
+.home .st-l{color:rgba(248,241,246,.82)}
+.home .st-n sup{color:#C4F21D}
+
+/* 2 · Ciruela con rejilla fina: programas y bloques .tex */
+.home .hm-prog,.sec.tex{background:linear-gradient(160deg,#2A1226 0%,#160B15 55%,#0D0A0D 100%) !important}
+.home .hm-prog::before,.sec.tex::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(242,194,233,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(242,194,233,.06) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 20% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 20% 0%,#000 0%,transparent 70%);opacity:1;animation:none}
+.sec.tex::after{display:none}
+
+/* 3 · Malla de luz que se mueve despacio: con quién trabajamos */
+.home #entidades{background:#0D0A0D !important}
+.home #entidades::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(30% 35% at 25% 30%,rgba(206,11,165,.38),transparent 70%),radial-gradient(25% 30% at 78% 70%,rgba(196,242,29,.12),transparent 70%),radial-gradient(35% 40% at 70% 20%,rgba(165,8,138,.3),transparent 70%);filter:blur(30px);animation:malla 24s ease-in-out infinite alternate}
+@keyframes malla{to{transform:translate3d(4%,-3%,0) rotate(6deg) scale(1.05)}}
+.home #entidades .orbit .core{background:rgba(33,24,33,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){.home #entidades::before{animation:none}}
+
+/* Color secundario claro: hueso cálido y gris piedra para alternar (Sergi Pique - 2026-11-23) */
+:root{--hueso:#EEEAE2;--piedra:#E2DED6}
+.sec.white,.home .mi,.home .hm-need,.home .hm-sedes{background:var(--hueso) !important}
+.home .hm-news,.home .club-mini{background:var(--piedra) !important}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes){--line:rgba(29,20,27,.14);--soft:rgba(29,20,27,.7)}
+.home .mi-bg::after{background:linear-gradient(225deg,rgba(242,194,233,.55) 0%,rgba(238,234,226,.92) 30%,rgba(238,234,226,.92) 67%,rgba(206,11,165,.18) 100%)}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .card,.home .cm{background:#F7F4EE}

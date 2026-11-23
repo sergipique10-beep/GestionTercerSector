@@ -23,3 +23,19 @@ svc-asesorias.webp | https://unsplash.com/photos/1764606469908-68c80ac1660e
 svc-formacion.webp | https://unsplash.com/photos/1664382953481-141e97ad9825
 svc-igualdad.webp | https://unsplash.com/photos/1573165706511-3ffde6ef1fe3
 svc-informatico.webp | https://unsplash.com/photos/1721333089073-215a56fd710c
+
+# Heroes de servicios (Sergi Pique - 2026-11-23)
+svc-transformacion.webp  https://unsplash.com/photos/1690378820474-b468b8ee64d3
+svc-informatico.webp  https://unsplash.com/photos/1654687790317-e0edff2e8196
+svc-autodiagnostico.webp  https://unsplash.com/photos/1573878741117-1653384427db
+svc-kit-digital.webp  https://unsplash.com/photos/1715635845938-606c98ce19df
+svc-kit-consulting.webp  https://unsplash.com/photos/1758873269013-d914addd5d3b
+svc-juridico.webp  https://unsplash.com/photos/1758519290233-a03c1d17ecc9
+svc-laboral.webp  https://unsplash.com/photos/1698047682091-782b1e5c6536
+svc-economico.webp  https://unsplash.com/photos/1562564055-71e051d33c19
+svc-seguros.webp  https://unsplash.com/photos/1600427652630-f97cc4db10cd
+svc-integral.webp  https://unsplash.com/photos/1719859798676-ffc2199870fc
+svc-formacion.webp  https://unsplash.com/photos/1758270704262-ecc82b23dc37
+svc-igualdad.webp  https://unsplash.com/photos/1590650046871-92c887180603
+svc-asesorias.webp  https://unsplash.com/photos/1725208179317-c5e56702816a
+hero-servicios.webp  = svc-transformacion.webp

@@ -339,3 +339,6 @@
   var rt;
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { build(); start(); }, 200); });
 })();
+
+/* Hero de página: zoom lento de entrada de la foto de fondo (Sergi Pique - 2026-11-23) */
+(function () { var h = document.querySelector('.phx'); if (h) { requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add('in'); }); }); } })();
