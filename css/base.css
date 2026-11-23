@@ -26,22 +26,12 @@ img{max-width:100%;display:block}
 .hubbar .me{color:var(--lime)}
 .hubbar .usr{margin-left:auto}
 .hd{position:relative;z-index:3}
-.hd .w{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.hd .w{position:relative;display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
 .logo{font:700 19px 'Archivo',sans-serif;color:var(--cream);text-decoration:none;white-space:nowrap}
 .logo span{color:var(--lime)}
 .logo:hover{color:var(--cream)}
-.nav{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
-.nav a{color:var(--cream);text-decoration:none;font:500 14px 'Archivo',sans-serif;opacity:.86;padding:6px 0;border-bottom:2px solid transparent}
-.nav a:hover{opacity:1;color:var(--lime)}
-.nav a[aria-current="page"]{opacity:1;color:var(--lime);border-bottom-color:var(--lime)}
 .ic{width:44px;height:44px;border-radius:50%;border:1px solid rgba(241,245,238,.25);background:transparent;color:var(--cream);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
 .ic:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
-.mnav{display:none;position:relative}
-.mnav summary{list-style:none;cursor:pointer}
-.mnav summary::-webkit-details-marker{display:none}
-.mnav nav{position:absolute;right:0;top:54px;z-index:20;display:flex;flex-direction:column;gap:4px;background:#0b1a10;border:1px solid #1d3325;border-radius:16px;padding:12px;min-width:220px}
-.mnav nav a{color:var(--cream);text-decoration:none;padding:10px 12px;border-radius:10px}
-.mnav nav a:hover{background:#12261a;color:var(--lime)}
 
 /* Hero de página interior */
 .ph{position:relative;background:linear-gradient(170deg,#08110c 0%,#12261a 70%);color:var(--cream);overflow:hidden}
@@ -155,6 +145,6 @@ a.card:hover .go{background:var(--lime);color:var(--ink);transform:rotate(-45deg
 .noscript .rv{opacity:1;transform:none}
 
 @media (max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.nav,.hd .usr-btn{display:none}.mnav{display:block}.ph-body,.split,.side{grid-template-columns:minmax(0,1fr)}.ph-media{display:none}}
+@media (max-width:900px){.ph-body,.split,.side{grid-template-columns:minmax(0,1fr)}.ph-media{display:none}}
 @media (max-width:620px){.g2,.g3,.g4,.form{grid-template-columns:minmax(0,1fr)}.sec{padding:72px 0}}
 @media (prefers-reduced-motion:reduce){.ph .matrix,.node,.ph-media::before,.sec.tex::before{animation:none}.rv{opacity:1;transform:none;transition:none}}
