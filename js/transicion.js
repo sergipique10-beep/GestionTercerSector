@@ -1,56 +1,51 @@
-/* Transición entre páginas (cortina magenta) y cargador de la primera visita, en la línea de Conecta+ (Sergi Pique - 2026-11-23) */
+/* Transición entre páginas con lamas, igual que Conecta+: bajan escalonadas tapando la pantalla con el logotipo
+   y, en la página nueva, siguen bajando para descubrirla (Sergi Pique - 2026-11-23) */
 (function () {
   'use strict';
-  var root = document.documentElement;
-  var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ct = document.querySelector('.curtain');
-  var lab = ct && ct.querySelector('.ct-t');
-  var store = function (k, v) { try { if (v === undefined) { return sessionStorage.getItem(k); } sessionStorage.setItem(k, v); } catch (e) { return null; } };
+  var L = document.querySelector('.cx-lamas');
+  if (!L) { return; }
+  var html = document.documentElement;
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Nombre de la página que se abre, en la cortina de entrada
-  if (lab) { lab.textContent = store('gts-ct') || ''; }
-
-  // Cargador: contador 0 → 100 y barra; solo la primera visita de la sesión
-  var ld = document.querySelector('.loader');
-  if (ld && root.classList.contains('gts-first')) {
-    var cnt = ld.querySelector('.loader-count'), bar = ld.querySelector('.loader-bar');
-    var t0 = performance.now(), dur = quiet ? 300 : 1500;
-    var step = function (now) {
-      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      if (cnt) { cnt.textContent = Math.round(e * 100); }
-      if (bar) { bar.style.transform = 'scaleX(' + e + ')'; }
-      if (k < 1) { requestAnimationFrame(step); } else {
-        setTimeout(function () { ld.classList.add('done'); store('gts-seen', '1'); }, 180);
-      }
-    };
-    requestAnimationFrame(step);
+  // Llegada: las lamas empiezan tapando y bajan para descubrir la página
+  if (html.classList.contains('cx-lamas-llega')) {
+    L.classList.add('is-cubre');
+    html.classList.remove('cx-lamas-llega');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        L.classList.remove('is-cubre');
+        L.classList.add('is-sale');
+        setTimeout(function () { L.classList.remove('is-sale'); }, 1400);
+      });
+    });
   }
+  if (quieto) { return; }
 
-  if (!ct || quiet) { return; }
-
-  // Salida: al pulsar un enlace interno sube la cortina y luego navega
+  // Salida: al pulsar un enlace interno, las lamas bajan y luego se navega
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.target === '_blank' || a.hasAttribute('download')) { return; }
-    var url;
-    try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
-    if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) { return; }
-    if (url.pathname === location.pathname && url.hash) { return; }
+    var raw = a.getAttribute('href') || '';
+    if (!raw || raw.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(raw)) { return; }
+    var u;
+    try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (u.origin !== location.origin) { return; }
+    if (/\.(pdf|zip|rar|docx?|xlsx?|pptx?|odt|jpe?g|png|gif|webp|svg|mp4|mp3)$/i.test(u.pathname)) { return; }
+    if (u.pathname === location.pathname && u.search === location.search) { return; }
     e.preventDefault();
-    var h = a.querySelector('h3, h2, b');
-    var name = (a.getAttribute('data-ct') || (h && h.textContent) || a.textContent || '').replace(/[→↗←]/g, '').replace(/\s+/g, ' ').trim();
-    if (name.length > 42 || !name) { name = 'Gestión Tercer Sector'; }
-    store('gts-ct', name);
-    if (lab) { lab.textContent = name; }
-    ct.classList.remove('out');
-    void ct.offsetWidth;
-    ct.classList.add('in');
-    setTimeout(function () { location.href = url.href; }, 650);
-  });
+    e.stopImmediatePropagation();
+    try { sessionStorage.setItem('cxLamas', '1'); } catch (x) {}
+    L.classList.remove('is-sale');
+    L.classList.add('is-entra');
+    setTimeout(function () { location.href = u.href; }, 820);
+  }, true);
 
-  // Al volver con el botón atrás, la página sale del caché: quitar la cortina
+  // Volver atrás (página en caché): quitar las lamas
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted) { ct.classList.remove('in'); ct.classList.add('out'); }
+    if (e.persisted) {
+      L.classList.remove('is-entra', 'is-cubre', 'is-sale');
+      try { sessionStorage.removeItem('cxLamas'); } catch (x) {}
+    }
   });
 })();
