@@ -265,13 +265,13 @@
     for (var i = 0; i < cols; i++) { for (var j = 0; j < rows; j++) { bctx.fillRect(i * G + G / 2 - 0.75, j * G + G / 2 - 0.75, 1.5, 1.5); } }
     bctx.lineWidth = 1; bctx.lineJoin = 'round';
     traces.forEach(function (tr) {
-      bctx.strokeStyle = 'rgba(196,242,29,.11)';
+      bctx.strokeStyle = 'rgba(240,98,210,.13)';
       bctx.beginPath(); bctx.moveTo(tr[0][0], tr[0][1]);
       tr.forEach(function (p) { bctx.lineTo(p[0], p[1]); });
       bctx.stroke();
       [tr[0], tr[tr.length - 1]].forEach(function (p) {
         bctx.beginPath(); bctx.arc(p[0], p[1], 3, 0, Math.PI * 2);
-        bctx.strokeStyle = 'rgba(196,242,29,.28)'; bctx.stroke();
+        bctx.strokeStyle = 'rgba(240,98,210,.32)'; bctx.stroke();
       });
     });
     pulses = [];
@@ -282,7 +282,7 @@
     var tr = traces[Math.floor(Math.random() * traces.length)];
     var segs = [], total = 0;
     for (var i = 1; i < tr.length; i++) { var d = Math.abs(tr[i][0] - tr[i - 1][0]) + Math.abs(tr[i][1] - tr[i - 1][1]); segs.push(d); total += d; }
-    pulses.push({ tr: tr, segs: segs, total: total, d: 0, v: rnd(60, 130), mag: Math.random() < 0.2 });
+    pulses.push({ tr: tr, segs: segs, total: total, d: 0, v: rnd(60, 130), mag: Math.random() < 0.75 });
   };
   var at = function (p, dist) {
     var tr = p.tr;
@@ -302,7 +302,7 @@
     // Halo del cursor: ilumina las pistas cercanas
     if (mx > -900) {
       var g = ctx.createRadialGradient(mx, my, 0, mx, my, 220);
-      g.addColorStop(0, 'rgba(196,242,29,.10)'); g.addColorStop(1, 'rgba(196,242,29,0)');
+      g.addColorStop(0, 'rgba(240,98,210,.12)'); g.addColorStop(1, 'rgba(240,98,210,0)');
       ctx.fillStyle = g; ctx.fillRect(mx - 220, my - 220, 440, 440);
     }
     if (pulses.length < Math.max(8, traces.length / 4) && Math.random() < 0.25) { spawn(); }
@@ -311,7 +311,7 @@
       p.d += p.v * dt;
       var head = at(p, Math.min(p.d, p.total));
       var near = mx > -900 ? Math.max(0, 1 - Math.hypot(head[0] - mx, head[1] - my) / 240) : 0;
-      var col = p.mag ? '224,72,190' : '196,242,29';
+      var col = p.mag ? '240,98,210' : '196,242,29';
       var tail = 46;
       for (var s = 0; s < 8; s++) {
         var a = at(p, Math.max(0, Math.min(p.d, p.total) - tail * s / 8));

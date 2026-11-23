@@ -97,7 +97,7 @@
       ctx.clearRect(0, 0, W, H);
       // halo
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Sz);
-      g.addColorStop(0, 'rgba(196,242,29,.10)'); g.addColorStop(1, 'rgba(196,242,29,0)');
+      g.addColorStop(0, 'rgba(206,11,165,.14)'); g.addColorStop(1, 'rgba(206,11,165,0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       // líneas de satélites conectados
       SAT.forEach(function (s) {
@@ -203,29 +203,29 @@
       dots.forEach(function (d) {
         var lit = 0;
         SEDES.forEach(function (s) { var q = Math.hypot(d.x - s.px, d.y - s.py); var w = Math.max(0, 1 - q / (W * 0.16)); var wave = 0.5 + 0.5 * Math.sin(t * 2.2 - q * 0.05); lit = Math.max(lit, w * wave * (hot === s.k ? 1.4 : 0.8)); });
-        ctx.fillStyle = 'rgba(' + (lit > 0.05 ? '196,242,29' : '241,245,238') + ',' + (0.16 + lit * 0.7).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(' + (lit > 0.05 ? '240,98,210' : '248,241,246') + ',' + (0.16 + lit * 0.7).toFixed(3) + ')';
         ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.28); ctx.fill();
       });
       var mad = SEDES[0];
       SEDES.slice(1).forEach(function (s, i) {
         var mx2 = (mad.px + s.px) / 2, my2 = (mad.py + s.py) / 2 - W * 0.08;
-        ctx.strokeStyle = hot === s.k ? 'rgba(224,72,190,.8)' : 'rgba(224,72,190,.35)'; ctx.lineWidth = 1.2;
+        ctx.strokeStyle = hot === s.k ? 'rgba(196,242,29,.8)' : 'rgba(196,242,29,.3)'; ctx.lineWidth = 1.2;
         ctx.beginPath(); ctx.moveTo(mad.px, mad.py); ctx.quadraticCurveTo(mx2, my2, s.px, s.py); ctx.stroke();
         var f = (t * 0.35 + i / 3) % 1, a = 1 - f;
         var bx = a * a * mad.px + 2 * a * f * mx2 + f * f * s.px, by = a * a * mad.py + 2 * a * f * my2 + f * f * s.py;
-        ctx.fillStyle = '#e048be'; ctx.beginPath(); ctx.arc(bx, by, 2.4, 0, 6.28); ctx.fill();
+        ctx.fillStyle = '#c4f21d'; ctx.beginPath(); ctx.arc(bx, by, 2.4, 0, 6.28); ctx.fill();
       });
       SEDES.forEach(function (s) {
         var on = hot === s.k, pulse = (((t * 0.8 + s.lo) % 1) + 1) % 1;
-        ctx.strokeStyle = 'rgba(196,242,29,' + (0.6 * (1 - pulse)) + ')'; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(240,98,210,' + (0.6 * (1 - pulse)) + ')'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(s.px, s.py, 6 + pulse * 18, 0, 6.28); ctx.stroke();
-        ctx.fillStyle = '#c4f21d'; ctx.beginPath(); ctx.arc(s.px, s.py, on ? 7 : 5, 0, 6.28); ctx.fill();
+        ctx.fillStyle = '#f062d2'; ctx.beginPath(); ctx.arc(s.px, s.py, on ? 7 : 5, 0, 6.28); ctx.fill();
         ctx.font = '600 ' + (W < 420 ? 11 : 13) + 'px Archivo, sans-serif';
         var lbl = s.n, tw = ctx.measureText(lbl).width, lx = s.px + 12, ly = s.py - 12;
         if (lx + tw + 16 > W) { lx = s.px - tw - 28; }
-        ctx.fillStyle = on ? 'rgba(196,242,29,.95)' : 'rgba(10,25,16,.78)';
+        ctx.fillStyle = on ? 'rgba(240,98,210,.95)' : 'rgba(13,10,13,.8)';
         ctx.beginPath(); if (ctx.roundRect) { ctx.roundRect(lx, ly - 13, tw + 16, 24, 12); } else { ctx.rect(lx, ly - 13, tw + 16, 24); } ctx.fill();
-        ctx.fillStyle = on ? '#12291d' : '#f1f5ee'; ctx.fillText(lbl, lx + 8, ly + 4);
+        ctx.fillStyle = on ? '#080608' : '#f8f1f6'; ctx.fillText(lbl, lx + 8, ly + 4);
       });
     }, { resize: function (W, H) {
       var all = ES.concat(BAL), minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
@@ -260,10 +260,10 @@
       for (var i = 0; i < N.length; i++) {
         for (var j = i + 1; j < N.length; j++) {
           var d = Math.hypot(N[i].x - N[j].x, N[i].y - N[j].y);
-          if (d < 150) { ctx.strokeStyle = 'rgba(196,242,29,' + (0.16 * (1 - d / 150)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(N[j].x, N[j].y); ctx.stroke(); }
+          if (d < 150) { ctx.strokeStyle = 'rgba(240,98,210,' + (0.18 * (1 - d / 150)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(N[j].x, N[j].y); ctx.stroke(); }
         }
       }
-      N.forEach(function (n) { ctx.fillStyle = n.m ? 'rgba(224,72,190,.7)' : 'rgba(196,242,29,.55)'; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.28); ctx.fill(); });
+      N.forEach(function (n) { ctx.fillStyle = n.m ? 'rgba(196,242,29,.6)' : 'rgba(240,98,210,.6)'; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.28); ctx.fill(); });
     }, { resize: function (W, H) {
       N = [];
       var n = Math.round(W * H / 16000);

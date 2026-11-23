@@ -1,0 +1,130 @@
+/* Paleta «Noche magenta» de Conecta+: negro neutro, magenta como color principal y lima como segundo acento.
+   Se carga la última; quitar este archivo devuelve la paleta verde (Sergi Pique - 2026-11-23) */
+:root{
+  --bg:#0D0A0D;--bg2:#161016;--surface:#211821;--foot:#080608;
+  --paper:#0D0A0D;--sage:#161016;
+  --cream:#F8F1F6;--ink:#F8F1F6;--ink2:#F8F1F6;
+  --soft:rgba(248,241,246,.68);--dim:rgba(248,241,246,.5);--line:rgba(248,241,246,.12);
+  --lime:#F062D2;--mag:#F062D2;--magsolid:#CE0BA5;--hi2:#C4F21D;--dark:#080608;
+  color-scheme:dark;
+}
+body,.home{background:var(--bg);color:var(--ink)}
+a{color:var(--ink)}
+a:hover{color:var(--mag)}
+::selection{background:var(--magsolid);color:#fff}
+
+/* Botones: rosa con texto negro (como «Colabora» en Conecta+), secundario en línea */
+.b-lima,.skip,.mnav-cta,.hp-btn{background:var(--mag);color:var(--foot)}
+.b-lima:hover,.hp-btn:hover{background:#f585dc;color:var(--foot)}
+.b-osc{background:transparent;color:var(--ink);border:1px solid rgba(248,241,246,.3)}
+.b-osc:hover{background:var(--ink);color:var(--foot);border-color:var(--ink)}
+.b-lin{color:var(--ink);border-color:rgba(248,241,246,.3)}
+.b-lin:hover{background:var(--ink);color:var(--foot)}
+.ic:hover{color:var(--foot)}
+
+/* Barra del HUB, cabecera, menús */
+.hubbar{background:var(--foot);border-bottom-color:rgba(248,241,246,.06)}
+.hubbar .me,.logo span{color:var(--mag)}
+.hd.flo .w{background:rgba(13,10,13,.82);border:1px solid rgba(248,241,246,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.mm .mm-top[aria-current="page"],.mm-h,.mm .mm-more,.mnav-p details summary::after{color:var(--mag)}
+.mm-p,.mnav-p{background:var(--bg2);border-color:rgba(248,241,246,.1)}
+.mm .mm-col a:hover,.mm .mm-col a:focus-visible,.mm-mlinks a:hover,.mnav-p details summary:hover{background:var(--surface);color:var(--mag)}
+.mm .mm-more{border-top-color:rgba(248,241,246,.1)}
+
+/* Héroes */
+.ph,.hx{background:radial-gradient(55% 60% at 74% 45%,rgba(206,11,165,.16),rgba(0,0,0,0) 70%),radial-gradient(40% 50% at 92% 96%,rgba(196,242,29,.06),rgba(0,0,0,0) 70%),var(--bg)}
+.hx::before{background-image:radial-gradient(rgba(248,241,246,.05) 1px,transparent 1.2px)}
+.ph-media,.ph-img{background:var(--bg2);border-color:rgba(248,241,246,.1)}
+.ph-media::after{background:linear-gradient(180deg,rgba(13,10,13,0) 55%,rgba(13,10,13,.5))}
+.crumb,.crumb a{color:var(--mag)}
+.h1 em,.h2 em,.hx-h em,.nl-h em,.mi-txt em,.manifest em,.orbit .core b em,.hp-h em{color:var(--mag)}
+.hx-lead,.hx-eb{color:var(--soft)}
+.hx-cap{background:rgba(13,10,13,.66);border-color:rgba(248,241,246,.12)}
+.hx-cap.ok i{background:var(--hi2);box-shadow:0 0 0 4px rgba(196,242,29,.2)}
+.hx-n b{color:var(--hi2)}
+.node{background:var(--hi2)}
+.node.m{background:var(--mag)}
+
+/* Secciones: negro y negro 2 alternos */
+.sec{border-top-color:var(--line)}
+.sec.white,.sec.tex,.sec.dark,.club,.hm-news{background:var(--bg2) !important;color:var(--ink)}
+.home .sec{background:var(--bg)}
+.sec.tex::after{display:none}
+.sec.mag{background:var(--magsolid)}
+.mag .eb,.mag .eb::before{color:#fff}
+.eb{color:var(--soft)}
+.eb::before,.dark .eb::before,.ph .eb::before,.nl .eb::before{background:var(--mag);box-shadow:0 0 0 3px rgba(240,98,210,.18)}
+.dark .eb,.tex .eb{color:var(--soft)}
+.h2,.row-l h3,.card h3,.mi-txt,.mi-pil h3,.st-n,.club-p b,.sd-l h3{color:var(--ink)}
+.p,.card p,.row-l p,.faq details p,.stat span,.mi-pil p:last-child,.mi-pil .n,.st-l,.club-p span,.sd-l p,.hm-prog .pc p,.hm-news time,.mi-side p:last-child,.orbit .core span{color:var(--soft)}
+.num,.dark .num,.tex .num,.sec.tex .num{color:var(--mag)}
+.todo{color:var(--mag);background:rgba(240,98,210,.1)}
+
+/* Tarjetas, chips y formularios */
+.card,.white .card,.sec.tex .card,.dark .card,.tex .card{background:var(--surface);border-color:rgba(248,241,246,.08);color:var(--ink)}
+a.card:hover{background:#2b1f2b;color:var(--ink)}
+.go{background:rgba(248,241,246,.08);color:var(--ink)}
+a.card:hover .go{background:var(--mag);color:var(--foot)}
+.pill,.ico{background:rgba(240,98,210,.14);color:var(--mag)}
+.pill.dk,.dark .ico,.tex .ico{background:rgba(240,98,210,.14);color:var(--mag)}
+.list li::before{background:var(--mag);box-shadow:0 0 0 4px rgba(240,98,210,.18)}
+.chip{background:transparent;border-color:rgba(248,241,246,.18);color:var(--ink)}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.on,.chip[aria-pressed="true"]{background:var(--ink);color:var(--foot);border-color:var(--ink)}
+section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important;border-bottom-color:var(--line) !important}
+.form input,.form select,.form textarea,.radios span{background:rgba(248,241,246,.04);border-color:rgba(248,241,246,.16);color:var(--ink)}
+.form input::placeholder,.form textarea::placeholder{color:var(--dim)}
+.radios input:checked+span{background:var(--ink);color:var(--foot);border-color:var(--ink)}
+.faq details,.faq details:last-child,.stat{border-color:var(--line)}
+
+/* Filas: relleno magenta al pasar */
+.rows,.row-l,.row-l .ar{border-color:var(--line)}
+.row-l{color:var(--ink)}
+.row-l::before{background:var(--magsolid)}
+.row-l:hover p,.row-l:hover .n{color:#fde4f6}
+.row-l:hover .ar{color:var(--magsolid)}
+
+/* Cinta, carril, órbita */
+.ticker{background:var(--bg);color:var(--ink);border-color:rgba(248,241,246,.08)}
+.ticker li b{color:var(--ink)}
+.ticker li::after{background:var(--mag)}
+.rail .pc{color:var(--ink)}
+.rail .pc .tg,.hm-prog .tg,.hm-news .tg{background:rgba(13,10,13,.7);color:var(--ink)}
+.dragc{background:var(--mag);color:var(--foot)}
+.orbit .core{background:var(--surface);box-shadow:0 0 80px rgba(206,11,165,.18)}
+.orbit .nd{color:var(--ink)}
+.orbit .nd i{background:rgba(248,241,246,.3);box-shadow:0 0 0 6px rgba(248,241,246,.06)}
+.orbit svg circle{stroke:rgba(248,241,246,.14)}
+.orbit .nd:hover i,.orbit .nd:focus-visible i,.orbit .nd.on i{background:var(--mag);box-shadow:0 0 0 8px rgba(240,98,210,.18)}
+
+/* Home */
+.mi-bg{opacity:.35;filter:blur(28px) saturate(.6)}
+.mi-bg::after{background:linear-gradient(225deg,rgba(206,11,165,.32) 0%,rgba(13,10,13,.9) 32%,rgba(13,10,13,.9) 66%,rgba(196,242,29,.1) 100%)}
+.mi-pil,.mi-pil>div,.mi-pil>div+div,.club-l,.club-l li,.st,.st-g>div,.sd-l,.sd-l li{border-color:var(--line)}
+.club-l li{color:var(--ink)}
+.st{background:var(--bg)}
+.st-n sup,.sd-l .n{color:var(--mag)}
+.bub{background:rgba(33,24,33,.92);color:var(--ink);box-shadow:0 24px 50px -24px rgba(0,0,0,.7);border:1px solid rgba(248,241,246,.08)}
+.bub span{color:var(--soft)}
+.b2{background:var(--mag);color:var(--foot);border-color:transparent}
+.b2 span{color:rgba(8,6,8,.6)}
+.club-badge{background:var(--foot)}
+.club-badge b{background:var(--magsolid)}
+.hm-prog .pc,.hm-news .nc,.pc-go,.sd-l a{color:var(--ink)}
+.hm-news .nc img{background:var(--surface)}
+.sd-map{background:radial-gradient(60% 60% at 50% 50%,rgba(206,11,165,.18),rgba(0,0,0,0) 70%),var(--foot);border:1px solid rgba(248,241,246,.06)}
+.nl{background:var(--bg2)}
+.nl-f input{background:rgba(248,241,246,.05);border-color:rgba(248,241,246,.2)}
+.mq-badge{background:var(--surface);color:var(--mag)}
+
+/* Pie */
+.hp{background:var(--foot)}
+.hp-bg{background:radial-gradient(60% 55% at 50% 38%,rgba(206,11,165,.2) 0%,rgba(8,6,8,0) 70%),radial-gradient(40% 40% at 85% 90%,rgba(196,242,29,.08) 0%,rgba(8,6,8,0) 70%),var(--foot)}
+.hp-bg::after{background:linear-gradient(180deg,rgba(8,6,8,.35) 0%,rgba(8,6,8,0) 30%,rgba(8,6,8,.1) 62%,rgba(8,6,8,.6) 100%)}
+.hp-dots i{background:var(--mag)}.hp-dots i:nth-child(2){background:var(--hi2)}
+.fx-dot{background:var(--hi2)}
+.fx-dot.off{background:var(--mag)}
+.hp-logo span,.hp nav a:hover,.hp-ll a:hover,.hp-mail:hover{color:var(--mag)}
+.hp-news button,.hp-soc:hover,.hp-up:hover{background:var(--mag);color:var(--foot);border-color:var(--mag)}
+.hp a:focus-visible,.hp button:focus-visible,.hp input:focus-visible,:focus-visible{outline-color:var(--mag)}
+.ph .matrix{background-image:linear-gradient(rgba(240,98,210,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(240,98,210,.07) 1px,transparent 1px)}

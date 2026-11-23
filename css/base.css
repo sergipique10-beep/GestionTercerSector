@@ -258,3 +258,13 @@ body{background:var(--paper)}
 .row-l h3{font-stretch:76%;letter-spacing:-.035em;font-size:clamp(30px,3vw,46px)}
 .row-l:hover h3{color:#fff}
 .ph{background:radial-gradient(55% 60% at 74% 45%,rgba(196,242,29,.10),rgba(0,0,0,0) 70%),#12291d}
+
+/* Hero de página: una pantalla exacta, titular y foto escalan con el alto de la ventana (Sergi Pique - 2026-11-23) */
+.ph{display:flex;flex-direction:column;min-height:calc(100svh - var(--hub,35px))}
+.ph-body{flex:1 1 auto;align-items:center;padding-top:calc(88px + 3vh);padding-bottom:clamp(28px,6vh,72px)}
+.ph .h1{font-size:clamp(44px,min(7.2vw,10.5vh),112px)}
+.ph .lead{margin-top:clamp(14px,2.4vh,24px);font-size:clamp(15px,min(1.3vw,2.2vh),18px)}
+.ph .acts{margin-top:clamp(16px,3vh,30px)}
+.ph .crumb{margin-bottom:clamp(12px,2.2vh,22px)}
+.ph-media{max-height:calc(100svh - var(--hub,35px) - 200px);width:100%;justify-self:end}
+@media (max-width:900px){.ph{min-height:0}.ph-body{padding-top:120px}}

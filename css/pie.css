@@ -63,3 +63,18 @@
 @media (max-width:900px){.hp{height:auto}.hp-cta{padding-top:60px;padding-bottom:60px}}
 @media (max-width:560px){.hp-grid{grid-template-columns:minmax(0,1fr)}.hp-sep{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.fx-dot{animation:none}}
+
+/* Tarjeta del pie como en Conecta+ y alto de una pantalla en cualquier portátil (Sergi Pique - 2026-11-23) */
+.hp{height:auto;min-height:100svh}
+.hp-cta{padding-top:clamp(8px,2vh,24px);padding-bottom:clamp(18px,4vh,40px)}
+.hp-h{font-size:clamp(64px,min(10vw,15vh),148px)}
+.hp-panel{margin:0 clamp(12px,1.7vw,24px) clamp(12px,1.7vw,24px);padding:clamp(24px,3.4vh,36px) clamp(22px,2.6vw,36px) 12px;border-radius:28px;background:rgba(8,6,8,.58);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+.hp-legal{margin-top:clamp(14px,2.4vh,24px)}
+.hp-up{position:relative;width:64px;height:64px;margin-left:10px;border:0 !important;background:none !important;color:#f8f1f6}
+.hp-ring{position:absolute;inset:0;width:100%;height:100%;animation:hpspin 14s linear infinite}
+.hp-ring text{font:600 9.5px 'Archivo',sans-serif;letter-spacing:.22em;fill:currentColor}
+.hp-arr{position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(248,241,246,.3);display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s,border-color .3s}
+.hp-up:hover .hp-arr{background:var(--mag,#c4f21d);color:#080608;border-color:transparent}
+@keyframes hpspin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.hp{min-height:0}}
+@media (prefers-reduced-motion:reduce){.hp-ring{animation:none}}
