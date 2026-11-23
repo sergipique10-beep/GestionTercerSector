@@ -148,3 +148,99 @@ a.card:hover .go{background:var(--lime);color:var(--ink);transform:rotate(-45deg
 @media (max-width:900px){.ph-body,.split,.side{grid-template-columns:minmax(0,1fr)}.ph-media{display:none}}
 @media (max-width:620px){.g2,.g3,.g4,.form{grid-template-columns:minmax(0,1fr)}.sec{padding:72px 0}}
 @media (prefers-reduced-motion:reduce){.ph .matrix,.node,.ph-media::before,.sec.tex::before{animation:none}.rv{opacity:1;transform:none;transition:none}}
+
+/* ==========================================================
+   Vuelta visual al estilo Conecta+ (Sergi Pique - 2026-11-23)
+   Tipografía: cambiar --display para probar otra (p. ej. Montserrat)
+   ========================================================== */
+:root{--display:'Archivo',system-ui,sans-serif;--accent-serif:'Instrument Serif',serif;--sage:#e9ede4}
+.h1,.h2,.card h3,.row-l h3{font-family:var(--display);font-weight:300;letter-spacing:-.035em}
+.h1{font-size:clamp(52px,7vw,108px);line-height:.92}
+.h2{font-size:clamp(40px,5vw,76px);line-height:.95}
+.h1 em,.h2 em,.card h3 em{font-family:var(--accent-serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.h2 em{color:var(--mag)}
+.card h3{font-weight:400;letter-spacing:-.02em;line-height:1.08}
+.eb{display:inline-flex;align-items:center;gap:10px;font:600 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#3d4f43}
+.eb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mag);box-shadow:0 0 0 3px rgba(180,9,143,.15)}
+.dark .eb,.ph .eb{color:#c9d4cc}
+.dark .eb::before,.ph .eb::before{background:var(--lime);box-shadow:0 0 0 3px rgba(196,242,29,.18)}
+.mag .eb{color:#fde9f7}.mag .eb::before{background:#fff}
+/* Fondos claros: la antigua textura pasa a salvia clara */
+.sec.tex{background:var(--sage);color:var(--ink)}
+.sec.tex::before,.sec.tex::after{display:none}
+.sec.tex .card{background:#fff;border-color:var(--line);color:var(--ink)}
+.sec.tex .card p,.sec.tex .p{color:var(--soft)}
+.sec.tex .h2 em{color:var(--mag)}
+.sec.tex .num{color:var(--mag)}
+.sec{border-top:0}
+.sec.white+.sec.white,.sec:not(.white):not(.dark):not(.mag):not(.tex)+.sec:not(.white):not(.dark):not(.mag):not(.tex){border-top:1px solid var(--line)}
+.card{border-radius:22px}
+/* Foto real en el hero */
+.ph-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s var(--ease)}
+.ph-media.in img{transform:none}
+.ph-media::before{display:none}
+.ph-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,17,12,0) 55%,rgba(8,17,12,.45));pointer-events:none}
+.ph-body{padding-top:150px}
+/* Cabecera flotante tipo píldora */
+.ph{padding-top:0}
+.hd{position:fixed;left:0;right:0;top:var(--hdtop,35px);z-index:50;transition:top .25s}
+.hd .w{transition:background .35s,padding .35s,border-radius .35s,box-shadow .35s,max-width .35s,margin .35s}
+.hd.flo .w{background:rgba(8,17,12,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:999px;margin-top:10px;max-width:1240px;padding:8px 10px 8px 26px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.hd.flo .mm-p{right:0}
+/* Filas numeradas con relleno al pasar (como «Seis líneas, un propósito») */
+.rows{border-top:1px solid var(--line)}
+.row-l{position:relative;display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,1fr) 56px;gap:24px;align-items:center;padding:26px 24px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;isolation:isolate;transition:color .35s}
+.row-l::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--mag);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease)}
+.row-l:hover::before,.row-l:focus-visible::before{transform:scaleY(1)}
+.row-l:hover,.row-l:focus-visible{color:#fff;outline:none}
+.row-l .n{font:500 12px 'JetBrains Mono',monospace;color:#8a9a8f}
+.row-l h3{margin:0;font-size:clamp(26px,2.6vw,40px);line-height:1.05}
+.row-l p{margin:0;font-size:14.5px;line-height:1.55;color:var(--soft);transition:color .35s}
+.row-l:hover p,.row-l:hover .n{color:#fde9f7}
+.row-l .ar{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .45s var(--ease),background .3s,border-color .3s}
+.row-l:hover .ar{background:#fff;color:var(--mag);border-color:#fff;transform:rotate(-45deg)}
+div.row-l{cursor:default}
+div.row-l::before{display:none}
+div.row-l:hover{color:var(--ink)}div.row-l:hover p{color:var(--soft)}
+/* Texto que se ilumina al hacer scroll */
+.manifest{font:300 clamp(30px,3.6vw,54px)/1.12 var(--display);letter-spacing:-.025em;margin:0;max-width:1100px}
+.manifest .wd{opacity:.18;transition:opacity .25s}
+.manifest .wd.on{opacity:1}
+.manifest em{font-family:var(--accent-serif);font-style:italic;color:var(--mag);letter-spacing:0}
+/* Cinta de cifras */
+.ticker{overflow:hidden;background:var(--ink);color:var(--cream);border-top:1px solid #1d3325;border-bottom:1px solid #1d3325}
+.ticker-t{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker ul{display:flex;align-items:center;gap:40px;margin:0;padding:18px 20px;list-style:none;white-space:nowrap}
+.ticker li{display:flex;align-items:baseline;gap:12px;font:600 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#aebcb2}
+.ticker li b{font:italic 400 30px/1 var(--accent-serif);letter-spacing:0;text-transform:none;color:#fff}
+.ticker li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--mag);margin-left:28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* Carril que se arrastra, con cursor «Arrastra» */
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;cursor:none;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 min(360px,80vw);scroll-snap-align:start}
+.rail.drag{scroll-snap-type:none}
+.rail .pc{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink)}
+.rail .pc img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;transition:transform .6s var(--ease)}
+.rail .pc:hover img{transform:scale(1.02)}
+.rail .pc .tg{position:absolute;margin:14px;padding:6px 12px;border-radius:999px;background:rgba(241,245,238,.9);font:600 11px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.rail .pc h3{margin:0;font:400 24px/1.15 var(--display);letter-spacing:-.02em}
+.dragc{position:fixed;left:0;top:0;z-index:80;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--mag);color:#fff;display:flex;align-items:center;justify-content:center;font:600 11px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;transform:scale(0);transition:transform .25s var(--ease)}
+.dragc.on{transform:scale(1)}
+@media (hover:none){.rail{cursor:auto}.dragc{display:none}}
+/* Órbita de tipos de entidad */
+.orbit{position:relative;width:min(760px,100%);aspect-ratio:1;margin:0 auto}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%}
+.orbit .core{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 18px rgba(196,242,29,.12),0 0 80px 30px rgba(196,242,29,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.orbit .core b{font:300 clamp(22px,2.6vw,34px)/1.05 var(--display);letter-spacing:-.03em}
+.orbit .core b em{font-family:var(--accent-serif);font-style:italic;color:var(--mag)}
+.orbit .core span{margin-top:8px;font-size:13px;color:var(--soft);min-height:3.2em;max-width:220px}
+.orbit .nd{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font:500 15px 'Archivo',sans-serif;color:var(--ink);padding:6px;text-align:center;max-width:170px}
+.orbit .nd i{width:16px;height:16px;border-radius:50%;background:#cfd6c8;box-shadow:0 0 0 6px rgba(207,214,200,.35);transition:background .3s,box-shadow .3s}
+.orbit .nd:hover i,.orbit .nd:focus-visible i,.orbit .nd.on i{background:var(--mag);box-shadow:0 0 0 8px rgba(180,9,143,.18)}
+@media (max-width:720px){.orbit{aspect-ratio:auto}.orbit svg,.orbit .core{display:none}.orbit .nd{position:static;transform:none;flex-direction:row;max-width:none}.orbit{display:grid;gap:8px}}
+@media (max-width:900px){.row-l{grid-template-columns:44px minmax(0,1fr) 48px}.row-l p{grid-column:2/3}.row-l .ar{grid-row:1/3;grid-column:3}.ph-body{padding-top:120px}}
+@media (prefers-reduced-motion:reduce){.ticker-t{animation:none}.manifest .wd{opacity:1}.ph-media img{transform:none}}
+/* La cabecera flotante se aparta cuando el pie llena la pantalla (Sergi Pique - 2026-11-23) */
+.hd{transition:top .25s,transform .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+.hd.away{transform:translateY(-130%);opacity:0;pointer-events:none}

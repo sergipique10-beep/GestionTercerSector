@@ -107,3 +107,110 @@
     });
   }
 })();
+
+/* Vuelta visual al estilo Conecta+: cabecera píldora, texto que se ilumina, carril arrastrable y órbita (Sergi Pique - 2026-11-23) */
+(function () {
+  'use strict';
+  var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Cabecera flotante: baja con la barra del HUB y se convierte en píldora al hacer scroll
+  var hd = document.querySelector('.hd');
+  var hub = document.querySelector('.hubbar');
+  if (hd) {
+    var hubH = hub ? hub.offsetHeight : 0;
+    var onS = function () {
+      var y = window.scrollY || 0;
+      hd.style.setProperty('--hdtop', Math.max(0, hubH - y) + 'px');
+      hd.classList.toggle('flo', y > 80);
+    };
+    onS();
+    window.addEventListener('scroll', onS, { passive: true });
+  }
+
+  // Foto del hero: pequeño zoom de entrada
+  document.querySelectorAll('.ph-media').forEach(function (m) {
+    requestAnimationFrame(function () { m.classList.add('in'); });
+  });
+
+  // Texto que se ilumina palabra a palabra al hacer scroll
+  document.querySelectorAll('.manifest').forEach(function (el) {
+    var walk = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(function (w) {
+            if (!w) { return; }
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+            var s = document.createElement('span');
+            s.className = 'wd';
+            s.textContent = w;
+            frag.appendChild(s);
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1) {
+          walk(c);
+        }
+      });
+    };
+    walk(el);
+    var words = el.querySelectorAll('.wd');
+    if (quiet) { words.forEach(function (w) { w.classList.add('on'); }); return; }
+    var upd = function () {
+      var r = el.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+      var n = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+      words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+    };
+    upd();
+    window.addEventListener('scroll', upd, { passive: true });
+  });
+
+  // Carril arrastrable con cursor «Arrastra»
+  var cur = null;
+  document.querySelectorAll('.rail').forEach(function (rail) {
+    if (!cur) {
+      cur = document.createElement('div');
+      cur.className = 'dragc';
+      cur.setAttribute('aria-hidden', 'true');
+      cur.textContent = 'Arrastra';
+      document.body.appendChild(cur);
+    }
+    var down = false, sx = 0, sl = 0, moved = false;
+    rail.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { cur.classList.add('on'); } });
+    rail.addEventListener('pointerleave', function () { cur.classList.remove('on'); down = false; rail.classList.remove('drag'); });
+    rail.addEventListener('pointermove', function (e) {
+      cur.style.transform = '';
+      cur.style.left = e.clientX + 'px';
+      cur.style.top = e.clientY + 'px';
+      if (down) {
+        var dx = e.clientX - sx;
+        if (Math.abs(dx) > 4) { moved = true; }
+        rail.scrollLeft = sl - dx;
+      }
+    });
+    rail.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') { return; }
+      down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; rail.classList.add('drag');
+    });
+    window.addEventListener('pointerup', function () { down = false; rail.classList.remove('drag'); });
+    rail.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  });
+
+  // Órbita: al pasar por un nodo, el centro cuenta qué es
+  document.querySelectorAll('.orbit').forEach(function (o) {
+    var core = o.querySelector('.core span');
+    var base = core ? core.textContent : '';
+    o.querySelectorAll('.nd').forEach(function (n) {
+      var show = function () {
+        o.querySelectorAll('.nd').forEach(function (x) { x.classList.remove('on'); });
+        n.classList.add('on');
+        if (core) { core.textContent = n.getAttribute('data-d') || base; }
+      };
+      n.addEventListener('mouseenter', show);
+      n.addEventListener('focus', show);
+      n.addEventListener('click', show);
+    });
+  });
+})();
