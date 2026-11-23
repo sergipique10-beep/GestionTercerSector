@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>(function(d){d.classList.add('gts-js');try{if(!sessionStorage.getItem('gts-seen')&&d.getAttribute('data-home')==='1')d.classList.add('gts-first')}catch(e){}})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestión Tercer Sector · Arquitectura de la información</title>
 <meta name="description" content="Esquema de la arquitectura de la información propuesta para gestiontercersector.org">
@@ -70,6 +71,7 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--soft)}
 <link rel="stylesheet" href="css/noche.css">
 </head>
 <body>
+<div class="curtain" aria-hidden="true"><div class="ct-in"><span class="ct-dots"><i></i><i></i><i></i><i></i></span><span class="ct-t"></span></div></div>
 <header class="top"><div class="w">
 <p class="kick">Gestión Tercer Sector · Rediseño · Propuesta del 19/11/2026</p>
 <h1>Arquitectura de <em>la información.</em></h1>
@@ -153,5 +155,6 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--soft)}
 </div></section>
 </main>
 <footer><div class="w">Maqueta de trabajo · no es la web en producción · Gestión Tercer Sector, Fundación Conecta+</div></footer>
+<script src="js/transicion.js"></script>
 </body>
 </html>

@@ -306,3 +306,28 @@ body{background:var(--paper)}
 .phx-h.phx-long{font-size:clamp(46px,min(6.6vw,10.5vh),112px) !important}
 .phx:has(.phx-card) .phx-h{max-width:min(1100px,calc(100% - 320px))}
 .phx-body{width:100%;box-sizing:border-box}
+
+/* Transición entre páginas y cargador (Sergi Pique - 2026-11-23) */
+.curtain,.loader{display:none}
+html.gts-js .curtain{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;pointer-events:none;background:var(--magsolid,#CE0BA5);color:#fff;transform:translateY(0);animation:ctOut .9s .12s cubic-bezier(.76,0,.24,1) forwards}
+html.gts-js .curtain.in{animation:ctIn .65s cubic-bezier(.76,0,.24,1) forwards;pointer-events:auto}
+@keyframes ctOut{to{transform:translateY(-100%)}}
+@keyframes ctIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.ct-in{display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;transition:opacity .3s .15s}
+.curtain.in .ct-in{opacity:1}
+.ct-dots{display:grid;grid-template-columns:repeat(2,10px);gap:4px;animation:ctSpin 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.ct-dots i{width:10px;height:10px;border-radius:50%;background:#fff}
+.ct-dots i:nth-child(2){background:#C4F21D}.ct-dots i:nth-child(3){background:#0D0A0D}
+@keyframes ctSpin{50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+.ct-t{font:300 clamp(28px,4vw,56px)/1 var(--display,'Archivo');font-stretch:72%;letter-spacing:-.04em;text-align:center;padding:0 24px}
+html.gts-js.gts-first .loader{position:fixed;inset:0;z-index:10001;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,44px);background:#0D0A0D;color:#F8F1F6;transition:transform 1.1s cubic-bezier(.76,0,.24,1)}
+html.gts-js.gts-first .curtain{animation-delay:1.9s}
+.loader.done{transform:translateY(-100%)}
+.loader-top{display:flex;justify-content:space-between;gap:16px;font:600 12px 'Archivo',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,241,246,.6)}
+.loader-top b{color:#F8F1F6;font-weight:600}.loader-top b span{color:#F062D2}
+.loader-mid{display:flex;align-items:center;justify-content:center}
+.loader-mid .ct-dots{grid-template-columns:repeat(2,18px);gap:6px}.loader-mid .ct-dots i{width:18px;height:18px}.loader-mid .ct-dots i:nth-child(1){background:#CE0BA5}.loader-mid .ct-dots i:nth-child(3){background:#F8F1F6}
+.loader-count{align-self:flex-end;font:300 clamp(72px,16vw,220px)/.8 var(--display,'Archivo');font-stretch:62%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.loader-count::after{content:"%";font-family:var(--accent-serif,'Instrument Serif');font-style:italic;font-size:.35em;color:#F062D2;margin-left:.08em}
+.loader-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#CE0BA5;transform-origin:left center;transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){html.gts-js .curtain{display:none}}
