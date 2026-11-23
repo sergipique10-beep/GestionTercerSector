@@ -128,3 +128,49 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .hp-news button,.hp-soc:hover,.hp-up:hover{background:var(--mag);color:var(--foot);border-color:var(--mag)}
 .hp a:focus-visible,.hp button:focus-visible,.hp input:focus-visible,:focus-visible{outline-color:var(--mag)}
 .ph .matrix{background-image:linear-gradient(rgba(240,98,210,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(240,98,210,.07) 1px,transparent 1px)}
+
+/* Magentas de Conecta+ (#CE0BA5 relleno, #A5088A borde y hover, #F2C2E9 texto pequeño sobre oscuro)
+   y contraste de secciones: oscuras, claras y una magenta (Sergi Pique - 2026-11-23) */
+:root{--magsolid:#CE0BA5;--magdeep:#A5088A;--magpale:#F2C2E9}
+.b-lima,.mnav-cta,.hp-btn,.skip{background:var(--magsolid);color:#fff}
+.b-lima:hover,.hp-btn:hover,.mnav-cta:hover{background:var(--magdeep);color:#fff}
+.b-osc:hover,.b-lin:hover{border-color:var(--magdeep)}
+.hp-news button,.hp-soc:hover,.hp-up:hover .hp-arr,.cm:hover .ar,a.card:hover .go,.ic:hover{background:var(--magsolid);color:#fff;border-color:var(--magsolid)}
+.eb,.dark .eb,.tex .eb,.hx-eb{color:var(--magpale)}
+.eb::before{background:var(--magsolid);box-shadow:0 0 0 3px rgba(206,11,165,.25)}
+.row-l:hover .ar{color:var(--magsolid)}
+
+/* Secciones claras: se invierten las variables y todo lo de dentro cambia solo */
+.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes{
+  --ink:#1D141B;--ink2:#1D141B;--cream:#1D141B;--soft:rgba(29,20,27,.68);--dim:rgba(29,20,27,.5);--line:rgba(29,20,27,.12);
+  --mag:#CE0BA5;--lime:#CE0BA5;--surface:#FFFFFF;
+  background:#F6F0F4 !important;color:#1D141B;color-scheme:light}
+.home .hm-news,.home .club-mini{background:#EFE6EC !important}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .eb{color:var(--magdeep)}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .card{background:#fff;border-color:rgba(29,20,27,.08)}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) a.card:hover{background:#1D141B;color:#F8F1F6}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) a.card:hover p{color:rgba(248,241,246,.7)}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .b-osc{color:#1D141B;border-color:rgba(29,20,27,.3)}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .b-osc:hover{background:#1D141B;color:#fff}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .chip.on,:is(.sec.white) .chip[aria-pressed="true"]{background:#1D141B;color:#fff}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) .form :is(input,select,textarea),.sec.white .radios span{background:#fff;border-color:rgba(29,20,27,.16);color:#1D141B}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) :is(.h2 em,.mi-txt em,.manifest em,.cm-t em){color:var(--magsolid)}
+:is(.sec.white,.mi,.hm-need,.club-mini,.hm-news,.hm-sedes) :is(.sd-l .n,.cm-eb,.num,.st-n sup){color:var(--magdeep)}
+.home .mi-bg{opacity:.5;filter:blur(28px) saturate(.7)}
+.home .mi-bg::after{background:linear-gradient(225deg,rgba(242,194,233,.85) 0%,rgba(246,240,244,.9) 30%,rgba(246,240,244,.9) 67%,rgba(206,11,165,.28) 100%)}
+.home .cm:hover{background:#1D141B;color:#F8F1F6}
+.home .cm:hover :is(.cm-t,.cm-p b){color:#F8F1F6}
+.home .cm:hover .cm-p{color:rgba(248,241,246,.7)}
+.home .hm-news .tg{background:rgba(29,20,27,.72);color:#fff}
+
+/* Sección magenta: el boletín, como el bloque «Colabora» de Conecta+ */
+.home .nl{background:var(--magsolid)}
+.home .nl .eb{color:#fff}.home .nl .eb::before{background:#C4F21D;box-shadow:0 0 0 3px rgba(196,242,29,.3)}
+.home .nl-h em{color:#C4F21D}
+.home .nl-f{border-top-color:rgba(255,255,255,.25)}
+.home .nl-f label,.home .nl-f p{color:rgba(255,255,255,.85)}
+.home .nl-f input{background:rgba(13,10,13,.18);border-color:rgba(255,255,255,.35);color:#fff}
+.home .nl-f input::placeholder{color:rgba(255,255,255,.7)}
+.home .nl .b-lima{background:#0D0A0D;color:#fff}
+.home .nl .b-lima:hover{background:#1D141B}
+.sec.mag{background:var(--magsolid)}
