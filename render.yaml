@@ -1,0 +1,11 @@
+# Render · sitio estático de la maqueta (Sergi Pique - 2026-11-23)
+services:
+  - type: web
+    name: gestion-tercer-sector-maqueta
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow

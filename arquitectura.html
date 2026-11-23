@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión Tercer Sector · Arquitectura de la información</title>
+<meta name="description" content="Esquema de la arquitectura de la información propuesta para gestiontercersector.org">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<!-- Esquema de arquitectura de la información (Sergi Pique - 2026-11-23) -->
+<style>
+:root{--ink:#12261a;--cream:#f1f5ee;--line:#dfe3d6;--lime:#c4f21d;--mag:#b4098f;--soft:#3d4f43;--dark:#08110c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.55 'Archivo',system-ui,sans-serif}
+a{color:var(--ink)}a:hover{color:var(--mag)}
+.w{max-width:1280px;margin:0 auto;padding:0 40px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+header.top{background:var(--dark);color:var(--cream);padding:72px 0 64px}
+.kick{margin:0 0 18px;font:500 13px 'JetBrains Mono',monospace;color:var(--lime)}
+h1{margin:0;font:400 clamp(44px,6vw,84px)/.95 'Instrument Serif',serif;letter-spacing:-.01em}
+h1 em{color:var(--lime)}
+.lead{margin:22px 0 0;max-width:720px;color:#c9d4cc;font-size:18px}
+.toplinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.toplinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #2c4a36;border-radius:999px;color:var(--cream);text-decoration:none;font:600 14px 'Archivo',sans-serif}
+.toplinks a:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 8px;font:400 40px/1.05 'Instrument Serif',serif}
+.sub{margin:0 0 28px;color:var(--soft);max-width:760px}
+.hub{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px 'Archivo',sans-serif}
+.pill.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pill.ext{border-style:dashed;color:var(--soft)}
+.root{margin:28px auto 0;max-width:560px;text-align:center;background:var(--ink);color:var(--cream);border-radius:18px;padding:20px 24px}
+.root b{display:block;font:400 30px/1.1 'Instrument Serif',serif;color:var(--lime)}
+.root span{font-size:14px;color:#c9d4cc}
+.util{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.util span{font:500 12px 'JetBrains Mono',monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.trunk{width:2px;height:36px;background:var(--ink);margin:0 auto}
+.tree{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;padding-top:24px}
+.tree::before{content:"";position:absolute;top:0;left:10%;right:10%;border-top:2px solid var(--ink)}
+.col{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.col::before{content:"";position:absolute;top:-24px;left:50%;height:24px;border-left:2px solid var(--ink)}
+.col h3{margin:0 0 4px;font:700 17px 'Archivo',sans-serif}
+.col .n{font:500 12px 'JetBrains Mono',monospace;color:var(--mag)}
+.col .why{margin:6px 0 12px;font-size:13px;color:var(--soft)}
+.col h4{margin:14px 0 6px;font:600 11px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.col ul{margin:0;padding:0;list-style:none}
+.col li{padding:6px 0;border-top:1px solid #eef0ea;font-size:14px}
+.col li small{display:block;color:var(--soft);font-size:12px}
+.tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font:600 10.5px 'Archivo',sans-serif;vertical-align:1px}
+.t-new{background:var(--lime);color:var(--ink)}
+.t-up{background:#f3d3ea;color:#7a0661}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.box h3{margin:0 0 8px;font:700 16px 'Archivo',sans-serif}
+.box p,.box li{font-size:14px;color:var(--soft)}
+.box ul{margin:0;padding-left:18px}
+.dash{border-style:dashed}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e8ede3;font:600 12px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.tablewrap{overflow-x:auto}
+.changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.changes .box b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:16px}
+footer{padding:40px 0 60px;font-size:13px;color:var(--soft)}
+@media (max-width:1100px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.tree::before,.col::before{display:none}}
+@media (max-width:640px){.w{padding:0 20px}.tree,.side{grid-template-columns:minmax(0,1fr)}h2{font-size:32px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+<p class="kick">Gestión Tercer Sector · Rediseño · Propuesta del 19/11/2026</p>
+<h1>Arquitectura de <em>la información.</em></h1>
+<p class="lead">Cinco apartados organizados por lo que necesita la entidad, no por cómo trabaja el equipo por dentro. Nunca más de tres niveles: Inicio › Apartado › Ficha.</p>
+<nav class="toplinks" aria-label="Maqueta"><a href="index.html">Ver la maqueta de la home</a><a href="servicios.html">Ver la maqueta de Servicios</a></nav>
+</div></header>
+
+<main>
+<section><div class="w">
+<h2>Dónde vive el portal</h2>
+<p class="sub">gestiontercersector.org es uno de los portales del HUB de Fundación Conecta+. La barra del HUB va encima de la cabecera en todas las páginas.</p>
+<div class="hub" aria-label="Barra del HUB"><span class="pill">Fundación Conecta+ (HUB)</span><span class="pill on">Gestión Tercer Sector</span><span class="pill">Conecta IA</span><span class="pill">Voluntariado.net</span><span class="pill ext">InnovACCIÓN (externo)</span></div>
+
+<div class="root"><b>gestiontercersector.org</b><span>Inicio · portal del HUB para entidades del tercer sector</span>
+<div class="util"><span>Buscador</span><span>Área de usuario</span><span>Botón «Pide una propuesta»</span></div></div>
+<div class="trunk" aria-hidden="true"></div>
+
+<div class="tree">
+<div class="col"><span class="n">1</span><h3>Servicios<span class="tag t-up">reordenado</span></h3><p class="why">Índice nuevo con los 13 servicios en 5 grupos. Hoy están en 3 sitios.</p>
+<h4>Digitalización</h4><ul><li>Transformación digital</li><li>Soporte informático</li><li>Autodiagnóstico digital</li></ul>
+<h4>Ayudas</h4><ul><li>Kit Digital</li><li>Kit Consulting</li></ul>
+<h4>Gestión de la entidad</h4><ul><li>Jurídico</li><li>Laboral</li><li>Económico y fiscal</li><li>Seguros</li><li>Gestión integral</li></ul>
+<h4>Formación</h4><ul><li>Formación</li><li>Igualdad de género</li></ul>
+<h4>Administraciones</h4><ul><li>Asesorías municipales</li></ul></div>
+
+<div class="col"><span class="n">2</span><h3>Club Gestión<span class="tag t-up">sube de nivel</span></h3><p class="why">Hoy es un subapartado de Servicios con dos páginas casi iguales.</p>
+<ul><li>Qué es y ventajas<small>+1.000 entidades socias</small></li><li>Aplicaciones incluidas<small>con acceso a la demo</small></li><li>Modalidades y precio<small>Básica · Premium</small></li><li>Preinscríbete</li></ul></div>
+
+<div class="col"><span class="n">3</span><h3>Programas<span class="tag t-up">antes «Proyectos»</span></h3><p class="why">Con índice propio; hoy el menú enlaza a la home.</p>
+<ul><li>Laboratorio Digital</li><li>Asesoría Digital (SAAD)</li><li>DigitalizaciONG<small>con sus recursos y clústeres</small></li><li>Espacio Ágil y Espazo Áxil</li><li>Puerto Cero</li><li>Sherpas Digitales</li><li>Jornada Pixel</li><li>Informe Innovación y TD</li><li>InnovACCIÓN<small>enlace externo</small></li></ul></div>
+
+<div class="col"><span class="n">4</span><h3>Recursos<span class="tag t-new">nuevo</span></h3><p class="why">Reúne contenido que ya existe pero no se encuentra.</p>
+<ul><li>Actualidad<small>hoy «Noticias del Sector», 496 entradas sin filtros</small></li><li>Preguntas frecuentes<small>hoy fuera del menú y con enlaces que dan 404</small></li><li>Biblioteca<small>hoy 18 clústeres solo con enlace directo</small></li><li>Descargas<small>software GTS y app de registro horario, fuera del menú</small></li><li>Boletín</li></ul></div>
+
+<div class="col"><span class="n">5</span><h3>Conócenos<span class="tag t-up">4 → 1 página</span></h3><p class="why">Una sola página con anclas; hoy el menú enlaza a la home.</p>
+<ul><li>Qué es GTS</li><li>Objetivo<small>ancla</small></li><li>A quién nos dirigimos<small>ancla</small></li><li>Equipo</li><li>Contacta y sedes<small>hoy 3 páginas; queda 1 con motivo</small></li></ul></div>
+</div>
+<p class="legend"><span><span class="tag t-new">nuevo</span> apartado que hoy no existe</span><span><span class="tag t-up">cambio</span> existe pero se reordena o se renombra</span></p>
+
+<div class="side">
+<div class="box dash"><h3>Fuera del menú</h3><ul><li>Área de usuario (desde la cabecera): acceso a aplicaciones, alta de entidad, mi cuenta</li><li>Formularios y páginas de «¡Gracias!»</li><li>Aviso legal, privacidad y cookies</li></ul></div>
+<div class="box"><h3>Pie (igual en todo el sitio)</h3><ul><li>Sedes y teléfonos: Málaga, El Prat de Llobregat, Vigo y Madrid</li><li>Servicios por grupo</li><li>Enlaces del HUB</li><li>Legal y boletín</li></ul></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>Cómo se navega</h2>
+<p class="sub">Siete sistemas de navegación, cada uno con una función, para que ninguno cargue con todo.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Sistema</th><th>Contenido</th><th>Regla</th></tr></thead>
+<tbody>
+<tr><td>Barra del HUB</td><td>Fundación Conecta+, Gestión Tercer Sector, Conecta IA, Voluntariado.net</td><td>Encima de la cabecera, en castellano</td></tr>
+<tr><td>Navegación global</td><td>Servicios, Club Gestión, Programas, Recursos, Conócenos</td><td>5 elementos; cada uno abre su índice; accesible con teclado</td></tr>
+<tr><td>Utilidades de cabecera</td><td>Buscador, Área de usuario, «Pide una propuesta»</td><td>En todas las páginas; en móvil, fuera del menú hamburguesa</td></tr>
+<tr><td>Navegación local</td><td>Otros servicios del grupo, otros programas</td><td>Al final de cada ficha; en los índices, filtros o anclas</td></tr>
+<tr><td>Migas de pan</td><td>Inicio › Apartado › Ficha</td><td>En todas las páginas menos la home</td></tr>
+<tr><td>Enlaces cruzados</td><td>Servicio ↔ preguntas del área ↔ noticias del tema ↔ Club; Programa ↔ recursos ↔ noticias</td><td>Generados por taxonomía, no a mano</td></tr>
+<tr><td>Pie</td><td>Sedes, servicios por grupo, HUB, legal, boletín</td><td>Igual en todo el sitio</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section><div class="w">
+<h2>Qué cambia respecto a hoy</h2>
+<p class="sub">Datos comprobados en la web pública el 23/11/2026.</p>
+<div class="changes">
+<div class="box"><b>Servicios en un índice</b>Hoy en 3 sitios: menú, /servicios/ (fuera del menú) y Gestión administrativa, que repite 7 de ellos.</div>
+<div class="box"><b>Club Gestión a primer nivel</b>Hoy es un subapartado de Servicios con /club-gestion/ y /que-es-el-club-gestion/ casi iguales.</div>
+<div class="box"><b>Proyectos → Programas</b>Mismo término que la institucional y con página índice propia.</div>
+<div class="box"><b>Recursos, apartado nuevo</b>Ordena Noticias del Sector, preguntas frecuentes, descargas y los 18 clústeres.</div>
+<div class="box"><b>Conócenos y Contacta</b>De 4 y 3 páginas a una sola cada una.</div>
+<div class="box"><b>Ninguna URL se borra</b>De las 87 páginas publicadas, el menú actual enlaza 22. Todas se mantienen, se funden con redirección 301 o pasan a borrador.</div>
+</div>
+</div></section>
+
+<section><div class="w">
+<h2>Pendiente antes de diseñar</h2>
+<div class="side">
+<div class="box"><h3>Decisiones del equipo</h3><ul><li>Objetivos de la web e indicadores</li><li>Perfiles prioritarios</li><li>Servicio o producto que más interesa impulsar</li><li>Precios y condiciones visibles del Club</li><li>Acceso a Analytics o Matomo y Search Console</li></ul></div>
+<div class="box"><h3>Validación</h3><ul><li>Card sorting abierto con el equipo de GTS (5–8 personas) para contrastar los grupos de Servicios</li><li>Tree testing con 5–8 entidades y las 4 tareas clave: pedir presupuesto, unirse al Club, resolver una duda y encontrar un recurso</li></ul></div>
+</div>
+</div></section>
+</main>
+<footer><div class="w">Maqueta de trabajo · no es la web en producción · Gestión Tercer Sector, Fundación Conecta+</div></footer>
+</body>
+</html>
