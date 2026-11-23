@@ -122,6 +122,8 @@
       var y = window.scrollY || 0;
       hd.style.setProperty('--hdtop', Math.max(0, hubH - y) + 'px');
       hd.classList.toggle('flo', y > 80);
+      var pie = document.querySelector('.hp');
+      hd.classList.toggle('away', !!pie && pie.getBoundingClientRect().top < 100);
     };
     onS();
     window.addEventListener('scroll', onS, { passive: true });
@@ -213,4 +215,127 @@
       n.addEventListener('click', show);
     });
   });
+})();
+
+/* Pie: placa de circuito con pulsos de datos que siguen las pistas y se iluminan cerca del cursor (Sergi Pique - 2026-11-23) */
+(function () {
+  'use strict';
+  var host = document.querySelector('.hp .hp-bg');
+  if (!host || !document.createElement('canvas').getContext) { return; }
+  var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  host.appendChild(cv);
+  var ctx = cv.getContext('2d');
+  var base = document.createElement('canvas');
+  var bctx = base.getContext('2d');
+  var W = 0, H = 0, DPR = 1, G = 56, cols = 0, rows = 0;
+  var traces = [], pulses = [], mx = -999, my = -999, raf = 0, visible = true;
+  var rnd = function (a, b) { return a + Math.random() * (b - a); };
+
+  // Pistas ortogonales con algún giro, como en una placa
+  var build = function () {
+    var r = host.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    [cv, base].forEach(function (c) { c.width = W * DPR; c.height = H * DPR; });
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); bctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    G = W < 700 ? 44 : 56;
+    cols = Math.ceil(W / G) + 1; rows = Math.ceil(H / G) + 1;
+    traces = [];
+    var used = {};
+    var n = Math.round(cols * rows / 5);
+    for (var t = 0; t < n; t++) {
+      var x = Math.floor(rnd(0, cols)), y = Math.floor(rnd(0, rows));
+      if (used[x + ',' + y]) { continue; }
+      var pts = [[x, y]], dir = Math.random() < 0.5 ? 0 : 1, len = Math.floor(rnd(3, 9));
+      for (var k = 0; k < len; k++) {
+        if (Math.random() < 0.28) { dir = 1 - dir; }
+        var s = Math.random() < 0.5 ? -1 : 1;
+        x += dir === 0 ? s : 0; y += dir === 1 ? s : 0;
+        if (x < 0 || y < 0 || x >= cols || y >= rows || used[x + ',' + y]) { break; }
+        used[x + ',' + y] = 1;
+        pts.push([x, y]);
+      }
+      if (pts.length > 2) { traces.push(pts.map(function (p) { return [p[0] * G + G / 2, p[1] * G + G / 2]; })); }
+    }
+    // Capa fija: rejilla de puntos, pistas y pads
+    bctx.clearRect(0, 0, W, H);
+    bctx.fillStyle = 'rgba(241,245,238,.07)';
+    for (var i = 0; i < cols; i++) { for (var j = 0; j < rows; j++) { bctx.fillRect(i * G + G / 2 - 0.75, j * G + G / 2 - 0.75, 1.5, 1.5); } }
+    bctx.lineWidth = 1; bctx.lineJoin = 'round';
+    traces.forEach(function (tr) {
+      bctx.strokeStyle = 'rgba(196,242,29,.11)';
+      bctx.beginPath(); bctx.moveTo(tr[0][0], tr[0][1]);
+      tr.forEach(function (p) { bctx.lineTo(p[0], p[1]); });
+      bctx.stroke();
+      [tr[0], tr[tr.length - 1]].forEach(function (p) {
+        bctx.beginPath(); bctx.arc(p[0], p[1], 3, 0, Math.PI * 2);
+        bctx.strokeStyle = 'rgba(196,242,29,.28)'; bctx.stroke();
+      });
+    });
+    pulses = [];
+  };
+
+  var spawn = function () {
+    if (!traces.length) { return; }
+    var tr = traces[Math.floor(Math.random() * traces.length)];
+    var segs = [], total = 0;
+    for (var i = 1; i < tr.length; i++) { var d = Math.abs(tr[i][0] - tr[i - 1][0]) + Math.abs(tr[i][1] - tr[i - 1][1]); segs.push(d); total += d; }
+    pulses.push({ tr: tr, segs: segs, total: total, d: 0, v: rnd(60, 130), mag: Math.random() < 0.2 });
+  };
+  var at = function (p, dist) {
+    var tr = p.tr;
+    for (var i = 0; i < p.segs.length; i++) {
+      if (dist <= p.segs[i]) { var k = dist / p.segs[i]; return [tr[i][0] + (tr[i + 1][0] - tr[i][0]) * k, tr[i][1] + (tr[i + 1][1] - tr[i][1]) * k]; }
+      dist -= p.segs[i];
+    }
+    return tr[tr.length - 1];
+  };
+
+  var last = 0;
+  var frame = function (ts) {
+    raf = 0;
+    var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016; last = ts;
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(base, 0, 0, W, H);
+    // Halo del cursor: ilumina las pistas cercanas
+    if (mx > -900) {
+      var g = ctx.createRadialGradient(mx, my, 0, mx, my, 220);
+      g.addColorStop(0, 'rgba(196,242,29,.10)'); g.addColorStop(1, 'rgba(196,242,29,0)');
+      ctx.fillStyle = g; ctx.fillRect(mx - 220, my - 220, 440, 440);
+    }
+    if (pulses.length < Math.max(8, traces.length / 4) && Math.random() < 0.25) { spawn(); }
+    ctx.lineCap = 'round';
+    pulses = pulses.filter(function (p) {
+      p.d += p.v * dt;
+      var head = at(p, Math.min(p.d, p.total));
+      var near = mx > -900 ? Math.max(0, 1 - Math.hypot(head[0] - mx, head[1] - my) / 240) : 0;
+      var col = p.mag ? '224,72,190' : '196,242,29';
+      var tail = 46;
+      for (var s = 0; s < 8; s++) {
+        var a = at(p, Math.max(0, Math.min(p.d, p.total) - tail * s / 8));
+        var b = at(p, Math.max(0, Math.min(p.d, p.total) - tail * (s + 1) / 8));
+        ctx.strokeStyle = 'rgba(' + col + ',' + ((0.55 + near * 0.45) * (1 - s / 8)).toFixed(3) + ')';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(' + col + ',' + (0.8 + near * 0.2) + ')';
+      ctx.beginPath(); ctx.arc(head[0], head[1], 1.8 + near * 1.6, 0, Math.PI * 2); ctx.fill();
+      return p.d < p.total + tail;
+    });
+    if (visible && !quiet) { raf = requestAnimationFrame(frame); }
+  };
+  var start = function () { if (!raf && !quiet) { last = 0; raf = requestAnimationFrame(frame); } };
+
+  build();
+  if (quiet) { for (var i = 0; i < 14; i++) { spawn(); pulses[pulses.length - 1].d = rnd(10, 200); } frame(performance.now()); return; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) { start(); } }, { rootMargin: '100px' }).observe(host);
+  } else { start(); }
+  var foot = host.parentNode;
+  foot.addEventListener('pointermove', function (e) { var r = host.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  foot.addEventListener('pointerleave', function () { mx = my = -999; });
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { build(); start(); }, 200); });
 })();

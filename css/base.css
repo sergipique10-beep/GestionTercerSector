@@ -244,3 +244,17 @@ div.row-l:hover{color:var(--ink)}div.row-l:hover p{color:var(--soft)}
 /* La cabecera flotante se aparta cuando el pie llena la pantalla (Sergi Pique - 2026-11-23) */
 .hd{transition:top .25s,transform .45s cubic-bezier(.16,1,.3,1),opacity .3s}
 .hd.away{transform:translateY(-130%);opacity:0;pointer-events:none}
+
+/* Tipografía y tonos de Conecta+: Archivo fina condensada con acento serif, papel cálido (Sergi Pique - 2026-11-23) */
+:root{--paper:#f7f6ef;--sage:#ecede2;--ink2:#1c3e2b}
+body{background:var(--paper)}
+.sec.tex{background:var(--sage)}
+.h1,.h2{font-stretch:72%;letter-spacing:-.045em;line-height:.9}
+.h2{font-size:clamp(46px,6.4vw,100px)}
+.h1{font-size:clamp(54px,7.6vw,116px)}
+.h2,.row-l h3,.card h3{color:var(--ink2)}
+.dark .h2,.mag .h2,.ph .h1{color:inherit}
+.h1 em,.h2 em{font-stretch:100%;letter-spacing:-.02em;padding-right:.04em}
+.row-l h3{font-stretch:76%;letter-spacing:-.035em;font-size:clamp(30px,3vw,46px)}
+.row-l:hover h3{color:#fff}
+.ph{background:radial-gradient(55% 60% at 74% 45%,rgba(196,242,29,.10),rgba(0,0,0,0) 70%),#12291d}

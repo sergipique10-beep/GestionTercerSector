@@ -3,567 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestión Tercer Sector · Maqueta de la home</title>
-<meta name="description" content="Maqueta de la nueva home de gestiontercersector.org">
+<title>Gestión Tercer Sector · Gestión y digitalización para entidades</title>
+<meta name="description" content="Gestión, digitalización, ayudas y formación para entidades del tercer sector. Un portal de Fundación Conecta+.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#f1f5ee}
-a{color:#12261a}a:hover{color:#b4098f}
-.w{max-width:1280px;margin:0 auto;padding-left:clamp(20px,5vw,80px);padding-right:clamp(20px,5vw,80px);box-sizing:border-box}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 24px;font:600 15px/1 'Archivo',sans-serif;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,color .3s}
-.btn:hover{transform:translateY(-2px)}
-.b-lima{background:#c4f21d;color:#12261a}.b-lima:hover{background:#d6ff3d;color:#12261a}
-.b-osc{background:#12261a;color:#f1f5ee}.b-osc:hover{background:#1c3e2b;color:#f1f5ee}
-.b-lin{box-shadow:inset 0 0 0 1.5px currentColor;background:transparent}
-.nav a{color:#f1f5ee;text-decoration:none;font:500 14px 'Archivo',sans-serif;opacity:.86;transition:opacity .2s}
-.nav a:hover{opacity:1;color:#c4f21d}
-.rot{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom}
-.rot span{display:block;animation:rot 12s cubic-bezier(.7,0,.2,1) infinite}
-@keyframes rot{0%,14%{transform:translateY(0)}20%,34%{transform:translateY(-1.15em)}40%,54%{transform:translateY(-2.3em)}60%,74%{transform:translateY(-3.45em)}80%,94%{transform:translateY(-4.6em)}100%{transform:translateY(-5.75em)}}
-.glass{background:rgba(241,245,238,.06);border:1px solid rgba(241,245,238,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px}
-.gauge{stroke-dasharray:283;stroke-dashoffset:283;animation:gauge 2.4s 1s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes gauge{to{stroke-dashoffset:107}}
-.blink{animation:blink 1.2s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-.scan{position:absolute;left:0;right:0;height:60px;background:linear-gradient(180deg,rgba(196,242,29,0),rgba(196,242,29,.10),rgba(196,242,29,0));animation:scan 4s linear infinite}
-@keyframes scan{from{top:-60px}to{top:100%}}
-.need{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:28px;background:#fff;border:1px solid #dfe3d6;text-decoration:none;color:#12261a;overflow:hidden;transition:background .45s,color .45s,transform .5s cubic-bezier(.16,1,.3,1),border-color .45s}
-.need:hover{background:#0b1a10 url(img/verde.jpg) 30% 40%/260% auto;color:#f1f5ee;transform:translateY(-6px);border-color:#0b1a10;box-shadow:inset 0 0 0 2000px rgba(5,12,8,.62),0 30px 60px rgba(18,38,26,.25)}
-.need:hover .need-ico{color:#c4f21d;background:#1c3e2b}
-.need:hover .need-sub{color:#c3cdc5}
-.need:hover .need-go{background:#c4f21d;color:#12261a;transform:rotate(-45deg)}
-.need-ico{width:64px;height:64px;border-radius:18px;background:#e9efe0;color:#1c3e2b;display:flex;align-items:center;justify-content:center;transition:background .45s,color .45s}
-.need-go{position:absolute;top:24px;right:24px;width:40px;height:40px;border-radius:50%;background:#f1f5ee;display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s}
-.need-sub{color:#4d5f53;transition:color .45s}
-.spin{transform-origin:center;animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.pulse{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{opacity:.25}}
-.dash{stroke-dasharray:4 5;animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-18}}
-.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
-.ticker{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:48px;width:max-content;animation:mar 50s linear infinite;align-items:center}
-.ticker:hover .track{animation-play-state:paused}
-@keyframes mar{to{transform:translateX(-50%)}}
-.bar{transform-origin:bottom;animation:grow 2.6s cubic-bezier(.16,1,.3,1) infinite alternate}
-@keyframes grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
-.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;padding-bottom:8px}
-.rail::-webkit-scrollbar{display:none}
-.rail.drag{cursor:grabbing;scroll-snap-type:none}
-.prog{flex:0 0 380px;scroll-snap-align:start;border-radius:28px;overflow:hidden;background:#fff;border:1px solid #dfe3d6;text-decoration:none;color:#12261a;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.prog:hover{transform:translateY(-6px)}
-.viz{height:230px;position:relative;overflow:hidden;background:#12261a}
-.viz-grid{position:absolute;inset:-40px;background-image:linear-gradient(rgba(196,242,29,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(196,242,29,.18) 1px,transparent 1px);background-size:32px 32px;transform:perspective(500px) rotateX(55deg);animation:gridmove 6s linear infinite}
-@keyframes gridmove{to{background-position:0 32px}}
-.viz-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(224,72,190,.55) 1.5px,transparent 1.6px);background-size:18px 18px;animation:dots 9s linear infinite}
-@keyframes dots{to{background-position:36px 18px}}
-.ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1.5px solid rgba(196,242,29,.5);transform:translate(-50%,-50%);animation:ring 4s ease-out infinite}
-@keyframes ring{from{width:20px;height:20px;opacity:1}to{width:360px;height:360px;opacity:0}}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:7px 12px;font:600 12px 'Archivo',sans-serif}
-.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
-.rv.in{opacity:1;transform:none}
-.filt{border:1px solid #dfe3d6;background:#fff;border-radius:999px;padding:10px 16px;font:600 13px 'Archivo',sans-serif;color:#12261a;cursor:pointer;transition:background .25s,color .25s}
-.filt:hover{border-color:#12261a}
-.filt.on{background:#12261a;color:#f1f5ee;border-color:#12261a}
-.news{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;border:1px solid #dfe3d6;text-decoration:none;color:#12261a;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.news:hover{transform:translateY(-6px)}
-.news:hover .nimg{transform:scale(1.06)}
-.nimg{height:190px;transition:transform .8s cubic-bezier(.16,1,.3,1)}
-.n-dig{background:radial-gradient(circle at 30% 40%,#c4f21d 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,#e048be 0 4%,transparent 5%),repeating-linear-gradient(90deg,rgba(196,242,29,.15) 0 1px,transparent 1px 24px),#12261a}
-.n-ayu{background:conic-gradient(from 200deg at 70% 55%,#c4f21d,#1c3e2b 40%,#12261a 60%,#c4f21d)}
-.n-eco{background:repeating-linear-gradient(135deg,#b4098f 0 2px,transparent 2px 16px),linear-gradient(160deg,#3d0a33,#12261a)}
-.n-seg{background:radial-gradient(circle at 50% 120%,#c4f21d 0 30%,transparent 31%),repeating-radial-gradient(circle at 50% 120%,rgba(241,245,238,.12) 0 2px,transparent 2px 22px),#1c3e2b}
-.cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.g-need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.g-club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center}
-.g-news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.g-foot{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
-.hero-side{position:absolute;right:clamp(20px,4vw,72px);top:150px;width:500px;height:620px;z-index:2;--px:0;--py:0}
-.fcard{position:absolute;border-radius:20px;padding:16px 18px;transition:transform .9s cubic-bezier(.16,1,.3,1);animation:flo 6s ease-in-out infinite}
-@keyframes flo{50%{translate:0 -8px}}
-.f1{right:-30px;top:-10px;width:230px;transform:translate(calc(var(--px)*-18px),calc(var(--py)*-14px))}
-.f2{right:-50px;top:300px;width:240px;transform:translate(calc(var(--px)*22px),calc(var(--py)*18px));animation-delay:-2s}
-.f3{left:-70px;bottom:-30px;width:240px;transform:translate(calc(var(--px)*-12px),calc(var(--py)*20px));animation-delay:-4s}
-.logo-c{position:absolute;left:20px;top:40px;width:520px;height:520px;transform:translate(calc(var(--px)*8px),calc(var(--py)*8px));transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
-.dec{font-variant-ligatures:none}
-.deck{position:absolute;right:clamp(40px,8vw,120px);top:190px;width:420px;height:470px;z-index:2;perspective:1200px}
-.deck-in{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--tx,0)*14deg)) rotateX(calc(var(--ty,0)*-12deg));transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.deck::before{content:"";position:absolute;left:-40px;top:40px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#c4f21d 0%,rgba(196,242,29,0) 70%);filter:blur(30px);opacity:.55;animation:blob1 9s ease-in-out infinite alternate}
-.deck::after{content:"";position:absolute;right:-60px;bottom:40px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,#e048be 0%,rgba(224,72,190,0) 70%);filter:blur(34px);opacity:.5;animation:blob2 11s ease-in-out infinite alternate}
-@keyframes blob1{to{transform:translate(120px,80px) scale(1.15)}}
-@keyframes blob2{to{transform:translate(-110px,-90px) scale(.9)}}
-.dk{position:absolute;left:0;top:0;width:420px;height:330px;border-radius:28px;padding:30px;box-sizing:border-box;text-decoration:none;color:#f8fbf3;overflow:hidden;
-backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
-border:1px solid rgba(255,255,255,.28);
-box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.28),inset 0 0 40px rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.25),0 18px 36px rgba(0,0,0,.30),0 60px 120px rgba(0,0,0,.35);
-transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s,filter .9s}
-.dk::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at calc(30% + var(--tx,0) * 160%) calc(20% + var(--ty,0) * 160%),rgba(255,255,255,.42),rgba(255,255,255,.08) 38%,rgba(255,255,255,0) 60%);mix-blend-mode:soft-light}
-.dk::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.18) 48%,rgba(255,255,255,0) 60%);background-size:260% 100%;background-position:calc(100% - (var(--tx,0) + .5) * 100%) 0;transition:background-position .5s}
-.dk>*{position:relative;z-index:1}
-.p0{transform:translate3d(0,0,60px);opacity:1;z-index:4}
-.p1{transform:translate3d(26px,48px,0) scale(.95);opacity:.9;z-index:3;filter:brightness(.85)}
-.p2{transform:translate3d(52px,96px,-60px) scale(.9);opacity:.7;z-index:2;filter:brightness(.7)}
-.p3{transform:translate3d(-60px,-30px,-120px) rotate(-8deg) scale(.86);opacity:0;z-index:1;pointer-events:none}
-.dk1{background:linear-gradient(145deg,rgba(196,242,29,.42),rgba(196,242,29,.10) 60%,rgba(28,62,43,.35))}
-.dk2{background:linear-gradient(145deg,rgba(241,245,238,.30),rgba(241,245,238,.08) 60%,rgba(28,62,43,.30))}
-.dk3{background:linear-gradient(145deg,rgba(224,72,190,.45),rgba(224,72,190,.12) 60%,rgba(61,10,51,.35))}
-.dk4{background:linear-gradient(145deg,rgba(28,62,43,.55),rgba(18,38,26,.25) 60%,rgba(196,242,29,.10))}
-.dk:hover{color:#fff}
-.chat{position:relative;max-width:540px;margin-left:auto;width:100%}
-.ch-head{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(241,245,238,.12)}
-.ch-ava{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 12px 'Archivo',sans-serif}
-.ch-ava.g{background:#c4f21d;color:#12261a}
-.ch-ava.e{background:#f1f5ee;color:#12261a}
-.ch-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 6px}
-.ch-tab{border:1px solid rgba(241,245,238,.2);background:transparent;color:#c9d4cc;border-radius:999px;padding:8px 14px;font:600 12.5px 'Archivo',sans-serif;cursor:pointer;transition:background .25s,color .25s}
-.ch-tab:hover{border-color:#c4f21d;color:#f1f5ee}
-.ch-tab.on{background:#f1f5ee;color:#12261a;border-color:#f1f5ee}
-.ch-body{display:flex;flex-direction:column;gap:14px;min-height:430px;padding-top:14px}
-.ch-msg{display:flex;align-items:flex-end;gap:10px;animation:chin .55s cubic-bezier(.16,1,.3,1) both}
-.ch-msg.g{flex-direction:row-reverse}
-.ch-msg.cont{padding-left:50px}.ch-msg.g.cont{padding-left:0;padding-right:50px}
-@keyframes chin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.ch-col{display:flex;flex-direction:column;gap:6px;max-width:78%}
-.ch-msg.g .ch-col{align-items:flex-end}
-.ch-who{font-size:11.5px;color:#aebcb2}
-.ch-bub{display:inline-block;padding:13px 16px;border-radius:20px;font-size:15px;line-height:1.45}
-.ch-msg.e .ch-bub{background:#f1f5ee;color:#12261a;border-bottom-left-radius:6px}
-.ch-msg.g .ch-bub{background:#c4f21d;color:#12261a;border-bottom-right-radius:6px}
-.ch-bub.typing{display:inline-flex;gap:5px;padding:16px 18px}
-.ch-bub.typing i{width:7px;height:7px;border-radius:50%;background:#12261a;opacity:.35;animation:tdot 1s ease-in-out infinite}
-.ch-bub.typing i:nth-child(2){animation-delay:.15s}.ch-bub.typing i:nth-child(3){animation-delay:.3s}
-@keyframes tdot{50%{opacity:1;transform:translateY(-3px)}}
-.ch-att{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;border:1px solid rgba(196,242,29,.45);background:rgba(8,17,12,.55);color:#f1f5ee}
-.ch-att-ic{width:28px;height:28px;border-radius:50%;background:#c4f21d;color:#12261a;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-@media (prefers-reduced-motion:reduce){.ch-msg,.ch-bub.typing i{animation:none}}
-.mc-wrap{position:relative;perspective:1400px;--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;padding:30px 0}
-.mc-glow{position:absolute;left:50%;top:50%;width:520px;height:320px;transform:translate(-50%,-40%);background:radial-gradient(ellipse,rgba(196,242,29,.35),rgba(196,242,29,0) 65%);filter:blur(30px)}
-.mc{position:relative;display:block;width:min(100%,480px);aspect-ratio:1.586;margin:0 auto;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip,0deg)));transition:transform .5s cubic-bezier(.16,1,.3,1);animation:mcfloat 6s ease-in-out infinite;font-family:'Archivo',sans-serif;text-align:left}
-.mc.flipped{--flip:180deg}
-@keyframes mcfloat{50%{translate:0 -10px}}
-.mc-face{position:absolute;inset:0;border-radius:20px;padding:26px 28px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.4),0 30px 60px rgba(0,0,0,.45),0 80px 140px rgba(0,0,0,.35)}
-.mc-front{color:#12261a;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(155deg,#efffa8 0%,#c4f21d 30%,#8cae00 62%,#dcff66 100%)}
-.mc-back{color:#f1f5ee;transform:rotateY(180deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,rgba(0,0,0,.10) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(155deg,#5f7064 0%,#27332b 38%,#111813 70%,#475549 100%)}
-.mc-row{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.mc-holo{position:absolute;inset:0;background:conic-gradient(from calc(var(--ry) * 6) at var(--gx) var(--gy),#ff9be9,#9be7ff,#e9ff8a,#ffd39b,#ff9be9);mix-blend-mode:overlay;opacity:.55;-webkit-mask-image:radial-gradient(260px circle at var(--gx) var(--gy),#000,transparent 70%);mask-image:radial-gradient(260px circle at var(--gx) var(--gy),#000,transparent 70%)}
-.mc-sheen{position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.7) 46%,rgba(255,255,255,.1) 52%,rgba(255,255,255,0) 62%);background-size:300% 100%;background-position:calc(100% - var(--gx)) 0;mix-blend-mode:overlay}
-.mc-chip{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:46px;height:36px;padding:4px;box-sizing:border-box;border-radius:7px;background:linear-gradient(135deg,#f3f5ef,#a9b0a6 45%,#e3e7df 70%,#8e968b);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.35)}
-.mc-chip i{border:1px solid rgba(0,0,0,.25);border-radius:2px}
-.mc-num{position:relative;margin-top:22px;font-size:15px;letter-spacing:.14em;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.mc-stripe{position:absolute;left:0;right:0;top:22px;height:42px;background:linear-gradient(180deg,#050806,#1b221d)}
-.mc-back > .mono:first-of-type{margin-top:62px}
-.mc-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:12px;font-size:13px;color:#dfe6dc}
-@media (prefers-reduced-motion:reduce){.mc{animation:none;transition:none}}
-.fboard{position:relative;border-radius:22px;padding:18px 18px 14px;background:linear-gradient(180deg,#3a463e 0%,#1b241e 6%,#121914 94%,#2c3730 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.5),0 30px 70px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
-.fb-head{display:flex;align-items:center;gap:12px;padding:4px 6px 14px;font-size:12px;letter-spacing:.14em;color:#c9d4cc}
-.fb-live{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:#c4f21d;font-size:11px}
-.fb-screw{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c9d1cb,#5f6b63 60%,#2a332d);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
-.fb-cols,.fb-row{display:grid;grid-template-columns:18ch 9ch 14ch 8ch;gap:10px;justify-content:space-between}
-.fb-cols{padding:0 6px 8px;font-size:10px;letter-spacing:.14em;color:#7f9184}
-.fb-row{padding:5px 6px;border-top:1px solid rgba(0,0,0,.55);box-shadow:0 -1px 0 rgba(255,255,255,.04)}
-.fb-cell,.fb-ok,.fb-run{display:flex;gap:1px;white-space:pre}
-.ch{position:relative;display:inline-flex;align-items:center;justify-content:center;width:1ch;height:1.7em;padding:0 .12ch;font:600 13px/1 'JetBrains Mono',monospace;color:#f1f5ee;background:linear-gradient(180deg,#2a352e 0%,#1a221c 49%,#0e140f 51%,#1f2922 100%);border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);animation:chf .22s cubic-bezier(.3,0,.2,1) both}
-.ch::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.7)}
-.fb-ok .ch{color:#c4f21d;text-shadow:0 0 6px rgba(196,242,29,.5)}
-.fb-run .ch{color:#f3a6e0;text-shadow:0 0 6px rgba(224,72,190,.5)}
-@keyframes chf{0%{transform:rotateX(-90deg);filter:brightness(1.8)}60%{transform:rotateX(10deg)}100%{transform:none;filter:none}}
-.fb-foot{display:flex;justify-content:space-between;padding:12px 6px 0;font-size:10px;color:#7f9184}
-@media (max-width:900px){.fb-cols,.fb-row{grid-template-columns:16ch 8ch 12ch 7ch}.ch{font-size:11px}}
-@media (prefers-reduced-motion:reduce){.ch{animation:none}}
-.flaps{display:inline-flex;gap:.06em;vertical-align:-.12em;margin:0 .08em;perspective:400px}
-.flap{position:relative;display:inline-flex;align-items:center;justify-content:center;width:.66em;height:.98em;border-radius:.09em;font:700 .78em/1 'Archivo',sans-serif;font-stretch:80%;color:#c4f21d;background:linear-gradient(180deg,#3d4a41 0%,#222c25 49.5%,#141b16 50.5%,#29342c 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.5),0 .04em .08em rgba(0,0,0,.45),0 .12em .3em rgba(0,0,0,.35);transform-origin:50% 50%;animation:flp .16s cubic-bezier(.3,0,.2,1)}
-.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:rgba(0,0,0,.65);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.flap::before{content:"";position:absolute;left:-.04em;right:-.04em;top:44%;height:12%;background:radial-gradient(circle at 0 50%,#0b120d 30%,transparent 32%),radial-gradient(circle at 100% 50%,#0b120d 30%,transparent 32%)}
-.flap .fl-v{position:relative;text-shadow:0 0 .2em rgba(196,242,29,.45)}
-.flap.dot{width:.22em;background:none;box-shadow:none;animation:none;color:#c4f21d}
-.flap.dot::after,.flap.dot::before{display:none}
-@keyframes flp{0%{transform:rotateX(-80deg);filter:brightness(1.6)}100%{transform:none;filter:none}}
-@media (prefers-reduced-motion:reduce){.flap{animation:none}}
-.metal::before,.metal::after{display:none}
-.metal .dk{backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.12),0 2px 3px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.42),0 70px 120px rgba(0,0,0,.38)}
-.metal .dk::before{background:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.65) 46%,rgba(255,255,255,.15) 52%,rgba(255,255,255,0) 62%);background-size:300% 100%;background-position:calc(100% - (var(--tx,0) + .5) * 100%) 0;mix-blend-mode:overlay;transition:background-position .4s}
-.metal .dk::after{background:radial-gradient(220px 120px at calc(40% + var(--tx,0) * 120%) calc(15% + var(--ty,0) * 100%),rgba(255,255,255,.45),rgba(255,255,255,0) 70%);mix-blend-mode:screen}
-.metal .dk1{color:#12261a;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(160deg,#ecff9a 0%,#c4f21d 32%,#8eb000 66%,#d8ff5c 100%)}
-.metal .dk2{color:#12261a;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,rgba(0,0,0,.05) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(160deg,#ffffff 0%,#d3dacf 30%,#97a293 62%,#e8ede4 100%)}
-.metal .dk3{color:#fff;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.08) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(160deg,#ff9be9 0%,#e048be 34%,#8e1475 68%,#f27fd8 100%)}
-.metal .dk4{color:#f1f5ee;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,rgba(0,0,0,.10) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(160deg,#66776b 0%,#2b382f 38%,#121a15 70%,#4b5a4f 100%)}
-.metal .dk:hover{color:inherit}
-.metal .pbar{background:rgba(0,0,0,.22);box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.35)}
-.metal .dk1 .pbar i,.metal .dk2 .pbar i{background:linear-gradient(90deg,#12261a,#2f5a3c);box-shadow:none}
-.metal .dk3 .pbar i,.metal .dk4 .pbar i{background:linear-gradient(90deg,#c4f21d,#ecff9a)}
-.pbar{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.3);overflow:hidden}
-.pbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#c4f21d,#e9ff8a);box-shadow:0 0 12px rgba(196,242,29,.6);animation:pf 2.6s cubic-bezier(.16,1,.3,1) infinite alternate}
-@keyframes pf{from{width:20%}to{width:92%}}
-.hl{background:linear-gradient(transparent 62%,rgba(196,242,29,.35) 62%)}
-.w1{animation:up 1s cubic-bezier(.16,1,.3,1) both}
-@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-@media (max-width:1180px){.deck{display:none}}
-@media (prefers-reduced-motion:reduce){.pbar i,.w1,.dk,.deck::before,.deck::after{animation:none;transition:none}}
-.hero-tex-unused{position:absolute;inset:-6%;background:url(img/verde.jpg) center/cover;animation:kb 38s ease-in-out infinite alternate;transform-origin:70% 40%}
-@keyframes kb{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-2%,1.5%,0)}}
-.hero{--mx:70%;--my:40%}
-.hero-lens{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(196,242,29,.20),rgba(196,242,29,.06) 40%,rgba(196,242,29,0) 70%);mix-blend-mode:screen;transition:background .2s}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(241,245,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(241,245,238,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(520px circle at var(--mx) var(--my),#000,transparent 75%);mask-image:radial-gradient(520px circle at var(--mx) var(--my),#000,transparent 75%)}
-.tex-dark{background:#07120b}
-.testi{position:relative}
-.q-glyph{position:absolute;right:4%;top:-60px;font:400 520px/1 'Instrument Serif',serif;color:transparent;-webkit-text-stroke:1.5px rgba(196,242,29,.22);pointer-events:none;animation:flo 9s ease-in-out infinite}
-.q-orb{position:absolute;left:-160px;bottom:-200px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(224,72,190,.28),rgba(224,72,190,0) 65%);filter:blur(10px)}
-.g-testi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:center}
-.t-card{position:relative;border-radius:32px;padding:48px;background:linear-gradient(#0f2116,#0f2116) padding-box,conic-gradient(from var(--ang,0deg),#c4f21d,#e048be,#12261a 40%,#c4f21d) border-box;border:1.5px solid transparent;animation:ang 8s linear infinite}
-@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes ang{to{--ang:360deg}}
-.t-key{animation:tin .8s cubic-bezier(.16,1,.3,1) both}
-@keyframes tin{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-.t-av{width:48px;height:48px;border-radius:50%;background:#c4f21d;color:#12261a;display:inline-flex;align-items:center;justify-content:center;font:700 15px 'Archivo',sans-serif}
-.tdot{position:relative;width:64px;height:6px;border-radius:6px;border:0;padding:0;background:rgba(241,245,238,.16);cursor:pointer;overflow:hidden}
-.tdot .t-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#c4f21d}
-.tdot.on .t-fill{animation:tfill 6s linear forwards}
-@keyframes tfill{to{width:100%}}
-@media (max-width:900px){.g-testi{grid-template-columns:minmax(0,1fr)}.q-glyph{font-size:300px}}
-@media (prefers-reduced-motion:reduce){.q-glyph,.t-card,.t-key,.tdot.on .t-fill{animation:none}.tdot.on .t-fill{width:100%}}
-.live{width:8px;height:8px;border-radius:50%;background:#c4f21d;box-shadow:0 0 0 0 rgba(196,242,29,.6);animation:ping 2s ease-out infinite}
-@keyframes ping{to{box-shadow:0 0 0 12px rgba(196,242,29,0)}}
-.tex-full{background:#07120b}
-.tex-full::before{content:"";position:absolute;inset:-4%;background:url(img/verde.jpg) center/cover;animation:kb 40s ease-in-out infinite alternate}
-.tex-full::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,8,.78) 0%,rgba(5,12,8,.35) 45%,rgba(5,12,8,.7) 100%)}
-.bol::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(18,38,26,.12) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 50% 60%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 50% 60%,#000,transparent 70%)}
-.bol>*{position:relative;z-index:1}
-.tex-light::after{background:linear-gradient(180deg,rgba(5,12,8,.25),rgba(5,12,8,.45))}
-.tex-full>*{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.tex-full::before{animation:none}}
-.tex-dark::before{content:"";position:absolute;inset:0;background:url(img/verde-blur.jpg) center/cover;opacity:.55;animation:kb 46s ease-in-out infinite alternate}
-.tex-dark::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 15% 20%,rgba(7,18,11,.2),rgba(7,18,11,.85) 70%),linear-gradient(180deg,rgba(7,18,11,.4),rgba(7,18,11,.85))}
-.tex-dark>*{position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){.hero-tex,.tex-dark::before{animation:none}}
-@media (max-width:1180px){.hero-side{display:none}}
-@media (prefers-reduced-motion:reduce){.fcard{animation:none}}
-.photo{position:absolute;inset:0 0 40px 40px;border-radius:32px;overflow:hidden;background:#1c3e2b;box-shadow:0 40px 90px rgba(0,0,0,.45)}
-.ph-fill{position:absolute;inset:0;background:radial-gradient(ellipse at 35% 40%,#4a6b4f 0%,rgba(74,107,79,0) 55%),radial-gradient(ellipse at 70% 65%,#5a3a52 0%,rgba(90,58,82,0) 50%),linear-gradient(160deg,#2a4a33,#14261b);filter:saturate(.9)}
-.ph-note{position:absolute;left:24px;top:24px;right:24px;font-size:11px;color:rgba(241,245,238,.55)}
-.scanv{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,rgba(196,242,29,0),rgba(196,242,29,.08),rgba(196,242,29,0));animation:scan 6s linear infinite}
-.photo-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:linear-gradient(0deg,rgba(8,17,12,.85),rgba(8,17,12,0))}
-.ar{position:absolute;opacity:0;animation:arc 16s infinite}
-.ar .br{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border:1.5px solid #c4f21d;border-radius:6px;-webkit-mask:linear-gradient(#000 0 0) top left/8px 8px no-repeat,linear-gradient(#000 0 0) top right/8px 8px no-repeat,linear-gradient(#000 0 0) bottom left/8px 8px no-repeat,linear-gradient(#000 0 0) bottom right/8px 8px no-repeat;mask:linear-gradient(#000 0 0) top left/8px 8px no-repeat,linear-gradient(#000 0 0) top right/8px 8px no-repeat,linear-gradient(#000 0 0) bottom left/8px 8px no-repeat,linear-gradient(#000 0 0) bottom right/8px 8px no-repeat}
-.ar .ln{position:absolute;left:14px;top:0;width:46px;height:1.5px;background:#c4f21d;transform-origin:left;transform:rotate(-24deg)}
-.ar .lab{position:absolute;left:58px;top:-34px;white-space:nowrap;background:rgba(8,17,12,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(196,242,29,.35);color:#f1f5ee;border-radius:12px;padding:9px 13px;font:500 13.5px 'Archivo',sans-serif}
-.ar .lab i{font-style:normal;color:#12261a;background:#c4f21d;border-radius:50%;display:inline-flex;width:18px;height:18px;align-items:center;justify-content:center;font-size:11px;margin-right:6px}
-.a1{left:22%;top:30%;animation-delay:0s}.a2{left:52%;top:52%;animation-delay:4s}.a3{left:18%;top:66%;animation-delay:8s}.a4{left:46%;top:22%;animation-delay:12s}
-@keyframes arc{0%{opacity:0;transform:scale(.9)}3%{opacity:1;transform:none}22%{opacity:1}27%{opacity:0}100%{opacity:0}}
-.mosaic{position:relative;aspect-ratio:600/460;border-radius:28px;background:radial-gradient(circle at 50% 48%,rgba(196,242,29,.10),rgba(196,242,29,0) 55%),#0f1f15;border:1px solid rgba(241,245,238,.1)}
-.mosaic line{stroke:rgba(241,245,238,.14);stroke-width:1;transition:stroke .3s}
-.mosaic line.on{stroke:#c4f21d;stroke-width:1.6;stroke-dasharray:4 5;animation:dash 1s linear infinite}
-.hub{position:absolute;left:50%;top:47.8%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:#c4f21d;color:#12261a;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px rgba(196,242,29,.12),0 0 0 22px rgba(196,242,29,.05)}
-.ent{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1.5px solid rgba(241,245,238,.35);background:#1c3e2b;color:#f1f5ee;font:600 12px 'Archivo',sans-serif;cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}
-.ent.m{border-color:rgba(224,72,190,.6)}
-.ent.on{background:#e048be;color:#fff;border-color:#e048be;transform:scale(1.25);z-index:2}
-.mos-tip{position:absolute;left:18px;top:16px;max-width:240px;background:rgba(8,17,12,.7);border:1px solid rgba(241,245,238,.12);border-radius:16px;padding:12px 14px}
-.g-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:center}
-.mapa-c{position:relative;--px:0;--py:0}
-@media (max-width:900px){.g-cta{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.ar{animation:none;opacity:1}.scanv{animation:none}.mosaic line.on{animation:none}}
-@media (max-width:900px){.g-need,.g-news{grid-template-columns:minmax(0,1fr)}.g-club,.g-foot{grid-template-columns:minmax(0,1fr)}.cnt{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none !important}.prog{flex-basis:300px}}
-@media (prefers-reduced-motion:reduce){.rot span,.gauge,.blink,.scan,.spin,.pulse,.dash,.bob,.track,.bar,.viz-grid,.viz-dots,.ring{animation:none}.gauge{stroke-dashoffset:107}.rv{opacity:1;transform:none}}
-.fh-track{position:relative;height:1500px}
-.fh-hero{position:sticky;top:0;height:900px;overflow:hidden;background:radial-gradient(900px 600px at 68% 55%,#173322 0%,rgba(23,51,34,0) 65%),radial-gradient(700px 500px at 8% 100%,#2a0b24 0%,rgba(42,11,36,0) 60%),linear-gradient(180deg,#060d09 0%,#0a1610 55%,#08110c 100%)}
-.fh-tree{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:68% 100%;transform:translateY(calc(var(--p) * -60px)) scale(calc(1 + var(--p) * .42));cursor:crosshair}
-.fh-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,9,.92) 0%,rgba(6,13,9,.55) 34%,rgba(6,13,9,0) 58%),linear-gradient(0deg,rgba(6,13,9,.85) 0%,rgba(6,13,9,0) 30%)}
-.fh-nav{position:relative;z-index:3;display:flex;align-items:center;gap:32px;padding-top:26px;padding-bottom:26px;animation:fh-fade .8s .1s both}
-.fh-nav nav{display:flex;gap:28px;margin-left:auto}
-.fh-nav nav a{position:relative;color:#dfe6dc;text-decoration:none;font-size:14px;font-weight:500}
-.fh-nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:#c4f21d;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.fh-nav nav a:hover{color:#f1f5ee}.fh-nav nav a:hover::after{transform:scaleX(1)}
-.fh-copy{position:relative;z-index:2;padding-top:120px;transform:translateY(calc(var(--p) * -140px));opacity:calc(1 - var(--p) * 1.5)}
-.fh-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 28px;font-size:13px;color:#c4f21d;animation:fh-fade .8s .35s both}
-.fh-seed{width:8px;height:8px;border-radius:50%;background:#c4f21d;box-shadow:0 0 0 0 rgba(196,242,29,.6);animation:fh-ping 2s 1s ease-out infinite}
-.fh-h1{margin:0;font:400 clamp(64px,8.6vw,132px)/.9 'Instrument Serif',serif;letter-spacing:-.018em}
-.fh-ln{display:block;overflow:hidden;padding-bottom:.06em}
-.fh-ln > span{display:inline-block;animation:fh-rise 1.1s cubic-bezier(.16,1,.3,1) both}
-.fh-l1 > span{animation-delay:.5s}.fh-l2 > span{animation-delay:.68s}
-.fh-h1 em{color:#c4f21d;font-style:italic;text-shadow:0 0 40px rgba(196,242,29,.25)}
-.fh-sub{margin:30px 0 0;max-width:470px;font-size:19px;line-height:1.55;color:#c9d4cc;animation:fh-fade 1s .95s both}
-.fh-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px;animation:fh-fade 1s 1.1s both}
-.fh-btn{position:relative;display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:17px 26px;font:600 15px/1 'Archivo',sans-serif;text-decoration:none;border:0;overflow:hidden;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s,background .3s,color .3s}
-.fh-btn .fh-ar{display:inline-block;transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.fh-btn:hover{transform:translateY(-3px)}
-.fh-btn:hover .fh-ar{transform:translateX(5px)}
-.fh-b1{background:#c4f21d;color:#0a1610;box-shadow:0 0 0 0 rgba(196,242,29,.0)}
-.fh-b1:hover{color:#0a1610;box-shadow:0 14px 40px rgba(196,242,29,.35),0 0 0 6px rgba(196,242,29,.12)}
-.fh-b2{color:#f1f5ee;box-shadow:inset 0 0 0 1.5px rgba(241,245,238,.5)}
-.fh-b2:hover{color:#0a1610;background:#f1f5ee;box-shadow:inset 0 0 0 1.5px #f1f5ee}
-.fh-hint{position:absolute;left:50%;bottom:30px;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;color:#aebcb2;letter-spacing:.14em;animation:fh-fade 1s 2.4s both;opacity:calc(1 - var(--p) * 3)}
-.fh-hint i{display:block;width:1.5px;height:40px;background:linear-gradient(#c4f21d,rgba(196,242,29,0));animation:fh-drip 1.8s ease-in-out infinite}
-.fh-legend{position:absolute;right:clamp(20px,5vw,80px);bottom:34px;z-index:3;font-size:11px;color:#7f9184;animation:fh-fade 1s 2.8s both;opacity:calc(1 - var(--p) * 3)}
-.fh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.fh-next{position:relative;background:#f1f5ee;color:#12261a;padding:0 0 110px;margin-top:-1px}
-.fh-roots path{fill:none;stroke:#12261a;stroke-width:1.5;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.6s cubic-bezier(.16,1,.3,1)}
-.fh-roots .fh-r2{transition-delay:.25s}.fh-roots .fh-r3{transition-delay:.4s}
-.fh-next.in .fh-roots path{stroke-dashoffset:0}
-.fh-roots circle{fill:#c4f21d;stroke:#12261a;stroke-width:1.5;opacity:0;transition:opacity .4s 1.4s}
-.fh-next.in .fh-roots circle{opacity:1}
-@keyframes fh-fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes fh-rise{from{transform:translateY(105%)}to{transform:none}}
-@keyframes fh-ping{to{box-shadow:0 0 0 14px rgba(196,242,29,0)}}
-@keyframes fh-drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:900px){.fh-nav nav{display:none}.fh-copy{padding-top:60px}}
-@media (prefers-reduced-motion:reduce){.fh-nav,.fh-eyebrow,.fh-ln > span,.fh-sub,.fh-ctas,.fh-hint,.fh-legend,.fh-seed,.fh-hint i{animation:none}.fh-roots path{stroke-dashoffset:0;transition:none}.fh-roots circle{opacity:1;transition:none}}
-.fh-track{--p:0;position:relative;height:1500px}
-.fh-bar{position:relative;z-index:3;background:rgba(6,13,9,.6);border-bottom:1px solid rgba(241,245,238,.08)}
-.fh-bar .w{display:flex;gap:22px;flex-wrap:wrap;align-items:center;padding-top:9px;padding-bottom:9px;font:500 12px 'Archivo',sans-serif;color:#aebcb2}
-.fh-roots{position:absolute;left:0;top:0;width:100%;height:120px;display:block}
-.fh-next{color:#12261a}
-.fh-hero a.fh-btn{text-decoration:none}
-
-/* Footer «La placa» (Sergi Pique - 2026-11-20) */
-.fx{--fx:-999px;--fy:-999px;position:relative;height:900px;box-sizing:border-box;display:flex;flex-direction:column;background:#050b07;color:#f1f5ee;overflow:hidden;border-top:1px solid #1d3325}
-.fx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(196,242,29,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(196,242,29,.025) 1px,transparent 1px);background-size:80px 80px;background-position:-1px -1px;pointer-events:none}
-.fx::after{content:"";position:absolute;inset:0;background:radial-gradient(520px 520px at var(--fx) var(--fy),rgba(196,242,29,.07),transparent 70%);pointer-events:none}
-.fx .w{position:relative;z-index:1}
-.fx-mono{font:500 12px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em}
-.fx-row{border-bottom:1px solid #1d3325}
-.fx-status{display:grid;grid-template-columns:auto 1fr auto;gap:0;align-items:stretch}
-.fx-status > *{display:flex;align-items:center;gap:10px;padding:16px 24px;border-right:1px solid #1d3325;color:#b3c1b7;font-size:14px}
-.fx-status > *:first-child{padding-left:0}
-.fx-status > *:last-child{border-right:0;padding-right:0}
-.fx-dot{width:8px;height:8px;background:#c4f21d;box-shadow:0 0 0 0 rgba(196,242,29,.6);animation:fxping 2s ease-out infinite}
-.fx-dot.off{background:#e048be;animation:none}
-@keyframes fxping{to{box-shadow:0 0 0 10px rgba(196,242,29,0)}}
-.fx-cta{display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:stretch}
-.fx-cta-l{display:flex;flex-direction:column;justify-content:center;padding:40px 56px 40px 0;border-right:1px solid #1d3325}
-.fx-k{margin:0 0 16px;color:#c4f21d}
-.fx-h{margin:0;font:400 clamp(60px,6.8vw,100px)/.9 'Instrument Serif',serif;letter-spacing:-.02em}
-.fx-h em{color:#c4f21d}
-.fx-lead{margin:22px 0 0;max-width:520px;font-size:18px;line-height:1.5;color:#c9d4cc}
-.fx-cta-r{display:grid;grid-template-rows:1fr 1fr}
-.fx-act{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:20px 0 20px 28px;text-decoration:none;color:#f1f5ee;background:transparent;border:0;border-bottom:1px solid #1d3325;font:inherit;text-align:left;cursor:pointer;overflow:hidden;isolation:isolate}
-.fx-act:last-child{border-bottom:0}
-.fx-act::before{content:"";position:absolute;inset:0;z-index:-1;background:#c4f21d;transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-.fx-act:hover::before,.fx-act:focus-visible::before{transform:scaleY(1)}
-.fx-act:hover,.fx-act:focus-visible{color:#0b1a10;outline:none}
-.fx-act .fx-mono{color:inherit;opacity:.7}
-.fx-act b{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:400 32px/1 'Instrument Serif',serif}
-.fx-act b small{font:500 13px 'JetBrains Mono',monospace}
-.fx-act .fx-arr{font:400 34px/1 'Archivo',sans-serif;transition:transform .4s}
-.fx-act:hover .fx-arr{transform:translate(6px,-6px)}
-.fx-act.prim::before{transform:scaleY(1)}
-.fx-act.prim{color:#0b1a10;justify-content:flex-end}
-.fx-act.prim::after{content:"";position:absolute;inset:0;z-index:-1;background:#f1f5ee;transform:scaleY(0);transform-origin:bottom;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-.fx-act.prim:hover::after{transform:scaleY(1)}
-.fx-bus{display:block;width:100%;height:34px}
-.fx-bus path{fill:none;stroke:#1d3325;stroke-width:1.5;transition:stroke .3s}
-.fx-bus .pulse{stroke:#c4f21d;stroke-width:2;stroke-dasharray:70 2400;animation:fxrun 4.8s linear infinite}
-.fx-bus .pulse.b{animation-delay:-2.4s;stroke:#e048be}
-.fx-bus rect{fill:#050b07;stroke:#2c4a36;stroke-width:1.5;transition:fill .3s,stroke .3s}
-@keyframes fxrun{from{stroke-dashoffset:0}to{stroke-dashoffset:-2470}}
-.fx-sedes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fx-sede{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 20px 22px;border-right:1px solid #1d3325;text-decoration:none;color:#f1f5ee;transition:background .3s}
-.fx-sede:first-child{padding-left:0}
-.fx-sede:last-child{border-right:0}
-.fx-sede:hover{background:rgba(196,242,29,.04)}
-.fx-sede .fx-mono{color:#7f9384}
-.fx-sede strong{font:400 30px/1 'Instrument Serif',serif}
-.fx-sede span.tel{font:500 15px 'JetBrains Mono',monospace;color:#c9d4cc;transition:color .3s}
-.fx-sede:hover span.tel{color:#c4f21d}
-.fx:has(.s1:hover) .t1,.fx:has(.s2:hover) .t2,.fx:has(.s3:hover) .t3,.fx:has(.s4:hover) .t4{stroke:#c4f21d}
-.fx:has(.s1:hover) .n1,.fx:has(.s2:hover) .n2,.fx:has(.s3:hover) .n3,.fx:has(.s4:hover) .n4{fill:#c4f21d;stroke:#c4f21d}
-.fx-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fx-nav > *{padding:24px 20px 24px;border-right:1px solid #1d3325}
-.fx-nav > *:first-child{padding-left:0}
-.fx-nav > *:last-child{border-right:0}
-.fx-nav h4{margin:0 0 12px;font:600 12px 'Archivo',sans-serif;color:#c4f21d;letter-spacing:.12em;text-transform:uppercase}
-.fx-nav nav a{display:flex;justify-content:space-between;color:#f1f5ee;text-decoration:none;font-size:15px;padding:5px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .3s,padding .3s}
-.fx-nav nav a::after{content:"→";opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;color:#c4f21d}
-.fx-nav nav a:hover{color:#c4f21d;border-color:#1d3325;padding-left:6px}
-.fx-nav nav a:hover::after{opacity:1;transform:none}
-.fx-hrs{margin:0;padding:0;list-style:none;font:500 13.5px 'JetBrains Mono',monospace}
-.fx-hrs li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #12241a;color:#7f9384}
-.fx-hrs li.on{color:#0b1a10;background:#c4f21d;padding-left:10px;padding-right:10px;margin:0 -10px;border-color:#c4f21d}
-.fx-wm{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
-.fx-word{position:relative;display:block;width:100%;height:auto;margin-top:0}
-.fx-word text{font:800 172px 'Archivo',sans-serif;font-stretch:118%;letter-spacing:-.04em}
-.fx-word .base{fill:none;stroke:#2c4a36;stroke-width:1.2}
-.fx-word .lit{fill:#c4f21d}
-.fx-legal{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:14px 0;color:#9fb0a4;font-size:13px}
-.fx-ll{display:flex;gap:22px;flex-wrap:wrap}
-.fx-hr{margin:0 0 16px;font-size:15px;line-height:1.7;color:#f1f5ee}
-.fx-legal a{color:#b3c1b7;text-decoration:none}
-.fx-legal a:hover{color:#c4f21d}
-.fx-soc{display:flex;gap:0;padding-left:1px}
-.fx-soc a{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #1d3325;margin-left:-1px;color:#c9d4cc;transition:background .25s,color .25s}
-.fx-soc a:hover{background:#c4f21d;color:#0b1a10}
-.fx a:focus-visible,.fx button:focus-visible{outline:2px solid #c4f21d;outline-offset:2px}
-@media (max-width:900px){.fx{height:auto}.fx-status{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fx-status > *{padding:14px 0;border-right:0}.fx-cta{grid-template-columns:minmax(0,1fr)}.fx-cta-l{padding:64px 0;border-right:0;border-bottom:1px solid #1d3325}.fx-act{padding-left:0}.fx-sedes,.fx-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fx-sede,.fx-nav > *{padding-left:0;border-right:0;border-bottom:1px solid #1d3325}.fx-bus{display:none}}
-@media (prefers-reduced-motion:reduce){.fx-dot,.fx-bus .pulse{animation:none}.fx-bus .pulse{display:none}.fx-act::before,.fx-act::after{transition:none}}
-
-</style>
-<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/fuentes.css">
+<link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/pie.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
-<body>
-<!-- Maqueta navegable · Gestión Tercer Sector (Sergi Pique - 2026-11-23) -->
-<div id="app"></div>
-<template id="tpl">
-<div ref="{{ setRoot }}" style="font-family:'Archivo',system-ui,sans-serif;color:#12261a;background:#08110c;overflow-x:clip">
-
-<div class="fh-track" ref="{{ setTrack }}">
-<section class="fh-hero" aria-label="Portada de Gestión Tercer Sector">
-<canvas class="fh-tree" ref="{{ setTree }}" role="img" aria-label="Un árbol de luz lima con forma de circuito crece desde el suelo; por sus ramas viajan pulsos magenta hacia los servicios: web, nóminas, Kit Digital, ciberseguridad, contabilidad y formación en IA"></canvas>
-<div class="fh-vignette" aria-hidden="true"></div>
-<div class="fh-bar"><div class="w"><span style="color:#c4f21d">Fundación Conecta+</span><span>Gestión Tercer Sector</span><span>Conecta IA</span><span>Voluntariado.net</span><span style="margin-left:auto">Área de usuario</span></div></div>
-<header class="w fh-nav">
-<a href="index.html" style="font:700 19px 'Archivo',sans-serif;letter-spacing:-.01em;color:#f1f5ee;text-decoration:none">gestión<span style="color:#c4f21d">tercer</span>sector</a>
-<nav class="mm" aria-label="Principal"><ul class="mm-ul"><li class="mm-i"><a class="mm-top" href="servicios.html" aria-haspopup="true">Servicios<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p mm-wide"><div class="mm-cols"><div class="mm-col"><p class="mm-h">Digitalización</p><ul><li><a href="servicio-transformacion-digital.html">Transformación digital</a></li><li><a href="servicio-soporte-informatico.html">Soporte informático</a></li><li><a href="servicio-autodiagnostico-digital.html">Autodiagnóstico digital</a></li></ul></div><div class="mm-col"><p class="mm-h">Ayudas</p><ul><li><a href="servicio-kit-digital.html">Kit Digital</a></li><li><a href="servicio-kit-consulting.html">Kit Consulting</a></li></ul></div><div class="mm-col"><p class="mm-h">Gestión de la entidad</p><ul><li><a href="servicio-juridico.html">Jurídico</a></li><li><a href="servicio-laboral.html">Laboral</a></li><li><a href="servicio-economico-fiscal.html">Económico y fiscal</a></li><li><a href="servicio-seguros.html">Seguros</a></li><li><a href="servicio-gestion-integral.html">Gestión integral</a></li></ul></div><div class="mm-col"><p class="mm-h">Formación</p><ul><li><a href="servicio-formacion.html">Formación</a></li><li><a href="servicio-igualdad-de-genero.html">Igualdad de género</a></li></ul></div><div class="mm-col"><p class="mm-h">Administraciones</p><ul><li><a href="servicio-asesorias-municipales.html">Asesorías municipales</a></li></ul></div></div><a class="mm-more" href="servicios.html">Todos los servicios →</a></div></li><li class="mm-i"><a class="mm-top" href="club-gestion.html" aria-haspopup="true">Club Gestión<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p"><div class="mm-cols"><div class="mm-col"><p class="mm-h">El Club</p><ul><li><a href="club-gestion.html#ventajas">Qué es y ventajas</a></li><li><a href="club-gestion.html#aplicaciones">Aplicaciones incluidas</a></li><li><a href="club-gestion.html#modalidades">Modalidades y precio</a></li><li><a href="club-gestion.html#unete">Preinscríbete</a></li></ul></div></div><a class="mm-more" href="club-gestion.html">Todo sobre el Club →</a></div></li><li class="mm-i"><a class="mm-top" href="programa-laboratorio-digital.html" aria-haspopup="true">Programas<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p"><div class="mm-cols"><div class="mm-col"><p class="mm-h">Programas</p><ul><li><a href="programa-laboratorio-digital.html">Laboratorio Digital</a></li><li><a href="programa-asesoria-digital-saad.html">Asesoría Digital (SAAD)</a></li><li><a href="programa-digitalizaciong.html">DigitalizaciONG</a></li><li><a href="programa-espacio-agil.html">Espacio Ágil y Espazo Áxil</a></li></ul></div><div class="mm-col"><p class="mm-h" aria-hidden="true">&nbsp;</p><ul><li><a href="programa-puerto-cero.html">Puerto Cero</a></li><li><a href="programa-sherpas-digitales.html">Sherpas Digitales</a></li><li><a href="programa-jornada-pixel.html">Jornada Pixel</a></li><li><a href="programa-informe-innovacion.html">Informe Innovación y TD</a></li><li><a href="https://innovaccion.net/">InnovACCIÓN ↗</a></li></ul></div></div><a class="mm-more" href="programa-laboratorio-digital.html">Laboratorio Digital →</a></div></li><li class="mm-i"><a class="mm-top" href="recursos.html" aria-haspopup="true">Recursos<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p"><div class="mm-cols"><div class="mm-col"><p class="mm-h">Recursos</p><ul><li><a href="recursos.html#actualidad">Actualidad</a></li><li><a href="recursos.html#faq">Preguntas frecuentes</a></li><li><a href="recursos.html#biblioteca">Biblioteca</a></li><li><a href="recursos.html#descargas">Descargas</a></li></ul></div></div><a class="mm-more" href="recursos.html#buscar">Buscar en recursos →</a></div></li><li class="mm-i"><a class="mm-top" href="conocenos.html" aria-haspopup="true">Conócenos<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p"><div class="mm-cols"><div class="mm-col"><p class="mm-h">Conócenos</p><ul><li><a href="conocenos.html#que-es">Qué es GTS</a></li><li><a href="conocenos.html#objetivo">Objetivo</a></li><li><a href="conocenos.html#quien">A quién nos dirigimos</a></li><li><a href="conocenos.html#equipo">Equipo</a></li></ul></div></div><a class="mm-more" href="contacta.html">Contacta con nosotros →</a></div></li></ul></nav><details class="mnav"><summary class="mnav-btn" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav class="mnav-p" aria-label="Principal (móvil)"><details><summary>Servicios</summary><div class="mm-mlinks"><a href="servicios.html"><strong>Servicios: inicio</strong></a><a href="servicio-transformacion-digital.html">Transformación digital</a><a href="servicio-soporte-informatico.html">Soporte informático</a><a href="servicio-autodiagnostico-digital.html">Autodiagnóstico digital</a><a href="servicio-kit-digital.html">Kit Digital</a><a href="servicio-kit-consulting.html">Kit Consulting</a><a href="servicio-juridico.html">Jurídico</a><a href="servicio-laboral.html">Laboral</a><a href="servicio-economico-fiscal.html">Económico y fiscal</a><a href="servicio-seguros.html">Seguros</a><a href="servicio-gestion-integral.html">Gestión integral</a><a href="servicio-formacion.html">Formación</a><a href="servicio-igualdad-de-genero.html">Igualdad de género</a><a href="servicio-asesorias-municipales.html">Asesorías municipales</a></div></details><details><summary>Club Gestión</summary><div class="mm-mlinks"><a href="club-gestion.html"><strong>Club Gestión: inicio</strong></a><a href="club-gestion.html#ventajas">Qué es y ventajas</a><a href="club-gestion.html#aplicaciones">Aplicaciones incluidas</a><a href="club-gestion.html#modalidades">Modalidades y precio</a><a href="club-gestion.html#unete">Preinscríbete</a></div></details><details><summary>Programas</summary><div class="mm-mlinks"><a href="programa-laboratorio-digital.html"><strong>Programas: inicio</strong></a><a href="programa-laboratorio-digital.html">Laboratorio Digital</a><a href="programa-asesoria-digital-saad.html">Asesoría Digital (SAAD)</a><a href="programa-digitalizaciong.html">DigitalizaciONG</a><a href="programa-espacio-agil.html">Espacio Ágil y Espazo Áxil</a><a href="programa-puerto-cero.html">Puerto Cero</a><a href="programa-sherpas-digitales.html">Sherpas Digitales</a><a href="programa-jornada-pixel.html">Jornada Pixel</a><a href="programa-informe-innovacion.html">Informe Innovación y TD</a><a href="https://innovaccion.net/">InnovACCIÓN ↗</a></div></details><details><summary>Recursos</summary><div class="mm-mlinks"><a href="recursos.html"><strong>Recursos: inicio</strong></a><a href="recursos.html#actualidad">Actualidad</a><a href="recursos.html#faq">Preguntas frecuentes</a><a href="recursos.html#biblioteca">Biblioteca</a><a href="recursos.html#descargas">Descargas</a></div></details><details><summary>Conócenos</summary><div class="mm-mlinks"><a href="conocenos.html"><strong>Conócenos: inicio</strong></a><a href="conocenos.html#que-es">Qué es GTS</a><a href="conocenos.html#objetivo">Objetivo</a><a href="conocenos.html#quien">A quién nos dirigimos</a><a href="conocenos.html#equipo">Equipo</a></div></details><a class="mnav-cta" href="contacta.html">Pide una propuesta →</a></nav></details>
-<a class="fh-btn fh-b1" href="contacta.html" style="padding:13px 20px;font-size:14px">Pide una propuesta <span class="fh-ar" aria-hidden="true">→</span></a>
+<body class="home">
+<!-- Home · Gestión Tercer Sector en la línea de Conecta+ (Sergi Pique - 2026-11-23) -->
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="hubbar"><div class="w"><a href="#">Fundación Conecta+</a><span class="me">Gestión Tercer Sector</span><a href="#">Conecta IA</a><a href="#">Voluntariado.net</a><a class="usr" href="#">Área de usuario</a></div></div>
+<header class="hx">
+<div class="hd"><div class="w">
+<a class="logo" href="index.html">gestión<span>tercer</span>sector</a>
+<nav class="mm" aria-label="Principal"><ul class="mm-ul"><li class="mm-i"><a class="mm-top" href="servicios.html" aria-haspopup="true">Servicios<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p mm-wide"><div class="mm-cols"><div class="mm-col"><p class="mm-h">Digitalización</p><ul><li><a href="servicio-transformacion-digital.html">Transformación digital</a></li><li><a href="servicio-soporte-informatico.html">Soporte informático</a></li><li><a href="servicio-autodiagnostico-digital.html">Autodiagnóstico digital</a></li></ul></div><div class="mm-col"><p class="mm-h">Ayudas</p><ul><li><a href="servicio-kit-digital.html">Kit Digital</a></li><li><a href="servicio-kit-consulting.html">Kit Consulting</a></li></ul></div><div class="mm-col"><p class="mm-h">Gestión de la entidad</p><ul><li><a href="servicio-juridico.html">Jurídico</a></li><li><a href="servicio-laboral.html">Laboral</a></li><li><a href="servicio-economico-fiscal.html">Económico y fiscal</a></li><li><a href="servicio-seguros.html">Seguros</a></li><li><a href="servicio-gestion-integral.html">Gestión integral</a></li></ul></div><div class="mm-col"><p class="mm-h">Formación</p><ul><li><a href="servicio-formacion.html">Formación</a></li><li><a href="servicio-igualdad-de-genero.html">Igualdad de género</a></li></ul></div><div class="mm-col"><p class="mm-h">Administraciones</p><ul><li><a href="servicio-asesorias-municipales.html">Asesorías municipales</a></li></ul></div></div><a class="mm-more" href="servicios.html">Todos los servicios →</a></div></li><li class="mm-i"><a class="mm-top" href="club-gestion.html" aria-haspopup="true">Club Gestión<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p"><div class="mm-cols"><div class="mm-col"><p class="mm-h">El Club</p><ul><li><a href="club-gestion.html#ventajas">Qué es y ventajas</a></li><li><a href="club-gestion.html#aplicaciones">Aplicaciones incluidas</a></li><li><a href="club-gestion.html#modalidades">Modalidades y precio</a></li><li><a href="club-gestion.html#unete">Preinscríbete</a></li></ul></div></div><a class="mm-more" href="club-gestion.html">Todo sobre el Club →</a></div></li><li class="mm-i"><a class="mm-top" href="programa-laboratorio-digital.html" aria-haspopup="true">Programas<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p"><div class="mm-cols"><div class="mm-col"><p class="mm-h">Programas</p><ul><li><a href="programa-laboratorio-digital.html">Laboratorio Digital</a></li><li><a href="programa-asesoria-digital-saad.html">Asesoría Digital (SAAD)</a></li><li><a href="programa-digitalizaciong.html">DigitalizaciONG</a></li><li><a href="programa-espacio-agil.html">Espacio Ágil y Espazo Áxil</a></li></ul></div><div class="mm-col"><p class="mm-h" aria-hidden="true">&nbsp;</p><ul><li><a href="programa-puerto-cero.html">Puerto Cero</a></li><li><a href="programa-sherpas-digitales.html">Sherpas Digitales</a></li><li><a href="programa-jornada-pixel.html">Jornada Pixel</a></li><li><a href="programa-informe-innovacion.html">Informe Innovación y TD</a></li><li><a href="https://innovaccion.net/">InnovACCIÓN ↗</a></li></ul></div></div><a class="mm-more" href="programa-laboratorio-digital.html">Laboratorio Digital →</a></div></li><li class="mm-i"><a class="mm-top" href="recursos.html" aria-haspopup="true">Recursos<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p"><div class="mm-cols"><div class="mm-col"><p class="mm-h">Recursos</p><ul><li><a href="recursos.html#actualidad">Actualidad</a></li><li><a href="recursos.html#faq">Preguntas frecuentes</a></li><li><a href="recursos.html#biblioteca">Biblioteca</a></li><li><a href="recursos.html#descargas">Descargas</a></li></ul></div></div><a class="mm-more" href="recursos.html#buscar">Buscar en recursos →</a></div></li><li class="mm-i"><a class="mm-top" href="conocenos.html" aria-haspopup="true">Conócenos<svg class="mm-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"></path></svg></a><div class="mm-p"><div class="mm-cols"><div class="mm-col"><p class="mm-h">Conócenos</p><ul><li><a href="conocenos.html#que-es">Qué es GTS</a></li><li><a href="conocenos.html#objetivo">Objetivo</a></li><li><a href="conocenos.html#quien">A quién nos dirigimos</a></li><li><a href="conocenos.html#equipo">Equipo</a></li></ul></div></div><a class="mm-more" href="contacta.html">Contacta con nosotros →</a></div></li></ul></nav>
+<a class="ic" href="recursos.html#buscar" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></a>
+<details class="mnav"><summary class="mnav-btn" aria-label="Menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav class="mnav-p" aria-label="Principal (móvil)"><details><summary>Servicios</summary><div class="mm-mlinks"><a href="servicios.html"><strong>Servicios: inicio</strong></a><a href="servicio-transformacion-digital.html">Transformación digital</a><a href="servicio-soporte-informatico.html">Soporte informático</a><a href="servicio-autodiagnostico-digital.html">Autodiagnóstico digital</a><a href="servicio-kit-digital.html">Kit Digital</a><a href="servicio-kit-consulting.html">Kit Consulting</a><a href="servicio-juridico.html">Jurídico</a><a href="servicio-laboral.html">Laboral</a><a href="servicio-economico-fiscal.html">Económico y fiscal</a><a href="servicio-seguros.html">Seguros</a><a href="servicio-gestion-integral.html">Gestión integral</a><a href="servicio-formacion.html">Formación</a><a href="servicio-igualdad-de-genero.html">Igualdad de género</a><a href="servicio-asesorias-municipales.html">Asesorías municipales</a></div></details><details><summary>Club Gestión</summary><div class="mm-mlinks"><a href="club-gestion.html"><strong>Club Gestión: inicio</strong></a><a href="club-gestion.html#ventajas">Qué es y ventajas</a><a href="club-gestion.html#aplicaciones">Aplicaciones incluidas</a><a href="club-gestion.html#modalidades">Modalidades y precio</a><a href="club-gestion.html#unete">Preinscríbete</a></div></details><details><summary>Programas</summary><div class="mm-mlinks"><a href="programa-laboratorio-digital.html"><strong>Programas: inicio</strong></a><a href="programa-laboratorio-digital.html">Laboratorio Digital</a><a href="programa-asesoria-digital-saad.html">Asesoría Digital (SAAD)</a><a href="programa-digitalizaciong.html">DigitalizaciONG</a><a href="programa-espacio-agil.html">Espacio Ágil y Espazo Áxil</a><a href="programa-puerto-cero.html">Puerto Cero</a><a href="programa-sherpas-digitales.html">Sherpas Digitales</a><a href="programa-jornada-pixel.html">Jornada Pixel</a><a href="programa-informe-innovacion.html">Informe Innovación y TD</a><a href="https://innovaccion.net/">InnovACCIÓN ↗</a></div></details><details><summary>Recursos</summary><div class="mm-mlinks"><a href="recursos.html"><strong>Recursos: inicio</strong></a><a href="recursos.html#actualidad">Actualidad</a><a href="recursos.html#faq">Preguntas frecuentes</a><a href="recursos.html#biblioteca">Biblioteca</a><a href="recursos.html#descargas">Descargas</a></div></details><details><summary>Conócenos</summary><div class="mm-mlinks"><a href="conocenos.html"><strong>Conócenos: inicio</strong></a><a href="conocenos.html#que-es">Qué es GTS</a><a href="conocenos.html#objetivo">Objetivo</a><a href="conocenos.html#quien">A quién nos dirigimos</a><a href="conocenos.html#equipo">Equipo</a></div></details><a class="mnav-cta" href="contacta.html">Pide una propuesta →</a></nav></details>
+<a class="btn b-lima" href="contacta.html" style="min-height:44px;padding:0 20px;font-size:14px">Pide una propuesta →</a>
+</div></div>
+<div class="w hx-body">
+<div class="hx-txt">
+<p class="hx-eb">Gestión · Digitalización · Ayudas · Formación</p>
+<h1 class="hx-h"><span class="ln"><span>Hacemos fácil</span></span><span class="ln"><span>la gestión y</span></span><span class="ln"><span><em>lo digital.</em></span></span></h1>
+<div class="hx-foot">
+<p class="hx-lead">Para quienes hacen lo social. Cuidamos la tecnología y la gestión de entidades y empresas del tercer sector, para que su tiempo vuelva a las personas.</p>
+<div class="hx-acts"><a class="btn b-lima" href="contacta.html">Pide una propuesta <span aria-hidden="true">→</span></a><a class="hx-link" href="servicios.html">Ver servicios</a></div>
+</div>
+</div>
+<div class="hx-art">
+<canvas id="chip" aria-hidden="true"></canvas>
+<p class="hx-cap"><i aria-hidden="true"></i>Cada punto es una entidad. <b>Acerca el cursor</b> para conectarla. <span class="hx-n"><b data-chip="n">0</b>/<span data-chip="t">30</span></span></p>
+</div>
+</div>
+<div class="ticker hx-tick" aria-label="Cifras"><div class="ticker-t"><ul><li><b>+30</b>años con entidades</li><li><b>+1.000</b>entidades en el Club</li><li><b>4</b>sedes en España</li><li><b>ENS</b>esquema nacional de seguridad</li><li><b>ISO</b>9001 · 14001 · 27001</li><li><b>Red.es</b>agente digitalizador</li></ul><ul aria-hidden="true"><li><b>+30</b>años con entidades</li><li><b>+1.000</b>entidades en el Club</li><li><b>4</b>sedes en España</li><li><b>ENS</b>esquema nacional de seguridad</li><li><b>ISO</b>9001 · 14001 · 27001</li><li><b>Red.es</b>agente digitalizador</li></ul></div></div>
 </header>
-<div class="w fh-copy">
-<p class="fh-eyebrow mono"><span class="fh-seed" aria-hidden="true"></span>Tecnología y gestión para el tercer sector</p>
-<h1 class="fh-h1"><span class="fh-ln fh-l1"><span>Hacemos fácil</span></span><span class="fh-ln fh-l2"><span><em>lo digital.</em></span></span></h1>
-<p class="fh-sub">Para quienes hacen lo social. Cuidamos la tecnología y la gestión de entidades con pocos recursos y empresas del tercer sector, para que su tiempo vuelva a las personas.</p>
-<div class="fh-ctas"><a class="fh-btn fh-b1" href="contacta.html">Pide una propuesta <span class="fh-ar" aria-hidden="true">→</span></a><a class="fh-btn fh-b2" href="servicios.html">Ver servicios</a></div>
-<ul class="fh-sr"><li>Web</li><li>Nóminas</li><li>Kit Digital</li><li>Ciberseguridad</li><li>Contabilidad</li><li>Formación en IA</li></ul>
+<main id="main">
+<section class="mi" id="mision">
+<div class="mi-bg" aria-hidden="true"></div>
+<div class="w mi-top">
+<aside class="mi-side rv"><p class="eb">Nuestra misión</p><img src="img/fotos/svc-igualdad.webp" alt="Sesión de formación con el equipo de una entidad" width="600" height="760" loading="lazy"><p>Gestión Tercer Sector es el portal de Fundación Conecta+ para entidades sin ánimo de lucro.</p></aside>
+<p class="manifest mi-txt">Somos una entidad y solo trabajamos con <em>entidades.</em> Sabemos lo que cuesta cuadrar una nómina, justificar una subvención o tener la web al día con un equipo pequeño. Por eso nos ocupamos de la gestión y de lo digital, para que vuestro tiempo vuelva a las <em>personas.</em></p>
 </div>
-<div class="fh-hint mono" aria-hidden="true">DESLIZA<i></i></div>
-<div class="fh-legend mono" aria-hidden="true">pasa el cursor por las ramas</div>
-</section>
-</div>
-
-<section class="fh-next" ref="{{ setNext }}" style="position:relative;padding:130px 0 100px;z-index:19;background:#f1f5ee">
-<svg class="fh-roots" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="fh-r1" d="M979 0 V56 H340 V120" vector-effect="non-scaling-stroke"></path><path class="fh-r2" d="M979 56 H720 V120" vector-effect="non-scaling-stroke"></path><path class="fh-r3" d="M979 56 H1100 V120" vector-effect="non-scaling-stroke"></path><circle cx="979" cy="56" r="5"></circle></svg>
-
-<div class="w">
-<div class="rv" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:48px">
-<div><p style="margin:0 0 14px;font:600 12px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4d5f53">¿Qué necesita tu entidad?</p>
-<h2 style="margin:0;font:400 clamp(44px,5vw,68px)/1 'Instrument Serif',serif">Empieza por lo que <em style="color:#b4098f">te preocupa.</em></h2></div>
-<p style="margin:0;max-width:380px;font-size:16px;line-height:1.55;color:#4d5f53">No hace falta saber cómo se llama el servicio: elige el problema y te llevamos al sitio.</p>
-</div>
-<div class="g-need">
-<a class="need rv" href="servicios.html"><span class="need-go" aria-hidden="true">→</span><span class="need-ico"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="9" r="3"></circle><circle cx="27" cy="9" r="3"></circle><circle cx="17" cy="26" r="3"></circle><path class="dash" d="M9.5 10.5L15 24M24.5 10.5L19 24M10 9h14"></path></svg></span><strong style="font:400 32px/1 'Instrument Serif',serif">Digitalizar la entidad</strong><span class="need-sub" style="font-size:14px">Transformación digital · web · ciberseguridad</span></a>
-<a class="need rv" href="servicios.html"><span class="need-go" aria-hidden="true">→</span><span class="need-ico"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g class="spin"><circle cx="17" cy="17" r="5"></circle><path d="M17 4v4M17 26v4M4 17h4M26 17h4M7.8 7.8l2.8 2.8M23.4 23.4l2.8 2.8M7.8 26.2l2.8-2.8M23.4 10.6l2.8-2.8"></path></g></svg></span><strong style="font:400 32px/1 'Instrument Serif',serif">Que los ordenadores funcionen</strong><span class="need-sub" style="font-size:14px">Soporte informático · aplicaciones de gestión</span></a>
-<a class="need rv" href="servicios.html"><span class="need-go" aria-hidden="true">→</span><span class="need-ico"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="17" cy="17" r="12"></circle><path d="M21 12.5a5.5 5.5 0 1 0 0 9M10 15.5h8M10 18.5h8"></path><g class="bob"><path d="M28 4l3 3-3 3"></path></g></svg></span><strong style="font:400 32px/1 'Instrument Serif',serif">Conseguir ayudas</strong><span class="need-sub" style="font-size:14px">Kit Digital · Kit Consulting</span></a>
-<a class="need rv" href="servicios.html"><span class="need-go" aria-hidden="true">→</span><span class="need-ico"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 24a12 12 0 0 1 24 0"></path><path class="bob" d="M17 24l6-8"></path><circle cx="17" cy="24" r="2"></circle></svg></span><strong style="font:400 32px/1 'Instrument Serif',serif">Saber nuestro nivel digital</strong><span class="need-sub" style="font-size:14px">Autodiagnóstico de madurez digital</span></a>
-<a class="need rv" href="servicios.html"><span class="need-go" aria-hidden="true">→</span><span class="need-ico"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 4h12l6 6v20H9z"></path><path d="M21 4v6h6M13 17h10M13 21h10M13 25h6"></path></svg></span><strong style="font:400 32px/1 'Instrument Serif',serif">Papeleo, contratos y cuentas</strong><span class="need-sub" style="font-size:14px">Jurídico · laboral · económico y fiscal</span></a>
-<a class="need rv" href="servicios.html"><span class="need-go" aria-hidden="true">→</span><span class="need-ico"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="7" width="26" height="17" rx="2"></rect><path d="M12 30h10M17 24v6"></path><path class="pulse" d="M15 12v7l6-3.5z" fill="currentColor"></path></svg></span><strong style="font:400 32px/1 'Instrument Serif',serif">Formar al equipo</strong><span class="need-sub" style="font-size:14px">Formación · igualdad · Espacio Ágil</span></a>
-</div>
+<div class="w mi-pil">
+<div class="rv"><p class="n">01 — Gestionar</p><h3>Gestionar</h3><p>Jurídico, laboral, económico y seguros: el papeleo de la entidad, en orden y a tiempo.</p></div>
+<div class="rv"><p class="n">02 — Digitalizar</p><h3>Digitalizar</h3><p>Equipos, web, ciberseguridad e IA con criterio, al ritmo que la entidad puede asumir.</p></div>
+<div class="rv"><p class="n">03 — Acompañar</p><h3>Acompañar</h3><p>Ayudas como el Kit Digital, formación y un equipo de referencia que conoce el sector.</p></div>
 </div>
 </section>
-
-<section aria-label="Temas" style="position:relative;background:#c4f21d;color:#12261a;padding:26px 0 26px;z-index:18">
-<div class="ticker"><div class="track" style="font:400 44px/1 'Instrument Serif',serif">
-<span>Ciberseguridad</span><span style="color:#e048be">✦</span><span>Kit Digital</span><span style="color:#e048be">✦</span><span>Microsoft 365</span><span style="color:#e048be">✦</span><span>VeriFactu</span><span style="color:#e048be">✦</span><span>Webs accesibles</span><span style="color:#e048be">✦</span><span>Inteligencia artificial</span><span style="color:#e048be">✦</span><span>Nóminas</span><span style="color:#e048be">✦</span><span>Esquema Nacional de Seguridad</span><span style="color:#e048be">✦</span>
-<span>Ciberseguridad</span><span style="color:#e048be">✦</span><span>Kit Digital</span><span style="color:#e048be">✦</span><span>Microsoft 365</span><span style="color:#e048be">✦</span><span>VeriFactu</span><span style="color:#e048be">✦</span><span>Webs accesibles</span><span style="color:#e048be">✦</span><span>Inteligencia artificial</span><span style="color:#e048be">✦</span><span>Nóminas</span><span style="color:#e048be">✦</span><span>Esquema Nacional de Seguridad</span><span style="color:#e048be">✦</span>
-</div></div>
-</section>
-
-<section id="club" class="tex-dark" style="position:relative;color:#f1f5ee;padding:120px 0;overflow:hidden;z-index:17">
-<div class="w g-club">
+<section class="st" aria-label="Cifras"><div class="st-g"><div class="rv"><p class="st-n"><span data-count="30">30</span><sup>+</sup></p><p class="st-l">años trabajando con entidades del tercer sector</p></div><div class="rv"><p class="st-n"><span data-count="1000">1.000</span><sup>+</sup></p><p class="st-l">entidades socias en el Club Gestión</p></div><div class="rv"><p class="st-n"><span data-count="4">4</span></p><p class="st-l">sedes: Andalucía, Cataluña, Galicia y Madrid</p></div><div class="rv"><p class="st-n"><span data-count="8">8</span></p><p class="st-l">aplicaciones de gestión incluidas para socias</p></div></div></section>
+<section class="sec hm-need" id="servicios"><div class="w">
+<div class="hm-head rv"><div><p class="eb">Qué necesita tu entidad</p><h2 class="h2">Seis necesidades,<br><em>un solo equipo.</em></h2></div><p class="p">No hace falta saber cómo se llama el servicio. Elige lo que os preocupa y os llevamos al sitio.</p></div>
+<div class="rows prev"><a class="row-l" href="servicio-transformacion-digital.html" data-img="img/fotos/svc-transformacion.webp"><span class="n">01</span><h3>Digitalizar la entidad</h3><p>Plan digital, web, nube y ciberseguridad adaptados a vuestro tamaño.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-soporte-informatico.html" data-img="img/fotos/svc-informatico.webp"><span class="n">02</span><h3>Que los ordenadores funcionen</h3><p>Soporte informático, equipos y aplicaciones de gestión que no fallan.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-kit-digital.html" data-img="img/fotos/svc-kit-digital.webp"><span class="n">03</span><h3>Conseguir ayudas</h3><p>Kit Digital y Kit Consulting: te ayudamos a pedirlos y a aprovecharlos.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-autodiagnostico-digital.html" data-img="img/fotos/svc-autodiagnostico.webp"><span class="n">04</span><h3>Saber vuestro nivel digital</h3><p>Autodiagnóstico gratuito de madurez digital con recomendaciones.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-gestion-integral.html" data-img="img/fotos/svc-integral.webp"><span class="n">05</span><h3>Papeleo, contratos y cuentas</h3><p>Asesoría jurídica, laboral, económica y fiscal para entidades.</p><span class="ar" aria-hidden="true">→</span></a><a class="row-l" href="servicio-formacion.html" data-img="img/fotos/svc-formacion.webp"><span class="n">06</span><h3>Formar al equipo</h3><p>Formación para equipos y juntas, igualdad y metodologías ágiles.</p><span class="ar" aria-hidden="true">→</span></a></div>
+<div class="hm-more"><a class="btn b-osc" href="servicios.html">Ver los 13 servicios <span aria-hidden="true">→</span></a></div>
+</div><img class="rowpv" alt="" aria-hidden="true"></section>
+<section class="club" id="club"><div class="w club-g">
 <div class="rv">
-<p style="margin:0 0 14px;font:600 12px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c4f21d">Club Gestión</p>
-<h2 style="margin:0;font:400 clamp(44px,5vw,72px)/1 'Instrument Serif',serif">Más de <em style="color:#c4f21d">1.000</em> entidades ya gestionan con nosotros.</h2>
-<ul style="list-style:none;margin:34px 0 38px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:15px;color:#c9d4cc">
-<li>— Programas exclusivos, CREA ERP y app de fichaje</li><li>— Asesoría jurídica, laboral, económica y digital</li><li>— Jornadas para entidades socias</li><li>— Hasta un 20 % de descuento</li><li>— Boletín del tercer sector</li><li>— Comunidad de más de 1.000 entidades</li>
+<p class="eb">Club Gestión</p>
+<h2 class="h2">Más de 1.000 entidades<br><em>ya gestionan con nosotros.</em></h2>
+<ul class="club-l">
+<li>Programas exclusivos: CREA ERP y app de fichaje</li><li>Asesoría jurídica, laboral, económica y digital</li>
+<li>Hasta un 20 % de descuento en los servicios</li><li>Jornadas y comunidad de entidades socias</li>
 </ul>
-<p style="margin:0 0 26px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span style="font:400 54px/1 'Instrument Serif',serif;color:#f1f5ee">440 €</span><span class="mono" style="font-size:13px;color:#c9d4cc">cuota anual · + 80 € de alta</span></p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn b-lima" href="club-gestion.html#unete">Preinscríbete</a><a class="btn b-lin" href="club-gestion.html" style="color:#f1f5ee">Ver aplicaciones</a></div>
+<p class="club-p"><b>440 €</b><span>cuota anual · + 80 € de alta</span></p>
+<div class="acts"><a class="btn b-lima" href="club-gestion.html#unete">Preinscríbete <span aria-hidden="true">→</span></a><a class="btn b-lin" href="club-gestion.html#aplicaciones">Ver aplicaciones</a></div>
 </div>
-<div class="rv chat" aria-label="Ejemplo de conversación entre una entidad socia y el equipo de Gestión Tercer Sector">
-<div class="ch-head">
-<span class="ch-ava g" aria-hidden="true">GTS</span>
-<span><strong style="display:block;font-size:15px">Asesoría del Club Gestión</strong><span style="font-size:12.5px;color:#aebcb2">Te responde el equipo de GTS, personas del sector</span></span>
+<div class="club-v rv">
+<img src="img/fotos/club.webp" alt="Reunión de trabajo de una entidad socia" width="1400" height="933" loading="lazy">
+<div class="bub b1"><span>Asociación vecinal</span>Vamos a contratar a una técnica a media jornada. ¿Qué necesitamos?</div>
+<div class="bub b2"><span>Equipo laboral · GTS</span>Te lo dejamos listo hoy: contrato, alta y primera nómina.</div>
+<div class="club-badge"><b>−20 %</b>en servicios para socias</div>
 </div>
-<div class="ch-tabs" role="tablist" aria-label="Temas de ejemplo">
-<sc-for list="{{ convTabs }}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="{{ t.cls }}" aria-selected="{{ t.on }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for>
-</div>
-<div class="ch-body" aria-live="polite">
-<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="3"><div class="{{ m.cls }}" key="{{ m.k }}">
-<sc-if value="{{ m.showAva }}" hint-placeholder-val="{{ true }}"><span class="{{ m.avaCls }}" aria-hidden="true">{{ m.ava }}</span></sc-if>
-<div class="ch-col">
-<sc-if value="{{ m.who }}" hint-placeholder-val="{{ true }}"><span class="ch-who">{{ m.who }}</span></sc-if>
-<sc-if value="{{ m.typing }}" hint-placeholder-val="{{ false }}"><span class="ch-bub typing" aria-label="escribiendo"><i></i><i></i><i></i></span></sc-if>
-<sc-if value="{{ m.text }}" hint-placeholder-val="{{ true }}"><span class="ch-bub">{{ m.text }}</span></sc-if>
-<sc-if value="{{ m.att }}" hint-placeholder-val="{{ false }}"><span class="ch-att"><span class="ch-att-ic" aria-hidden="true">✓</span><span><strong style="display:block;font-size:13.5px">{{ m.att }}</strong><span class="mono" style="font-size:11px;color:#aebcb2">{{ m.attSub }}</span></span></span></sc-if>
-</div>
-</div></sc-for>
-</div>
-<span class="mono" style="display:block;margin-top:14px;font-size:10.5px;color:#7f9184">conversación de ejemplo</span>
-</div>
-</div>
-</section>
+</div></section>
+<section class="sec hm-prog" id="programas"><div class="w">
+<div class="hm-head rv"><div><p class="eb">Programas</p><h2 class="h2">Lo que estamos<br><em>moviendo.</em></h2></div><p class="p">Programas propios y financiados para que la digitalización llegue a todas las entidades.</p></div>
+</div><div class="w-rail"><div class="rail"><a class="pc" href="programa-laboratorio-digital.html"><span class="tg">Programa</span><img src="img/fotos/prog-lab.webp" alt="" width="720" height="900" loading="lazy" draggable="false"><h3>Laboratorio Digital</h3><p>El primer Banco de Pruebas Digital gratuito para el Tercer Sector y la Economía Social.</p><span class="pc-go">Ver programa</span></a><a class="pc" href="programa-asesoria-digital-saad.html"><span class="tg">Programa</span><img src="img/fotos/prog-saad.webp" alt="" width="720" height="900" loading="lazy" draggable="false"><h3>Asesoría Digital (SAAD)</h3><p>Orientación tecnológica personalizada para las entidades del sector social.</p><span class="pc-go">Ver programa</span></a><a class="pc" href="programa-digitalizaciong.html"><span class="tg">Programa</span><img src="img/fotos/prog-digitalizaciong.webp" alt="" width="720" height="900" loading="lazy" draggable="false"><h3>DigitalizaciONG</h3><p>Diagnóstico, plan y formación para la transformación digital de cada entidad.</p><span class="pc-go">Ver programa</span></a><a class="pc" href="programa-espacio-agil.html"><span class="tg">Programa</span><img src="img/fotos/prog-agil.webp" alt="" width="720" height="900" loading="lazy" draggable="false"><h3>Espacio Ágil</h3><p>Acciones formativas trimestrales de actualidad y de interés para el Tercer Sector y la Economía Social. ¡Participa!</p><span class="pc-go">Ver programa</span></a><a class="pc" href="programa-puerto-cero.html"><span class="tg">Programa</span><img src="img/fotos/prog-puerto.webp" alt="" width="720" height="900" loading="lazy" draggable="false"><h3>Puerto Cero</h3><p>Innovación social y digital para entidades del tercer sector y la economía social</p><span class="pc-go">Ver programa</span></a><a class="pc" href="programa-sherpas-digitales.html"><span class="tg">Programa</span><img src="img/fotos/prog-sherpas.webp" alt="" width="720" height="900" loading="lazy" draggable="false"><h3>Sherpas Digitales</h3><p>Conectamos a personas con conocimientos digitales con entidades sociales que necesitan ayuda. Retos concretos, de 1…</p><span class="pc-go">Ver programa</span></a><a class="pc" href="programa-jornada-pixel.html"><span class="tg">Programa</span><img src="img/fotos/prog-pixel.webp" alt="" width="720" height="900" loading="lazy" draggable="false"><h3>Jornada Pixel</h3><p>Pulso digital del Tercer Sector y la Economía Social.</p><span class="pc-go">Ver programa</span></a><a class="pc" href="programa-informe-innovacion.html"><span class="tg">Programa</span><img src="img/fotos/prog-informe.webp" alt="" width="720" height="900" loading="lazy" draggable="false"><h3>Informe Innovación y TD</h3><p>Innovación y Transformación Digital en el Tercer Sector y la Economía Social: Estado, retos y oportunidades</p><span class="pc-go">Ver programa</span></a></div></div></section>
+<section class="sec hm-news" id="actualidad"><div class="w">
+<div class="hm-head rv"><div><p class="eb">Actualidad</p><h2 class="h2">Lo que tu entidad<br><em>debe saber.</em></h2></div><a class="btn b-osc" href="recursos.html#actualidad">Toda la actualidad <span aria-hidden="true">→</span></a></div>
+</div><div class="w-rail"><div class="rail"><a class="nc" href="https://gestiontercersector.org/tras-la-caida-de-outlook-que-revisar/" target="_blank" rel="noopener"><span class="tg">Informático</span><img src="https://gestiontercersector.org/wp-content/uploads/2026/11/caida-outlook-que-revisar-banner.webp" alt="" loading="lazy" draggable="false"><time datetime="2026-11-20">20 nov 2026</time><h3>Tras la caída de Outlook: qué revisar en tu entidad</h3><span class="pc-go">Leer noticia</span></a><a class="nc" href="https://gestiontercersector.org/blog-google-search-console-entidad/" target="_blank" rel="noopener"><span class="tg">Digital e IA</span><img src="https://gestiontercersector.org/wp-content/uploads/2026/11/Imagen-de-cabecera-Blog-BTS-scaled.png" alt="" loading="lazy" draggable="false"><time datetime="2026-11-12">12 nov 2026</time><h3>Cómo saber si tu entidad aparece en Google: Search Console</h3><span class="pc-go">Leer noticia</span></a><a class="nc" href="https://gestiontercersector.org/blog-vulnerabilidad-php-preguntas-mantenimiento-web/" target="_blank" rel="noopener"><span class="tg">Ayudas</span><img src="https://gestiontercersector.org/wp-content/uploads/2026/11/fallos-php-web-actualizada-banner.webp" alt="" loading="lazy" draggable="false"><time datetime="2026-11-06">6 nov 2026</time><h3>Fallos de PHP: qué preguntar a quien mantiene vuestra web</h3><span class="pc-go">Leer noticia</span></a><a class="nc" href="https://gestiontercersector.org/blog-kit-digital-posible-nueva-convocatoria/" target="_blank" rel="noopener"><span class="tg">Ayudas</span><img src="https://gestiontercersector.org/wp-content/uploads/2026/10/kit-digital-nueva-convocatoria-banner-v2.webp" alt="" loading="lazy" draggable="false"><time datetime="2026-10-19">19 oct 2026</time><h3>Kit Digital: posible nueva convocatoria y qué hacer ahora</h3><span class="pc-go">Leer noticia</span></a><a class="nc" href="https://gestiontercersector.org/blog-bono-ia-plan-ia360-entidades-sociales/" target="_blank" rel="noopener"><span class="tg">Digital e IA</span><img src="https://gestiontercersector.org/wp-content/uploads/2026/10/Bono_IA_360-scaled.png" alt="" loading="lazy" draggable="false"><time datetime="2026-10-14">14 oct 2026</time><h3>Bono IA 2027: qué sabemos, qué falta por saber y cómo puede prepararse tu entidad</h3><span class="pc-go">Leer noticia</span></a><a class="nc" href="https://gestiontercersector.org/blog-foro-derechos-digitales-murcia-claves-entidades/" target="_blank" rel="noopener"><span class="tg">Digital e IA</span><img src="https://gestiontercersector.org/wp-content/uploads/2026/10/III-Foro-derechos-digitales-3-scaled.png" alt="" loading="lazy" draggable="false"><time datetime="2026-10-09">9 oct 2026</time><h3>III Foro de Derechos Digitales: claves para tu entidad</h3><span class="pc-go">Leer noticia</span></a><a class="nc" href="https://gestiontercersector.org/blog-brujula-digital-dano-cerebral-estatal/" target="_blank" rel="noopener"><span class="tg">Digital e IA</span><img src="https://gestiontercersector.org/wp-content/uploads/2026/09/Imagen-de-cabecera-Blog-BTS-4.png" alt="" loading="lazy" draggable="false"><time datetime="2026-09-29">29 sep 2026</time><h3>La Brújula Digital: la estrategia común de toda una red</h3><span class="pc-go">Leer noticia</span></a><a class="nc" href="https://gestiontercersector.org/blog-verifactu-dudas-tercer-sector-webinar/" target="_blank" rel="noopener"><span class="tg">Jurídico</span><img src="https://gestiontercersector.org/wp-content/uploads/2026/09/Preguntas-y-respuestas-Verano-agil-.png" alt="" loading="lazy" draggable="false"><time datetime="2026-09-24">24 sep 2026</time><h3>VeriFactu: resolvemos las dudas reales que surgieron en el webinar</h3><span class="pc-go">Leer noticia</span></a></div></div></section>
+<section class="sec" id="entidades"><div class="w">
+<div class="hm-head rv"><div><p class="eb">Con quién trabajamos</p><h2 class="h2">Cerca de quien<br><em>sostiene lo social.</em></h2></div><p class="p">Asociaciones, fundaciones, federaciones, clubes y administraciones: cada una con sus obligaciones y su ritmo.</p></div>
+<div class="orbit rv"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" fill="none" stroke="#d6dccd" stroke-width=".25"></circle><circle cx="50" cy="50" r="28" fill="none" stroke="#e3e8dc" stroke-width=".2" stroke-dasharray="1 1.4"></circle></svg><div class="core"><b>6 tipos de entidad, <em>un equipo.</em></b><span>Pasa el cursor por cada tipo.</span></div><button type="button" class="nd" style="left:50.0%;top:9.0%" data-d="Entidades educativas y sociales"><i aria-hidden="true"></i>Entidades educativas y sociales</button><button type="button" class="nd" style="left:85.5%;top:29.5%" data-d="Apoyamos el desarrollo de la compleja labor que desarrollan federaciones, confederaciones y plataformas y ofrecemos los mismos servicios a las entidades asociadas."><i aria-hidden="true"></i>Federaciones y Plataformas</button><button type="button" class="nd" style="left:85.5%;top:70.5%" data-d="Ofrecemos servicios de acompañamiento y gestión específicos para entidades culturales de todo tipo y adaptándonos a sus particularidades."><i aria-hidden="true"></i>Entidades culturales</button><button type="button" class="nd" style="left:50.0%;top:91.0%" data-d="Acompañamos a Fundaciones en sus obligaciones y gestiones habituales."><i aria-hidden="true"></i>Fundaciones</button><button type="button" class="nd" style="left:14.5%;top:70.5%" data-d="También apoyamos a entidades deportivas en sus necesidades de gestión y procesos administrativos."><i aria-hidden="true"></i>Clubes deportivos</button><button type="button" class="nd" style="left:14.5%;top:29.5%" data-d="Gestionamos puntos de voluntariado y servicios municipales de asesoramiento y formación a entidades. También hacemos diagnósticos sobre el tejido asociativo de los municipios. E incluso ofrecemos capacitación en procesos administrativos propios del sector o en competencia digital en todos sus niveles dirigido a equipos de funcionarios o personal laboral."><i aria-hidden="true"></i>Administraciones públicas</button></div>
+</div></section>
+<section class="sec hm-sedes" id="sedes"><div class="w sd-g">
+<div><div class="rv"><p class="eb">Dónde estamos</p><h2 class="h2">Cuatro sedes,<br><em>un mismo equipo.</em></h2></div>
+<div class="sd-map rv"><canvas id="mapa" data-sedes="[{&quot;k&quot;: &quot;mad&quot;, &quot;n&quot;: &quot;Madrid&quot;, &quot;lo&quot;: -3.7, &quot;la&quot;: 40.42}, {&quot;k&quot;: &quot;and&quot;, &quot;n&quot;: &quot;Málaga&quot;, &quot;lo&quot;: -4.42, &quot;la&quot;: 36.72}, {&quot;k&quot;: &quot;cat&quot;, &quot;n&quot;: &quot;El Prat de Llobregat&quot;, &quot;lo&quot;: 2.09, &quot;la&quot;: 41.33}, {&quot;k&quot;: &quot;gal&quot;, &quot;n&quot;: &quot;Vigo&quot;, &quot;lo&quot;: -8.72, &quot;la&quot;: 42.24}]" aria-hidden="true"></canvas><p class="sd-cap">Atención en remoto a entidades de toda España</p></div></div>
+<ul class="sd-l"><li data-sede="mad"><p class="n">01 — Madrid</p><h3>Madrid</h3><p>Calle Latina 21, local 10 · 28047 Madrid<br><a href="tel:+34911681686">91 168 168 6</a></p></li><li data-sede="and"><p class="n">02 — Andalucía</p><h3>Málaga</h3><p>Calle Paco Miranda, 15 · 29013 Málaga<br><a href="tel:+34951255260">951 255 260</a></p></li><li data-sede="cat"><p class="n">03 — Cataluña</p><h3>El Prat de Llobregat</h3><p>Calle Riu Anoia 42-57 · 08820 El Prat de Llobregat<br><a href="tel:+34934745546">93 474 55 46</a></p></li><li data-sede="gal"><p class="n">04 — Galicia</p><h3>Vigo</h3><p>Rúa do Areal, 138, oficina 7 · 36201 Vigo<br><a href="tel:+34986201871">986 20 18 71</a></p></li></ul>
+</div></section>
+<section class="nl" id="boletin"><canvas id="red" aria-hidden="true"></canvas><div class="w">
+<p class="eb">Boletín</p>
+<h2 class="nl-h rv">Mantén informada<br><em>a tu entidad.</em></h2>
+<form class="nl-f rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='¡Apuntada!'">
+<label for="nl-mail">Correo electrónico</label>
+<div><input id="nl-mail" type="email" autocomplete="email" placeholder="tu@entidad.org" required><button class="btn b-lima" type="submit">Suscribirme <span aria-hidden="true">→</span></button></div>
+<p>Novedades legales, ayudas y tecnología, una vez al mes. Sin spam.</p>
+</form>
+</div></section>
 
-<section style="position:relative;padding:96px 0 90px;z-index:16;background:#f1f5ee">
-<div class="w cnt" style="gap:18px">
-<div class="rv" style="border-top:1.5px solid #12261a;padding-top:18px"><div style="font:400 72px/1 'Instrument Serif',serif">+1.000</div><p style="margin:8px 0 0;color:#4d5f53">entidades en el Club Gestión</p></div>
-<div class="rv" style="border-top:1.5px solid #12261a;padding-top:18px"><div style="font:400 72px/1 'Instrument Serif',serif">4</div><p style="margin:8px 0 0;color:#4d5f53">sedes: Andalucía, Cataluña, Galicia y Madrid</p></div>
-<div class="rv" style="border-top:1.5px solid #12261a;padding-top:18px"><div style="font:400 72px/1 'Instrument Serif',serif">8</div><p style="margin:8px 0 0;color:#4d5f53">aplicaciones de gestión incluidas</p></div>
-<div class="rv" style="border-top:1.5px solid #12261a;padding-top:18px"><div style="font:400 72px/1 'Instrument Serif',serif">+30</div><p style="margin:8px 0 0;color:#4d5f53">años de experiencia en gestión de entidades</p></div>
-</div>
-</section>
-
-<section id="programas" class="tex-full" style="position:relative;color:#f1f5ee;padding:110px 0 110px;overflow:hidden;z-index:15">
-<div class="w">
-<div class="rv" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:36px">
-<div><p style="margin:0 0 14px;font:600 12px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c4f21d">Programas</p><h2 style="margin:0;font:400 clamp(44px,5vw,68px)/1 'Instrument Serif',serif">Lo que estamos <em style="color:#c4f21d">moviendo.</em></h2></div>
-<span class="mono" style="font-size:12px;color:#c9d4cc">← arrastra →</span>
-</div>
-<div class="rail" ref="{{ setRail }}">
-<a class="prog" href="programa-laboratorio-digital.html"><div class="viz"><div class="viz-grid"></div></div><div style="padding:22px"><span class="chip" style="background:#e6f7b0;color:#2b3a06">● En curso</span><h3 style="margin:12px 0 6px;font:400 32px/1 'Instrument Serif',serif">DigitalizaciONG</h3><p style="margin:0;font-size:14px;color:#4d5f53">Diagnóstico, plan y formación para la transformación digital de cada entidad.</p></div></a>
-<a class="prog" href="programa-laboratorio-digital.html"><div class="viz"><div class="viz-dots"></div></div><div style="padding:22px"><span class="chip" style="background:#e6f7b0;color:#2b3a06">● [Estado]</span><h3 style="margin:12px 0 6px;font:400 32px/1 'Instrument Serif',serif">Laboratorio Digital</h3><p style="margin:0;font-size:14px;color:#4d5f53">Banco de pruebas para implantar herramientas digitales con seguridad, con experiencia tutelada e informe final.</p></div></a>
-<a class="prog" href="programa-laboratorio-digital.html"><div class="viz" style="background:#1c3e2b"><span class="ring"></span><span class="ring" style="animation-delay:1.3s"></span><span class="ring" style="animation-delay:2.6s"></span></div><div style="padding:22px"><span class="chip" style="background:#e6f7b0;color:#2b3a06">● [Estado]</span><h3 style="margin:12px 0 6px;font:400 32px/1 'Instrument Serif',serif">Asesoría Digital (SAAD)</h3><p style="margin:0;font-size:14px;color:#4d5f53">Asesoramiento digital para entidades del tercer sector.</p></div></a>
-<a class="prog" href="programa-laboratorio-digital.html"><div class="viz" style="background:#3d0a33"><div class="viz-grid" style="background-image:linear-gradient(rgba(224,72,190,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(224,72,190,.25) 1px,transparent 1px)"></div></div><div style="padding:22px"><span class="chip" style="background:#f6dcef;color:#7a0661">● Trimestral</span><h3 style="margin:12px 0 6px;font:400 32px/1 'Instrument Serif',serif">Espacio Ágil</h3><p style="margin:0;font-size:14px;color:#4d5f53">Formación trimestral que elige el propio sector.</p></div></a>
-<a class="prog" href="programa-laboratorio-digital.html"><div class="viz"><div class="viz-dots" style="background-image:radial-gradient(rgba(196,242,29,.6) 1.5px,transparent 1.6px)"></div></div><div style="padding:22px"><span class="chip" style="background:#e6f7b0;color:#2b3a06">● En curso</span><h3 style="margin:12px 0 6px;font:400 32px/1 'Instrument Serif',serif">Puerto Cero</h3><p style="margin:0;font-size:14px;color:#4d5f53">Bitácora de sesiones del programa.</p></div></a>
-<a class="prog" href="programa-laboratorio-digital.html"><div class="viz" style="background:#1c3e2b"><span class="ring" style="border-color:rgba(224,72,190,.6)"></span><span class="ring" style="border-color:rgba(224,72,190,.6);animation-delay:2s"></span></div><div style="padding:22px"><span class="chip" style="background:#e6f7b0;color:#2b3a06">● [Estado]</span><h3 style="margin:12px 0 6px;font:400 32px/1 'Instrument Serif',serif">Sherpas Digitales</h3><p style="margin:0;font-size:14px;color:#4d5f53">[Descripción del programa]</p></div></a>
-</div>
-</div>
-</section>
-
-<section id="actualidad" style="position:relative;background:#fff;padding:110px 0 110px;z-index:14">
-<div class="w">
-<div class="rv" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:26px">
-<div><p style="margin:0 0 14px;font:600 12px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4d5f53">Actualidad</p><h2 style="margin:0;font:400 clamp(44px,5vw,68px)/1 'Instrument Serif',serif">Lo que tu entidad <em style="color:#b4098f">debe saber.</em></h2></div>
-<a class="btn b-osc" href="recursos.html">Toda la actualidad</a>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px" role="group" aria-label="Filtrar por tema">
-<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button type="button" class="{{ f.cls }}" onClick="{{ f.pick }}" aria-pressed="{{ f.on }}">{{ f.label }}</button></sc-for>
-</div>
-<div class="g-news">
-<sc-for list="{{ news }}" as="n" hint-placeholder-count="3">
-<a class="news" href="recursos.html"><div style="overflow:hidden"><div class="{{ n.img }}"></div></div><div style="padding:22px;display:flex;flex-direction:column;gap:10px;flex:1"><span style="font:600 11px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b4098f">{{ n.tema }} · {{ n.formato }}</span><h3 style="margin:0;font:400 27px/1.08 'Instrument Serif',serif">{{ n.t }}</h3><span style="margin-top:auto;padding-top:12px;font:600 14px 'Archivo',sans-serif">Leer noticia →</span></div></a>
-</sc-for>
-</div>
-</div>
-</section>
-
-<section class="testi" style="position:relative;background:#0b1a10;color:#f1f5ee;padding:120px 0 120px;overflow:hidden;z-index:13">
-<div aria-hidden="true" class="q-glyph">“</div>
-<div aria-hidden="true" class="q-orb"></div>
-<div class="w g-testi" style="position:relative">
-<div class="rv">
-<p class="mono" style="margin:0 0 18px;font-size:13px;color:#c4f21d">Entidades que confían</p>
-<h2 style="margin:0;font:400 clamp(40px,4.4vw,60px)/1 'Instrument Serif',serif">Lo cuentan <em style="color:#c4f21d">ellas.</em></h2>
-<div style="display:flex;gap:10px;margin-top:36px" role="group" aria-label="Elegir testimonio">
-<sc-for list="{{ tDots }}" as="d" hint-placeholder-count="3"><button type="button" class="{{ d.cls }}" onClick="{{ d.pick }}" aria-label="{{ d.label }}" aria-pressed="{{ d.on }}"><span class="t-fill"></span></button></sc-for>
-</div>
-</div>
-<figure class="t-card rv" style="margin:0">
-<div class="t-key" key="{{ tKey }}">
-<blockquote style="margin:0;font:400 clamp(30px,3.4vw,46px)/1.12 'Instrument Serif',serif">{{ tQuote }}</blockquote>
-<figcaption style="display:flex;align-items:center;gap:14px;margin-top:30px">
-<span class="t-av" aria-hidden="true">{{ tIni }}</span>
-<span><strong style="display:block;font-size:15px">{{ tWho }}</strong><span style="font-size:13px;color:#aebcb2">{{ tOrg }}</span></span>
-<span class="chip" style="margin-left:auto;background:rgba(224,72,190,.16);color:#f3a6e0">{{ tSvc }}</span>
-</figcaption>
-</div>
-</figure>
-</div>
-</section>
-
-<section class="bol" style="position:relative;z-index:12;background:#f1f5ee;padding:100px 0 100px;overflow:hidden">
-<div class="w"><div class="rv" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;background:#c4f21d;border-radius:32px;padding:48px;box-shadow:0 40px 80px rgba(0,0,0,.35)">
-<div style="flex:1 1 420px"><h2 style="margin:0;font:400 46px/1 'Instrument Serif',serif">Mantén informada a tu entidad.</h2><p style="margin:12px 0 0;color:#2b3a06">Novedades legales, ayudas y tecnología en tu correo.</p></div>
-<form style="display:flex;gap:10px;flex:1 1 420px;flex-wrap:wrap;align-items:flex-end"><label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font:600 13px 'Archivo',sans-serif">Correo electrónico<input type="email" style="border:1px solid #dfe3d6;border-radius:999px;padding:15px 20px;font:400 15px 'Archivo',sans-serif;background:#fff"></label><button type="button" class="btn b-osc">Suscribirme</button></form>
-</div></div>
-</section>
-
+</main>
 <footer class="hp" id="pie" aria-label="Contacto y pie de página">
 <div class="hp-bg" aria-hidden="true"></div>
 <div class="w hp-top">
@@ -593,462 +132,9 @@ transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s,filter .9s}
 </div>
 </div>
 </footer>
-</div>
-</template>
-<a href="arquitectura.html" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#12261a;color:#c4f21d;font:600 13px Archivo,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)">Maqueta · ver arquitectura</a>
-<script src="js/dc-lite.js"></script>
-<script src="js/menu.js"></script>
-<script>
-class Component extends DCLogic {
-hookFx(el) {
-if (!el || this.fxOn) { return; } this.fxOn = true;
-el.addEventListener('pointermove', (e) => {
-const r = el.getBoundingClientRect(); el.style.setProperty('--fx', (e.clientX - r.left) + 'px'); el.style.setProperty('--fy', (e.clientY - r.top) + 'px');
-const lens = this.fxLens; if (lens && lens.ownerSVGElement) { const s = lens.ownerSVGElement.getBoundingClientRect(); const k = 1440 / s.width; lens.setAttribute('cx', ((e.clientX - s.left) * k).toFixed(1)); lens.setAttribute('cy', ((e.clientY - s.top) * k).toFixed(1)); }
-});
-el.addEventListener('pointerleave', () => { el.style.setProperty('--fx', '-999px'); if (this.fxLens) { this.fxLens.setAttribute('cx', '-400'); } });
-}
-fxNow() {
-try {
-const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
-const g = (t) => (parts.find((x) => x.type === t) || {}).value;
-const d = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(g('weekday'));
-return { d: d, m: parseInt(g('hour'), 10) * 60 + parseInt(g('minute'), 10) };
-} catch (e) { return { d: 0, m: 600 }; }
-}
-fxInfo() {
-const n = this.fxNow(); const close = n.d <= 3 ? 18 * 60 : (n.d === 4 ? 15 * 60 : 0);
-const open = n.d <= 4 && n.m >= 540 && n.m < close;
-let next = '';
-if (open) { next = '· hasta las ' + (close / 60) + ':00'; }
-else if (n.d <= 4 && n.m < 540) { next = '· abrimos hoy a las 9:00 h'; }
-else if (n.d <= 3) { next = '· abrimos mañana a las 9:00'; }
-else { next = '· abrimos el lunes a las 9:00'; }
-const rows = [{ d: 'Lunes – Jueves', t: '9:00 – 18:00', on: n.d <= 3 }, { d: 'Viernes', t: '9:00 – 15:00', on: n.d === 4 }, { d: 'Sábado – Domingo', t: 'Cerrado', on: n.d >= 5 }];
-return { open: open, next: next, rows: rows.map((r) => ({ d: r.d, t: r.t, cls: r.on ? 'on' : '' })) };
-}
-copyMail() {
-const done = () => { this.setState({ copied: true }); clearTimeout(this.cpT); this.cpT = setTimeout(() => this.setState({ copied: false }), 2200); };
-try { if (navigator.clipboard) { navigator.clipboard.writeText('info@gestiontercersector.org').then(done, done); } else { done(); } } catch (e) { done(); }
-}
-hookTrack(el) {
-if (!el || this.trackOn) { return; }
-this.trackOn = true; this.p = 0;
-const track = el;
-this.fScroll = () => { const r = track.getBoundingClientRect(); const span = r.height - 900; const p = Math.max(0, Math.min(1, -r.top / span)); this.p = p; el.style.setProperty('--p', p.toFixed(3)); };
-document.addEventListener('scroll', this.fScroll, true); window.addEventListener('scroll', this.fScroll);
-}
-hookNext(el) {
-if (!el || this.nextOn) { return; }
-this.nextOn = true;
-if (!window.IntersectionObserver || this.quiet()) { el.classList.add('in'); return; }
-this.fio = new IntersectionObserver((e) => { if (e[0].isIntersecting) { el.classList.add('in'); this.fio.disconnect(); } }, { threshold: .25 });
-this.fio.observe(el);
-}
-startTree(c) {
-if (!c || this.treeOn) { return; }
-this.treeOn = true;
-const g = c.getContext('2d');
-let W = 1440, H = 900, D = Math.min(window.devicePixelRatio || 1, 2), k = 1;
-const size = () => { const r = c.getBoundingClientRect(); W = r.width || 1440; H = r.height || 900; c.width = W * D; c.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); k = Math.min(W / 1440, H / 900) || 1; };
-size();
-if (window.ResizeObserver) { this.fro = new ResizeObserver(size); this.fro.observe(c); }
-let s = 7; const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const segs = [], leaves = [], MAX = 7, SPEED = 430;
-const grow = (x, y, ang, len, d, t0, par) => {
-const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
-const sg = { x1: x, y1: y, x2: x2, y2: y2, t0: t0, dur: len / SPEED, d: d, par: par, len: len };
-segs.push(sg);
-if (d >= MAX || len < 16) { leaves.push(sg); return; }
-const offs = d < 2 ? [-45, 45] : (rnd() < .32 ? [-45, 0, 45] : (rnd() < .5 ? [-45, 0] : [0, 45]));
-offs.forEach((o) => { let na = ang + o * Math.PI / 180; if (na > -0.01) { na = 0; } if (na < -Math.PI + 0.01) { na = -Math.PI; } grow(x2, y2, na, len * (.66 + rnd() * .2), d + 1, t0 + sg.dur, sg); });
-};
-grow(980, 920, -Math.PI / 2, 210, 0, 0, null);
-const growEnd = Math.max(...segs.map((q) => q.t0 + q.dur));
-const pool = leaves.slice().sort((a, b) => a.x2 - b.x2);
-const names = ['Web', 'Nóminas', 'Kit Digital', 'Ciberseguridad', 'Contabilidad', 'Formación IA'];
-const tags = [];
-names.forEach((n, i) => { const lf = pool[Math.round((i + .5) / names.length * (pool.length - 1))]; tags.push({ n: n, lf: lf, i: i }); });
-const motes = [];
-for (let i = 0; i < 80; i++) { motes.push({ x: rnd() * 1440, y: rnd() * 900, z: .3 + rnd() * .7, v: 6 + rnd() * 14, m: rnd() < .15 }); }
-const pulses = [];
-const pathOf = (lf) => { const p = []; let q = lf; while (q) { p.unshift(q); q = q.par; } return p; };
-let mx = -9999, my = -9999, nx = 0, ny = 0, hov = null, lastPulse = 0;
-const host = c.parentNode;
-host.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); const sc = r.width / W; mx = (e.clientX - r.left) / sc; my = (e.clientY - r.top) / (r.height / H); nx = (e.clientX - r.left) / r.width - .5; ny = (e.clientY - r.top) / r.height - .5; });
-host.addEventListener('pointerleave', () => { mx = -9999; my = -9999; nx = 0; ny = 0; });
-const still = this.quiet();
-const t0 = performance.now();
-const toS = (x, y) => [W / 2 + (x - 720) * k, H - (900 - y) * k];
-const near = (q) => { const a = toS((q.x1 + q.x2) / 2, (q.y1 + q.y2) / 2); return Math.hypot(a[0] - mx, a[1] - my); };
-const pill = (x, y, text, on, a) => {
-g.font = '600 12px "JetBrains Mono", monospace';
-const w = g.measureText(text).width + 22, h = 26, rx = 13;
-g.globalAlpha = a;
-g.beginPath(); g.moveTo(x + rx, y); g.arcTo(x + w, y, x + w, y + h, rx); g.arcTo(x + w, y + h, x, y + h, rx); g.arcTo(x, y + h, x, y, rx); g.arcTo(x, y, x + w, y, rx); g.closePath();
-g.fillStyle = on ? '#c4f21d' : 'rgba(10,22,16,.78)'; g.fill();
-g.strokeStyle = on ? '#c4f21d' : 'rgba(196,242,29,.45)'; g.lineWidth = 1; g.stroke();
-g.fillStyle = on ? '#0a1610' : '#f1f5ee'; g.fillText(text, x + 11, y + 17);
-g.globalAlpha = 1;
-return w;
-};
-const frame = () => {
-const el = still ? 99 : (performance.now() - t0) / 1000 - .35;
-g.clearRect(0, 0, W, H);
-const glowA = .10 + (hov ? .06 : 0);
-const cg = toS(980, 430), rg = g.createRadialGradient(cg[0], cg[1], 0, cg[0], cg[1], 520 * k);
-rg.addColorStop(0, 'rgba(196,242,29,' + glowA + ')'); rg.addColorStop(1, 'rgba(196,242,29,0)');
-g.fillStyle = rg; g.fillRect(0, 0, W, H);
-for (const m of motes) {
-if (!still) { m.y -= m.v * .016; if (m.y < -10) { m.y = 910; } }
-const p = toS(m.x, m.y), x = p[0] + nx * 30 * m.z, y = p[1] + ny * 24 * m.z;
-g.fillStyle = m.m ? 'rgba(224,72,190,' + (.35 * m.z) + ')' : 'rgba(241,245,238,' + (.22 * m.z) + ')';
-const r = m.z * 1.6; g.fillRect(x - r, y - r, r * 2, r * 2);
-}
-g.save(); g.translate(nx * -10, ny * -6);
-g.globalCompositeOperation = 'lighter';
-for (const q of segs) {
-const pr = Math.max(0, Math.min(1, (el - q.t0) / q.dur));
-if (pr <= 0) { continue; }
-const a = toS(q.x1, q.y1), b = toS(q.x1 + (q.x2 - q.x1) * pr, q.y1 + (q.y2 - q.y1) * pr);
-const dist = near(q), boost = dist < 150 ? (1 - dist / 150) : 0;
-const base = .32 + .45 * (1 - q.d / MAX);
-const lw = Math.max(1, (6.5 - q.d * .8)) * k;
-g.lineCap = 'round';
-g.strokeStyle = 'rgba(196,242,29,' + (.10 + boost * .25) + ')'; g.lineWidth = lw * 4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
-g.strokeStyle = 'rgba(196,242,29,' + Math.min(1, base + boost * .6) + ')'; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
-}
-g.globalCompositeOperation = 'source-over';
-for (const q of segs) {
-if (el < q.t0 + q.dur) { continue; }
-const e = toS(q.x2, q.y2), lf = leaves.indexOf(q) >= 0;
-g.fillStyle = '#08110c'; g.strokeStyle = lf ? '#c4f21d' : 'rgba(196,242,29,.75)'; g.lineWidth = 1.4;
-g.beginPath(); g.arc(e[0], e[1], (lf ? 3.4 : 2.2) * Math.max(k, .7), 0, Math.PI * 2); g.fill(); g.stroke();
-}
-if (!still && el > growEnd * .6 && el - lastPulse > .22 && pulses.length < 14) { lastPulse = el; const lf = (hov && rnd() < .6) ? hov.lf : leaves[Math.floor(rnd() * leaves.length)]; const pth = pathOf(lf); pulses.push({ pth: pth, L: pth.reduce((s2, q) => s2 + q.len, 0), t: 0 }); }
-g.globalCompositeOperation = 'lighter';
-for (let i = pulses.length - 1; i >= 0; i--) {
-const pu = pulses[i]; pu.t += 620 * .016;
-if (pu.t > pu.L + 40) { pulses.splice(i, 1); continue; }
-for (let tr = 0; tr < 5; tr++) {
-let dd = pu.t - tr * 9; if (dd < 0 || dd > pu.L) { continue; }
-let q = pu.pth[0];
-for (const sq of pu.pth) { if (dd <= sq.len) { q = sq; break; } dd -= sq.len; }
-const f = Math.min(1, dd / q.len), p = toS(q.x1 + (q.x2 - q.x1) * f, q.y1 + (q.y2 - q.y1) * f);
-g.fillStyle = 'rgba(224,72,190,' + (tr === 0 ? .95 : .5 - tr * .09) + ')';
-g.beginPath(); g.arc(p[0], p[1], (tr === 0 ? 3 : 2.4 - tr * .3) * Math.max(k, .7), 0, Math.PI * 2); g.fill();
-}
-}
-g.globalCompositeOperation = 'source-over';
-hov = null; let best = 70;
-const tagT = growEnd + .15;
-tags.forEach((t) => { const e = toS(t.lf.x2, t.lf.y2), d2 = Math.hypot(e[0] - mx, e[1] - my); if (d2 < best) { best = d2; hov = t; } });
-tags.forEach((t) => {
-const a = still ? 1 : Math.max(0, Math.min(1, (el - tagT - t.i * .12) * 3));
-if (a <= 0) { return; }
-const e = toS(t.lf.x2, t.lf.y2), on = hov === t;
-const left = t.lf.x2 < 980;
-g.strokeStyle = 'rgba(196,242,29,' + (.5 * a) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(e[0], e[1]); g.lineTo(e[0] + (left ? -16 : 16), e[1] - 16); g.stroke();
-g.font = '600 12px "JetBrains Mono", monospace';
-const w = g.measureText(t.n).width + 22;
-pill(left ? e[0] - 16 - w : e[0] + 16, e[1] - 30, t.n, on, a);
-if (on) { g.strokeStyle = 'rgba(196,242,29,.9)'; g.beginPath(); g.arc(e[0], e[1], 9 + Math.sin(el * 6) * 2, 0, Math.PI * 2); g.stroke(); }
-});
-g.restore();
-c.style.cursor = hov ? 'pointer' : 'crosshair';
-if (!still) { this.fraf = requestAnimationFrame(frame); }
-};
-frame();
-}
-constructor(p) { super(p); this.state = { conv: 0, step: 0, flip: false, fb: [0, 1, 2, 3, 4, 5, 6].map((i) => ({ e: (i * 5) % 12, c: (i * 7) % 12, s: (i * 3) % 10, ok: i % 3 !== 1, v: 0 })), flaps: ['0', '.', '0', '0', '0'], fk: [0, 0, 0, 0, 0], di: 0, ti: 0, clock: '--:--:--', big: 'Conectamos.', act: 0, hov: false, tema: 'Todo', count: 0, h1a: 'Tecnología y gestión para que tu entidad ', h1b: 'haga más con menos.' }; }
-componentDidMount() {
-const tick = () => { try { this.setState({ clock: new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour12: false }) }); } catch (e) {} };
-tick(); this.clk = setInterval(tick, 1000);
-if (!this.quiet()) { this.chv = setInterval(() => { const n = this.state.step + 1; if (n > 11) { this.setState({ conv: (this.state.conv + 1) % 3, step: 0 }); } else { this.setState({ step: n }); } }, 1300); } else { this.setState({ step: 8 }); }
-if (false) { this.fbv = setInterval(() => { const fb = this.state.fb.slice(), i = Math.floor(Math.random() * fb.length), o = fb[i]; fb[i] = { e: Math.floor(Math.random() * 12), c: Math.floor(Math.random() * 12), s: Math.floor(Math.random() * 10), ok: Math.random() < .7, v: o.v + 1 }; this.setState({ fb: fb }); }, 2400); }
-if (!this.quiet()) { this.dv = setInterval(() => this.setState({ di: (this.state.di + 1) % 4 }), 3200); }
-if (!this.quiet()) { this.tt = setInterval(() => this.setState({ ti: (this.state.ti + 1) % 3 }), 6000); }
-if (!this.quiet()) { const W = ['Conectamos.', 'Digitalizamos.', 'Gestionamos.', 'Acompañamos.']; let i = 0; this.bw = setInterval(() => { i = (i + 1) % W.length; this.setState({ big: W[i] }); }, 2600); }
-}
-componentWillUnmount() {
-clearTimeout(this.cpT);
-if (this.fraf) { cancelAnimationFrame(this.fraf); } if (this.fro) { this.fro.disconnect(); } if (this.fio) { this.fio.disconnect(); } if (this.fScroll) { document.removeEventListener('scroll', this.fScroll, true); window.removeEventListener('scroll', this.fScroll); }
-if (this.tm) { clearInterval(this.tm); }
-if (this.clk) { clearInterval(this.clk); }
-if (this.tt) { clearInterval(this.tt); }
-if (this.dv) { clearInterval(this.dv); }
-if (this.fbv) { clearInterval(this.fbv); }
-if (this.chv) { clearInterval(this.chv); }
-if (this.bw) { clearInterval(this.bw); }
-if (this.raf) { cancelAnimationFrame(this.raf); }
-if (this.io) { this.io.disconnect(); }
-if (this.ro) { this.ro.disconnect(); }
-}
-quiet() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-startLogo(c) {
-if (!c || this.logoOn) { return; }
-this.logoOn = true;
-const W = 520, H = 520, Dp = Math.min(window.devicePixelRatio || 1, 2);
-c.width = W * Dp; c.height = H * Dp;
-const g = c.getContext('2d'); g.scale(Dp, Dp);
-const L0 = -9.6, L1 = 4.6, A0 = 35.8, A1 = 44.0, K = .77;
-const sc = Math.min((W - 20) / ((L1 - L0) * K), (H - 60) / (A1 - A0));
-const ox = (W - (L1 - L0) * K * sc) / 2, oy = 34;
-const P = (lon, lat) => [ox + (lon - L0) * K * sc, oy + (A1 - lat) * sc];
-const spain = [[-9.3,43.0],[-8.9,43.4],[-8.0,43.75],[-7.0,43.55],[-5.8,43.6],[-4.5,43.45],[-3.6,43.5],[-2.9,43.4],[-1.8,43.4],[-1.4,43.1],[-0.7,42.9],[0.7,42.85],[1.4,42.6],[2.2,42.45],[3.2,42.4],[3.3,42.25],[3.2,41.9],[2.5,41.5],[2.0,41.25],[1.0,41.05],[0.7,40.7],[0.2,40.1],[-0.3,39.5],[0.2,38.8],[-0.5,38.3],[-0.7,37.6],[-1.3,37.55],[-1.9,36.9],[-2.4,36.75],[-3.5,36.7],[-4.4,36.7],[-5.0,36.45],[-5.6,36.0],[-6.0,36.3],[-6.4,36.8],[-6.9,37.2],[-7.4,37.2],[-7.5,37.6],[-7.0,38.0],[-7.3,38.4],[-7.0,38.9],[-7.4,39.6],[-6.9,40.2],[-6.8,41.0],[-6.2,41.6],[-6.6,41.95],[-7.2,41.9],[-8.1,41.85],[-8.9,41.9],[-8.9,42.5]].map((p) => P(p[0], p[1]));
-const isles = [[2.95,39.6,.55,.28],[4.1,39.95,.25,.1],[1.42,38.98,.2,.14]].map((e) => { const q = P(e[0], e[1]); return [q[0], q[1], e[2] * K * sc, e[3] * sc]; });
-const inPoly = (x, y, poly) => { let ins = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) { ins = !ins; } } return ins; };
-const inIsle = (x, y) => isles.some((e) => ((x - e[0]) / e[2]) ** 2 + ((y - e[1]) / e[3]) ** 2 <= 1);
-const S = 8.5, dots = [];
-for (let y = 0; y < H; y += S) { for (let x = 0; x < W; x += S) { const cx = x + S / 2, cy = y + S / 2; if (inPoly(cx, cy, spain) || inIsle(cx, cy)) { dots.push({ x: cx, y: cy, on: 0, ph: Math.random() * 6.28 }); } } }
-const sedes = [{ n: 'Galicia', p: P(-8.72, 42.24) }, { n: 'Madrid', p: P(-3.70, 40.42) }, { n: 'Cataluña', p: P(2.17, 41.39) }, { n: 'Andalucía', p: P(-4.42, 36.72) }];
-const near = (d) => { let b = sedes[0], bd = 1e9; for (const s of sedes) { const q = (s.p[0] - d.x) ** 2 + (s.p[1] - d.y) ** 2; if (q < bd) { bd = q; b = s; } } return b; };
-const words = ['web', 'nóminas', 'Kit Digital', 'ciberseguridad', 'contabilidad', 'copias', 'formación', 'IA'];
-const flows = [];
-let mx = -999, my = -999;
-const host = c.closest('footer') || c.closest('section') || c;
-const side = c.parentNode;
-host.addEventListener('pointermove', (e) => {
-const r = c.getBoundingClientRect(); mx = (e.clientX - r.left) * W / r.width; my = (e.clientY - r.top) * H / r.height;
-const hr = host.getBoundingClientRect();
-side.style.setProperty('--px', ((e.clientX - hr.left) / hr.width - .5).toFixed(3)); side.style.setProperty('--py', ((e.clientY - hr.top) / hr.height - .5).toFixed(3));
-});
-host.addEventListener('pointerleave', () => { mx = -999; my = -999; side.style.setProperty('--px', 0); side.style.setProperty('--py', 0); });
-const still = this.quiet();
-if (still) { dots.forEach((d) => { if (Math.random() < .3) { d.on = 1; } }); }
-const t0 = performance.now();
-let last = 0;
-const frame = () => {
-const el = (performance.now() - t0) / 1000;
-g.clearRect(0, 0, W, H);
-const reveal = still ? 1e9 : el * 260;
-if (!still && el - last > .09 && flows.length < 9) {
-last = el;
-const d = dots[Math.floor(Math.random() * dots.length)], s = near(d);
-flows.push({ d: d, s: s, t: 0, w: words[Math.floor(Math.random() * words.length)], lab: Math.random() < .3 });
-}
-dots.forEach((d, i) => {
-if (i > reveal) { return; }
-const hx = d.x - mx, hy = d.y - my, hv = Math.max(0, 1 - Math.sqrt(hx * hx + hy * hy) / 70);
-const tw = .5 + .5 * Math.sin(el * 1.6 + d.ph);
-if (d.on > 0) { g.fillStyle = 'rgba(196,242,29,' + (.55 + .4 * tw * d.on) + ')'; g.fillRect(d.x - 1.7, d.y - 1.7, 3.4, 3.4); }
-else { g.fillStyle = 'rgba(241,245,238,' + (.16 + .5 * hv) + ')'; const r = 1.1 + hv * 1.2; g.fillRect(d.x - r, d.y - r, r * 2, r * 2); }
-});
-for (let k = flows.length - 1; k >= 0; k--) {
-const f = flows[k]; f.t += .012;
-const a = f.s.p, b = [f.d.x, f.d.y], mxp = (a[0] + b[0]) / 2, myp = (a[1] + b[1]) / 2 - Math.hypot(b[0] - a[0], b[1] - a[1]) * .35;
-const tt = Math.min(1, f.t), fade = f.t > 1 ? Math.max(0, 1 - (f.t - 1) * 3) : 1;
-g.strokeStyle = 'rgba(196,242,29,' + (.28 * fade) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0], a[1]); g.quadraticCurveTo(mxp, myp, b[0], b[1]); g.stroke();
-const u = 1 - tt, hx = u * u * a[0] + 2 * u * tt * mxp + tt * tt * b[0], hy = u * u * a[1] + 2 * u * tt * myp + tt * tt * b[1];
-if (f.t < 1) {
-g.fillStyle = '#e048be'; g.beginPath(); g.arc(hx, hy, 2.6, 0, Math.PI * 2); g.fill();
-if (f.lab) { g.font = '500 10.5px "JetBrains Mono", monospace'; g.fillStyle = 'rgba(241,245,238,.85)'; g.fillText(f.w, hx + 7, hy - 6); }
-} else if (f.d.on === 0) { f.d.on = 1; }
-if (f.t > 1) { const k2 = (f.t - 1) * 3; g.strokeStyle = 'rgba(196,242,29,' + Math.max(0, 1 - k2) + ')'; g.beginPath(); g.arc(b[0], b[1], 3 + k2 * 12, 0, Math.PI * 2); g.stroke(); }
-if (f.t > 1.35) { flows.splice(k, 1); }
-}
-g.font = '600 11px Archivo, sans-serif';
-for (const s of sedes) {
-const pr = (el * .7 + s.p[0] * .01) % 1;
-g.strokeStyle = 'rgba(224,72,190,' + (1 - pr) + ')'; g.lineWidth = 1.2; g.beginPath(); g.arc(s.p[0], s.p[1], 6 + pr * 22, 0, Math.PI * 2); g.stroke();
-g.fillStyle = '#e048be'; g.beginPath(); g.arc(s.p[0], s.p[1], 5, 0, Math.PI * 2); g.fill();
-g.fillStyle = '#f1f5ee'; g.beginPath(); g.arc(s.p[0], s.p[1], 2, 0, Math.PI * 2); g.fill();
-g.fillStyle = 'rgba(241,245,238,.9)'; g.fillText(s.n, s.p[0] + 10, s.p[1] + 18);
-}
-const lit = dots.filter((d) => d.on > 0).length;
-g.font = '500 11px "JetBrains Mono", monospace'; g.fillStyle = 'rgba(174,188,178,.9)';
-g.fillText('entidades conectadas · ' + lit, 14, 20);
-if (!still) {
-if (lit > dots.length * .55) { dots.forEach((d) => { if (Math.random() < .5) { d.on = 0; } }); }
-this.raf = requestAnimationFrame(frame);
-}
-};
-frame();
-}
-startDecode() {
-if (this.decOn) { return; }
-this.decOn = true;
-const A = 'Tecnología y gestión para que tu entidad ', B = 'haga más con menos.';
-if (this.quiet()) { this.setState({ h1a: A, h1b: B }); return; }
-const set = 'abcdefghijklmnopqrstuvwxyz0123456789#%&*<>/=';
-const all = A + B, n = all.length, dur = 1700, t0 = performance.now();
-const scr = (s, off, p) => s.split('').map((ch, i) => { if (ch === ' ') { return ' '; } const r = (i + off) / n; return p > r ? ch : set.charAt(Math.floor(Math.random() * set.length)); }).join('');
-const step = () => {
-const p = Math.min(1, (performance.now() - t0) / dur) * 1.15;
-this.setState({ h1a: scr(A, 0, p), h1b: scr(B, A.length, p) });
-if (p < 1.15) { requestAnimationFrame(step); } else { this.setState({ h1a: A, h1b: B }); }
-};
-setTimeout(step, 250);
-}
-startReveal(root) {
-if (!root || this.rvOn) { return; }
-this.rvOn = true;
-const els = root.querySelectorAll('.rv');
-if (!window.IntersectionObserver || this.quiet()) { els.forEach((e) => e.classList.add('in')); return; }
-this.io = new IntersectionObserver((ents) => { ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); this.io.unobserve(en.target); } }); }, { threshold: .12 });
-els.forEach((e) => this.io.observe(e));
-}
-startCount(el) {
-if (!el || this.cOn) { return; }
-this.cOn = true;
-const target = ['1', '.', '0', '0', '0'];
-const go = () => {
-if (this.quiet()) { this.setState({ flaps: target.slice(), fk: target.map(() => 0) }); return; }
-const t0 = performance.now(), ends = [900, 0, 1250, 1600, 1950];
-const tick = () => {
-const now = performance.now() - t0;
-const cur = this.state.flaps.slice(), fk = this.state.fk.slice();
-let busy = false;
-target.forEach((t, i) => {
-if (t === '.') { cur[i] = '.'; return; }
-if (now < ends[i]) { busy = true; cur[i] = String(Math.floor(Math.random() * 10)); fk[i] += 1; }
-else if (cur[i] !== t) { cur[i] = t; fk[i] += 1; }
-});
-this.setState({ flaps: cur, fk: fk });
-if (busy) { setTimeout(tick, 85); }
-};
-tick();
-};
-if (!window.IntersectionObserver) { go(); return; }
-const o = new IntersectionObserver((ents) => { if (ents[0].isIntersecting) { o.disconnect(); go(); } }, { threshold: .5 });
-o.observe(el);
-}
-startRail(r) {
-if (!r || this.railOn) { return; }
-this.railOn = true;
-let down = false, sx = 0, sl = 0;
-r.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { return; } down = true; sx = e.clientX; sl = r.scrollLeft; r.classList.add('drag'); });
-window.addEventListener('pointerup', () => { down = false; r.classList.remove('drag'); });
-r.addEventListener('pointermove', (e) => { if (!down) { return; } r.scrollLeft = sl - (e.clientX - sx); });
-r.addEventListener('click', (e) => { if (Math.abs(r.scrollLeft - sl) > 5) { e.preventDefault(); } }, true);
-}
-renderVals() {
-const fxi = this.fxInfo();
-const all = [
-{ t: 'Cómo saber si tu entidad aparece en Google: Search Console', tema: 'Digital e IA', formato: 'Guía práctica', img: 'nimg n-dig' },
-{ t: 'Kit Digital: posible nueva convocatoria y qué hacer ahora', tema: 'Ayudas', formato: 'Noticia', img: 'nimg n-ayu' },
-{ t: 'Fallos de PHP: qué preguntar a quien mantiene vuestra web', tema: 'Digital e IA', formato: '¿Sabías qué?', img: 'nimg n-dig' },
-{ t: 'VeriFactu: resolvemos las dudas reales del webinar', tema: 'Económico y fiscal', formato: 'Crónica', img: 'nimg n-eco' },
-{ t: 'El Esquema Nacional de Seguridad, protagonista del Espacio Ágil', tema: 'Ciberseguridad', formato: 'Crónica', img: 'nimg n-seg' },
-{ t: '¿Fin de las licencias gratuitas de Microsoft 365? Lo analizamos', tema: 'Digital e IA', formato: 'Noticia', img: 'nimg n-dig' }
-];
-const ENT = [
-['AV','Asociación vecinal','Soporte informático'],['FU','Fundación','Contabilidad y fiscalidad'],['FE','Federación','Web accesible'],['CD','Club deportivo','Nóminas'],['CO','Cooperativa','Kit Digital'],['EI','Empresa de inserción','Gestión laboral'],
-['CE','Centro especial de empleo','Ciberseguridad'],['AC','Asociación cultural','Gestión de socios'],['OC','ONG de cooperación','Microsoft 365'],['EE','Entidad educativa','Formación digital'],['AJ','Asociación juvenil','Redes sociales'],['PL','Plataforma','Kit Consulting'],
-['EV','Entidad de voluntariado','Aplicaciones del Club'],['AP','Asociación de pacientes','Protección de datos'],['AM','Asociación de mujeres','Plan de igualdad'],['AF','AMPA','Libro de caja'],['AS','Asociación social','Copias de seguridad'],['FD','Federación deportiva','Autodiagnóstico digital']];
-const CX = 300, CY = 220;
-const pos = ENT.map((e, i) => { const inner = i < 6; const k = inner ? i / 6 : (i - 6) / 12; const a = k * Math.PI * 2 + (inner ? .3 : 0); const rx = inner ? 135 : 255, ry = inner ? 100 : 182; return [CX + Math.cos(a) * rx, CY + Math.sin(a) * ry]; });
-const act = this.state.act;
-const edges = [];
-pos.forEach((q, i) => { edges.push({ a: i, b: -1 }); if (i >= 6) { const j = Math.floor((i - 6) / 2); edges.push({ a: i, b: j }); const nx = i === 17 ? 6 : i + 1; edges.push({ a: i, b: nx }); } });
-const P2 = (k) => (k < 0 ? [CX, CY] : pos[k]);
-const eds = edges.map((e) => ({ x1: P2(e.a)[0], y1: P2(e.a)[1], x2: P2(e.b)[0], y2: P2(e.b)[1], cls: (e.a === act && e.b < 0) || (e.a === act && e.b >= 0) || e.b === act ? 'on' : '' }));
-const nodes = ENT.map((e, i) => ({ ab: e[0], full: e[1] + ' · ' + e[2], cls: 'ent' + (i % 3 === 1 ? ' m' : '') + (i === act ? ' on' : ''), pos: 'left:' + (pos[i][0] / 6).toFixed(2) + '%;top:' + (pos[i][1] / 4.6).toFixed(2) + '%', pick: () => this.setState({ act: i, hov: true }), drop: () => this.setState({ hov: false }) }));
-const TS = [
-{ q: '«[Cita real de una entidad socia sobre el servicio digital, con su permiso]»', who: '[Nombre y cargo]', org: '[Asociación · ciudad]', svc: 'Transformación digital', ini: 'AS' },
-{ q: '«[Cita real sobre el Club Gestión y sus aplicaciones]»', who: '[Nombre y cargo]', org: '[Cooperativa · ciudad]', svc: 'Club Gestión', ini: 'CO' },
-{ q: '«[Cita real sobre el Kit Digital o el soporte informático]»', who: '[Nombre y cargo]', org: '[Fundación · ciudad]', svc: 'Kit Digital', ini: 'FU' } ];
-const ti = this.state.ti;
-const tDots = TS.map((t, i) => ({ label: 'Testimonio ' + (i + 1), on: i === ti ? 'true' : 'false', cls: 'tdot' + (i === ti ? ' on' : ''), pick: () => { if (this.tt) { clearInterval(this.tt); this.tt = setInterval(() => this.setState({ ti: (this.state.ti + 1) % 3 }), 6000); } this.setState({ ti: i }); } }));
-const DK = [
-{ tag: 'digitalización', t: 'Tu web, al día', d: 'Accesible, segura y que podáis actualizar vosotras.', p: 'publicando web…', k: 'dk1' },
-{ tag: 'gestión', t: 'Nóminas sin sustos', d: 'Contratos, nóminas y trámites laborales resueltos.', p: 'enviando nóminas…', k: 'dk2' },
-{ tag: 'seguridad', t: 'Datos a salvo', d: 'Copias de seguridad, correo seguro y protección de datos.', p: 'verificando copias…', k: 'dk3' },
-{ tag: 'ayudas', t: 'Kit Digital', d: 'Somos agentes digitalizadores certificados por Red.es: te acompañamos de la solicitud a la puesta en marcha.', p: 'preparando solicitud…', k: 'dk4' } ];
-const deck = DK.map((c, k) => { const pos = (k - this.state.di + 4) % 4; return { ...c, n: '0' + (k + 1) + ' / 04', cls: 'dk ' + c.k + ' p' + pos, hid: pos === 0 ? 'false' : 'true', tab: pos === 0 ? '0' : '-1' }; });
-const FB_E = ['ASOC. VECINAL', 'COOPERATIVA', 'FUNDACION', 'CLUB DEPORTIVO', 'EMPRESA INSERCION', 'ASOC. JUVENIL', 'AMPA', 'FEDERACION', 'ONG COOPERACION', 'ASOC. CULTURAL', 'CENTRO ESP. EMPLEO', 'ASOC. PACIENTES'];
-const FB_C = ['VIGO', 'MALAGA', 'BARCELONA', 'GETAFE', 'LUGO', 'GRANADA', 'GIRONA', 'SEVILLA', 'OURENSE', 'ALCALA', 'TERRASSA', 'CORDOBA'];
-const FB_S = ['SOPORTE TIC', 'KIT DIGITAL', 'NOMINAS', 'WEB ACCESIBLE', 'CONTABILIDAD', 'CIBERSEGURIDAD', 'APPS DEL CLUB', 'FORMACION IA', 'COPIAS SEGURID', 'MICROSOFT 365'];
-const pad = (t, n) => (t + ' '.repeat(n)).slice(0, n);
-const chars = (t, n, base) => pad(t, n).split('').map((ch, i) => ({ t: ch === ' ' ? '\u00a0' : ch, d: 'animation-delay:' + ((base + i) * 22) + 'ms' }));
-const board = this.state.fb.map((r, i) => ({ k: 'b' + i + '-' + r.v, a: chars(FB_E[r.e], 18, 0), b: chars(FB_C[r.c], 9, 6), c: chars(FB_S[r.s], 14, 10), e: chars(r.ok ? 'ACTIVO' : 'EN CURSO', 8, 16), stc: r.ok ? 'fb-ok' : 'fb-run' }));
-const CONVS = [
-{ label: 'Laboral', ent: 'Asociación vecinal', ab: 'AV', role: 'Equipo laboral', items: [
-['e', 'Hola, vamos a contratar a una técnica a media jornada. ¿Qué necesitamos?'],
-['g', 'Hola. Os preparamos el contrato y el alta en la Seguridad Social. Solo nos falta su DNI y la fecha de inicio.'],
-['e', 'Perfecto, os lo enviamos ahora mismo.'],
-['a', 'Contrato listo para firmar', 'contrato_media_jornada.pdf'] ] },
-{ label: 'Ciberseguridad', ent: 'Cooperativa', ab: 'CO', role: 'Soporte informático', items: [
-['e', 'Nos ha llegado un correo raro que pide la contraseña del banco.'],
-['g', 'No lo abráis: es un intento de phishing. Lo bloqueamos y revisamos vuestras cuentas.'],
-['g', 'Hecho. Hemos activado la doble verificación en todos los correos.'],
-['a', 'Incidencia resuelta', 'ciberseguridad · doble verificación activa'] ] },
-{ label: 'Kit Digital', ent: 'Fundación', ab: 'FU', role: 'Transformación digital', items: [
-['e', '¿Podemos pedir el Kit Digital para renovar la web?'],
-['g', 'Sí. Revisamos los requisitos con vosotras y tramitamos la solicitud.'],
-['e', 'Genial, así no nos peleamos con el formulario.'],
-['a', 'Solicitud presentada', 'kit digital · presencia web'] ] } ];
-const cv = CONVS[this.state.conv], st = this.state.step;
-const msgs = [];
-let prev = '';
-cv.items.forEach((it, i) => {
-const kind = it[0] === 'e' ? 'e' : 'g';
-const shown = i * 2 + 1 <= st, typing = kind === 'g' && i * 2 === st;
-if (!shown && !typing) { return; }
-const cont = prev === kind;
-msgs.push({ k: 'c' + this.state.conv + '-' + i + (typing ? 't' : ''), cls: 'ch-msg ' + kind + (cont ? ' cont' : ''), showAva: !cont, avaCls: 'ch-ava ' + kind, ava: kind === 'e' ? cv.ab : 'GTS', who: cont ? '' : (kind === 'e' ? cv.ent : cv.role + ' · GTS'), typing: typing, text: typing || it[0] === 'a' ? '' : it[1], att: !typing && it[0] === 'a' ? it[1] : '', attSub: it[0] === 'a' ? it[2] : '' });
-prev = kind;
-});
-const convTabs = CONVS.map((c, i) => ({ label: c.label, cls: 'ch-tab' + (i === this.state.conv ? ' on' : ''), on: i === this.state.conv ? 'true' : 'false', pick: () => this.setState({ conv: i, step: 0 }) }));
-const tema = this.state.tema;
-const labels = ['Todo', 'Digital e IA', 'Ciberseguridad', 'Ayudas', 'Económico y fiscal'];
-const filters = labels.map((l) => ({ label: l, on: l === tema ? 'true' : 'false', cls: l === tema ? 'filt on' : 'filt', pick: () => this.setState({ tema: l }) }));
-const news = all.filter((n) => tema === 'Todo' || n.tema === tema).slice(0, 3);
-const c = this.state.count;
-return {
-filters: filters,
-setFx: (el) => this.hookFx(el),
-setFxLens: (el) => { this.fxLens = el; },
-fxDot: fxi.open ? 'fx-dot' : 'fx-dot off',
-fxState: fxi.open ? 'Abierto ahora' : 'Cerrado ahora',
-fxNext: fxi.next,
-fxHrs: fxi.rows,
-copyMail: () => this.copyMail(),
-mailHint: this.state.copied ? 'Copiado al portapapeles' : 'Clic para copiar',
-mailDone: this.state.copied ? '✓' : '⧉',
-setTrack: (el) => this.hookTrack(el),
-setNext: (el) => this.hookNext(el),
-setTree: (el) => { if (el) { this.startTree(el); } },
-msgs: msgs,
-convTabs: convTabs,
-board: board,
-cardCls: 'mc' + (this.state.flip ? ' flipped' : ''),
-cardFlipped: this.state.flip ? 'true' : 'false',
-flipCard: () => this.setState({ flip: !this.state.flip }),
-setCard: (el) => { if (!el || this.cardOn) { return; } this.cardOn = true; const host = el.closest('section') || el; host.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; el.style.setProperty('--ry', ((x - .5) * 26).toFixed(1) + 'deg'); el.style.setProperty('--rx', ((.5 - y) * 18).toFixed(1) + 'deg'); el.style.setProperty('--gx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--gy', (y * 100).toFixed(1) + '%'); }); host.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); }); },
-flaps: this.state.flaps.map((v, i) => ({ v: v, k: 'f' + i + '-' + this.state.fk[i], cls: v === '.' ? 'flap dot' : 'flap' })),
-deck: deck,
-deckCls: (this.props.material ?? 'Metal') === 'Metal' ? 'deck metal' : 'deck',
-tDots: tDots,
-tKey: 'k' + ti,
-tQuote: TS[ti].q,
-tWho: TS[ti].who,
-tOrg: TS[ti].org,
-tSvc: TS[ti].svc,
-tIni: TS[ti].ini,
-clock: this.state.clock,
-bigWord: this.state.big,
-setFoot: (el) => {},
-nodes: nodes,
-edges: eds,
-tipNum: 'entidad ' + String(act + 1).padStart(2, '0') + ' / 18',
-tipT: ENT[act][1],
-tipS: '→ ' + ENT[act][2],
-news: news,
-count: c >= 1000 ? '1.000' : String(c),
-h1a: this.state.h1a,
-h1b: this.state.h1b,
-setLogo: (el) => { if (el) { this.startLogo(el); } },
-setSide: (el) => {},
-setHero: (el) => { if (el && !this.heroOn) { this.heroOn = true; el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); el.style.setProperty('--tx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--ty', ((e.clientY - r.top) / r.height - .5).toFixed(3)); }); } },
-setRoot: (el) => { if (el) { setTimeout(() => this.startReveal(el), 60); } },
-setCount: (el) => { if (el) { this.startCount(el); } },
-setRail: (el) => { if (el) { this.startRail(el); } }
-};
-}
-}
-DCLite.mount(document.getElementById('app'), document.getElementById('tpl'), Component, {"material": "Metal"});
-</script>
+<a href="arquitectura.html" class="mq-badge">Maqueta · ver arquitectura</a>
 <script src="js/gts.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>
