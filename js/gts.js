@@ -34,8 +34,8 @@
     });
   });
 
-  // Pie «La placa»: estado abierto/cerrado, reloj, copiar correo y lupa de la firma
-  var fx = document.querySelector('.fx');
+  // Pie: estado abierto/cerrado y reloj (más copiar correo y lupa si existen)
+  var fx = document.querySelector('.hp') || document.querySelector('.fx');
   if (fx) {
     var dot = fx.querySelector('[data-fx="dot"]');
     var st = fx.querySelector('[data-fx="state"]');

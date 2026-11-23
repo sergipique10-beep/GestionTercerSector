@@ -265,8 +265,8 @@ transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s,filter .9s}
 @media (prefers-reduced-motion:reduce){.ar{animation:none;opacity:1}.scanv{animation:none}.mosaic line.on{animation:none}}
 @media (max-width:900px){.g-need,.g-news{grid-template-columns:minmax(0,1fr)}.g-club,.g-foot{grid-template-columns:minmax(0,1fr)}.cnt{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none !important}.prog{flex-basis:300px}}
 @media (prefers-reduced-motion:reduce){.rot span,.gauge,.blink,.scan,.spin,.pulse,.dash,.bob,.track,.bar,.viz-grid,.viz-dots,.ring{animation:none}.gauge{stroke-dashoffset:107}.rv{opacity:1;transform:none}}
-.fh-track{position:relative;height:calc(100svh + 600px)}
-.fh-hero{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(900px 600px at 68% 55%,#173322 0%,rgba(23,51,34,0) 65%),radial-gradient(700px 500px at 8% 100%,#2a0b24 0%,rgba(42,11,36,0) 60%),linear-gradient(180deg,#060d09 0%,#0a1610 55%,#08110c 100%)}
+.fh-track{position:relative;height:1500px}
+.fh-hero{position:sticky;top:0;height:900px;overflow:hidden;background:radial-gradient(900px 600px at 68% 55%,#173322 0%,rgba(23,51,34,0) 65%),radial-gradient(700px 500px at 8% 100%,#2a0b24 0%,rgba(42,11,36,0) 60%),linear-gradient(180deg,#060d09 0%,#0a1610 55%,#08110c 100%)}
 .fh-tree{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:68% 100%;transform:translateY(calc(var(--p) * -60px)) scale(calc(1 + var(--p) * .42));cursor:crosshair}
 .fh-vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,13,9,.92) 0%,rgba(6,13,9,.55) 34%,rgba(6,13,9,0) 58%),linear-gradient(0deg,rgba(6,13,9,.85) 0%,rgba(6,13,9,0) 30%)}
 .fh-nav{position:relative;z-index:3;display:flex;align-items:center;gap:32px;padding-top:26px;padding-bottom:26px;animation:fh-fade .8s .1s both}
@@ -274,10 +274,10 @@ transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s,filter .9s}
 .fh-nav nav a{position:relative;color:#dfe6dc;text-decoration:none;font-size:14px;font-weight:500}
 .fh-nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;background:#c4f21d;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
 .fh-nav nav a:hover{color:#f1f5ee}.fh-nav nav a:hover::after{transform:scaleX(1)}
-.fh-copy{position:relative;z-index:2;padding-top:clamp(20px,calc(17vh - 33px),120px);transform:translateY(calc(var(--p) * -140px));opacity:calc(1 - var(--p) * 1.5)}
+.fh-copy{position:relative;z-index:2;padding-top:120px;transform:translateY(calc(var(--p) * -140px));opacity:calc(1 - var(--p) * 1.5)}
 .fh-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 28px;font-size:13px;color:#c4f21d;animation:fh-fade .8s .35s both}
 .fh-seed{width:8px;height:8px;border-radius:50%;background:#c4f21d;box-shadow:0 0 0 0 rgba(196,242,29,.6);animation:fh-ping 2s 1s ease-out infinite}
-.fh-h1{margin:0;color:#f1f5ee;font:400 clamp(52px,min(8.6vw,14.5vh),132px)/.9 'Instrument Serif',serif;letter-spacing:-.018em}
+.fh-h1{margin:0;font:400 clamp(64px,8.6vw,132px)/.9 'Instrument Serif',serif;letter-spacing:-.018em}
 .fh-ln{display:block;overflow:hidden;padding-bottom:.06em}
 .fh-ln > span{display:inline-block;animation:fh-rise 1.1s cubic-bezier(.16,1,.3,1) both}
 .fh-l1 > span{animation-delay:.5s}.fh-l2 > span{animation-delay:.68s}
@@ -306,9 +306,9 @@ transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s,filter .9s}
 @keyframes fh-rise{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fh-ping{to{box-shadow:0 0 0 14px rgba(196,242,29,0)}}
 @keyframes fh-drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:900px){.fh-nav nav{display:none}.fh-copy{padding-top:60px}.fh-tree{opacity:.4}.fh-legend{display:none}}
+@media (max-width:900px){.fh-nav nav{display:none}.fh-copy{padding-top:60px}}
 @media (prefers-reduced-motion:reduce){.fh-nav,.fh-eyebrow,.fh-ln > span,.fh-sub,.fh-ctas,.fh-hint,.fh-legend,.fh-seed,.fh-hint i{animation:none}.fh-roots path{stroke-dashoffset:0;transition:none}.fh-roots circle{opacity:1;transition:none}}
-.fh-track{--p:0;position:relative;height:calc(100vh + 600px);height:calc(100svh + 600px)}
+.fh-track{--p:0;position:relative;height:1500px}
 .fh-bar{position:relative;z-index:3;background:rgba(6,13,9,.6);border-bottom:1px solid rgba(241,245,238,.08)}
 .fh-bar .w{display:flex;gap:22px;flex-wrap:wrap;align-items:center;padding-top:9px;padding-bottom:9px;font:500 12px 'Archivo',sans-serif;color:#aebcb2}
 .fh-roots{position:absolute;left:0;top:0;width:100%;height:120px;display:block}
@@ -398,6 +398,7 @@ transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s,filter .9s}
 
 </style>
 <link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/pie.css">
 </head>
 <body>
 <!-- Maqueta navegable · Gestión Tercer Sector (Sergi Pique - 2026-11-23) -->
@@ -563,38 +564,38 @@ transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s,filter .9s}
 </div></div>
 </section>
 
-<footer id="contacto" class="fx" ref="{{ setFx }}" aria-label="Contacto y pie de página">
-<div class="w" style="flex:0 0 auto;width:100%">
-<div class="fx-row fx-status">
-<a href="index.html" style="text-decoration:none;color:#f1f5ee" aria-label="Gestión Tercer Sector, inicio"><svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="9" fill="none" stroke="#c4f21d" stroke-width="1.5"></rect><circle cx="11" cy="12" r="3" fill="#c4f21d"></circle><circle cx="23" cy="12" r="3" fill="#e048be"></circle><circle cx="17" cy="23" r="3" fill="#f1f5ee"></circle></svg><span style="font:700 16px 'Archivo',sans-serif">gestión<span style="color:#c4f21d">tercer</span>sector</span></a>
-<span><span class="{{ fxDot }}" aria-hidden="true"></span><span style="color:#f1f5ee">{{ fxState }}</span><span>{{ fxNext }}</span></span>
-<span class="fx-mono">Madrid · <time style="color:#f1f5ee">{{ clock }}</time></span>
+<footer class="hp" id="pie" aria-label="Contacto y pie de página">
+<div class="hp-bg" aria-hidden="true"></div>
+<div class="w hp-top">
+<span class="hp-brand"><span class="hp-dots" aria-hidden="true"><i></i><i></i><i></i></span>Gestión Tercer Sector</span>
+<span class="hp-live"><span class="fx-dot" data-fx="dot" aria-hidden="true"></span><span data-fx="state">Abierto ahora</span> <span class="hp-next" data-fx="next">· hasta las 18:00</span><span class="hp-sep">Madrid</span><time data-fx="clock">--:--:--</time></span>
 </div>
-<div class="fx-row fx-cta">
-<div class="fx-cta-l">
-<h2 class="fx-h">¿Hablamos de<br>tu <em>entidad</em>?</h2>
-<p class="fx-lead">Somos una entidad y solo trabajamos con entidades.</p>
+<div class="w hp-cta">
+<p class="hp-kick">Que ninguna entidad se quede fuera de lo digital.</p>
+<h2 class="hp-h">¿<em>Hablamos</em>?</h2>
+<div class="hp-acts"><a class="hp-btn" href="contacta.html">Pide una propuesta <span aria-hidden="true">→</span></a><a class="hp-mail" href="mailto:info@gestiontercersector.org">info@gestiontercersector.org</a></div>
 </div>
-<div class="fx-cta-r">
-<a class="fx-act prim" href="contacta.html"><b>Pide una propuesta <span class="fx-arr" aria-hidden="true">↗</span></b></a>
-<button type="button" class="fx-act" onClick="{{ copyMail }}" aria-label="Copiar el correo info@gestiontercersector.org"><span class="fx-mono">{{ mailHint }}</span><b style="font-size:24px">info@gestiontercersector.org <small aria-live="polite">{{ mailDone }}</small></b></button>
+<div class="hp-panel">
+<div class="hp-grid">
+<div class="hp-col1">
+<a class="hp-logo" href="index.html">gestión<span>tercer</span>sector</a>
+<p class="hp-claim">Un portal de Fundación Conecta+. Gestión y transformación digital para entidades desde hace más de 30 años.</p>
+<p class="hp-tel"><a href="tel:+34911681686">91 168 168 6</a> · L–J 9–18 h · V 9–15 h</p>
+<p class="hp-sedes">Málaga · El Prat de Llobregat · Vigo · Madrid</p>
+</div>
+<nav aria-label="Gestión Tercer Sector"><p class="hp-h4">Gestión Tercer Sector</p><a href="servicios.html">Servicios</a><a href="club-gestion.html">Club Gestión</a><a href="programa-laboratorio-digital.html">Programas</a><a href="recursos.html">Recursos</a><a href="conocenos.html">Conócenos</a></nav>
+<nav aria-label="Accesos"><p class="hp-h4">Accesos</p><a href="#">Área de usuario</a><a href="recursos.html#descargas">Descargas</a><a href="contacta.html">Sedes y contacto</a><a href="#">Fundación Conecta+ ↗</a></nav>
+<div><p class="hp-h4">Boletín</p><form class="hp-news" onsubmit="return false"><label for="hp-mail" class="sr">Correo electrónico para el boletín</label><input id="hp-mail" type="email" placeholder="tu@email.com" autocomplete="email"><button type="submit" aria-label="Suscribirme">→</button></form><p class="hp-fine">Un correo al mes, sin spam. Al suscribirte aceptas la <a href="#">política de privacidad</a>.</p><div class="hp-sellos"><span class="hp-sello">ENS</span><span class="hp-sello">ISO 9001</span><span class="hp-sello">ISO 14001</span><span class="hp-sello">ISO 27001</span><span class="hp-sello">ALL DIGITAL</span><span class="hp-sello">Erasmus+</span></div></div>
+</div>
+<div class="hp-legal">
+<span class="hp-ll"><span>© 2026 Fundación Conecta+</span><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Accesibilidad</a><a href="#">Canal de denuncia</a></span>
+<span class="hp-right"><a class="hp-soc" href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"></circle></svg></a><a class="hp-soc" href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg></a><a class="hp-soc" href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></a><a class="hp-up" href="#" aria-label="Volver arriba"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></a></span>
 </div>
 </div>
-<svg class="fx-bus" viewBox="0 0 1280 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 H1280" vector-effect="non-scaling-stroke"></path><path class="t1" d="M10 18 V34" vector-effect="non-scaling-stroke"></path><path class="t2" d="M347 18 V34" vector-effect="non-scaling-stroke"></path><path class="t3" d="M667 18 V34" vector-effect="non-scaling-stroke"></path><path class="t4" d="M987 18 V34" vector-effect="non-scaling-stroke"></path><path class="pulse" d="M0 18 H1280" vector-effect="non-scaling-stroke"></path><path class="pulse b" d="M0 18 H1280" vector-effect="non-scaling-stroke"></path><rect class="n1" x="4" y="12" width="12" height="12"></rect><rect class="n2" x="341" y="12" width="12" height="12"></rect><rect class="n3" x="661" y="12" width="12" height="12"></rect><rect class="n4" x="981" y="12" width="12" height="12"></rect></svg>
-<div class="fx-row fx-sedes"><a class="fx-sede s1" href="tel:+34951255260"><strong>Málaga</strong><span class="tel">951 255 260</span></a><a class="fx-sede s2" href="tel:+34934745546"><strong>El Prat de Llobregat</strong><span class="tel">93 474 55 46</span></a><a class="fx-sede s3" href="tel:+34986201871"><strong>Vigo</strong><span class="tel">986 20 18 71</span></a><a class="fx-sede s4" href="tel:+34911681686"><strong>Madrid</strong><span class="tel">91 168 168 6</span></a></div>
-<div class="fx-row fx-nav">
-<nav aria-label="Servicios"><h4>Servicios</h4><a href="servicios.html">Digitalización</a><a href="servicios.html">Ayudas</a><a href="servicios.html">Gestión</a><a href="servicios.html">Formación</a></nav>
-<nav aria-label="Gestión Tercer Sector"><h4>Gestión Tercer Sector</h4><a href="club-gestion.html">Club Gestión</a><a href="programa-laboratorio-digital.html">Programas</a><a href="recursos.html">Recursos</a><a href="conocenos.html">Conócenos</a></nav>
-<nav aria-label="Ecosistema Conecta+"><h4>Ecosistema</h4><a href="#">Fundación Conecta+</a><a href="#">Conecta IA</a><a href="#">Voluntariado.net</a></nav>
-<div><h4>Horario</h4><p class="fx-hr">L–J · 9–18 h<br>V · 9–15 h</p><span class="fx-soc"><a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"></circle></svg></a><a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg></a><a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z" fill="currentColor"></path></svg></a><a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"></path></svg></a><a href="#" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"></path></svg></a></span></div>
-</div>
-<div class="fx-legal"><span>© 2026 Fundación Conecta+</span><span class="fx-ll"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a><a href="#">Accesibilidad</a><a href="#">Transparencia</a></span></div>
-</div>
-<div class="fx-wm"><svg class="fx-word" viewBox="0 0 1440 176" aria-hidden="true"><defs><clipPath id="fxclip"><circle ref="{{ setFxLens }}" cx="-400" cy="-400" r="190"></circle></clipPath></defs><text class="base" x="0" y="150" textLength="1440" lengthAdjust="spacingAndGlyphs">gestióntercersector</text><text class="lit" x="0" y="150" textLength="1440" lengthAdjust="spacingAndGlyphs" clip-path="url(#fxclip)">gestióntercersector</text></svg></div>
 </footer>
 </div>
 </template>
-<a href="arquitectura.html" style="position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#12261a;color:#c4f21d;font:600 13px Archivo,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)">Maqueta · ver arquitectura</a>
+<a href="arquitectura.html" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#12261a;color:#c4f21d;font:600 13px Archivo,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)">Maqueta · ver arquitectura</a>
 <script src="js/dc-lite.js"></script>
 <script src="js/menu.js"></script>
 <script>
@@ -634,7 +635,7 @@ hookTrack(el) {
 if (!el || this.trackOn) { return; }
 this.trackOn = true; this.p = 0;
 const track = el;
-this.fScroll = () => { const r = track.getBoundingClientRect(); const hero = track.querySelector('.fh-hero'); const span = Math.max(1, r.height - (hero ? hero.offsetHeight : 900)); const p = Math.max(0, Math.min(1, -r.top / span)); this.p = p; el.style.setProperty('--p', p.toFixed(3)); };
+this.fScroll = () => { const r = track.getBoundingClientRect(); const span = r.height - 900; const p = Math.max(0, Math.min(1, -r.top / span)); this.p = p; el.style.setProperty('--p', p.toFixed(3)); };
 document.addEventListener('scroll', this.fScroll, true); window.addEventListener('scroll', this.fScroll);
 }
 hookNext(el) {
@@ -651,8 +652,7 @@ const g = c.getContext('2d');
 let W = 1440, H = 900, D = Math.min(window.devicePixelRatio || 1, 2), k = 1;
 const size = () => { const r = c.getBoundingClientRect(); W = r.width || 1440; H = r.height || 900; c.width = W * D; c.height = H * D; g.setTransform(D, 0, 0, D, 0, 0); k = Math.min(W / 1440, H / 900) || 1; };
 size();
-let redraw = null;
-if (window.ResizeObserver) { this.fro = new ResizeObserver(() => { size(); if (redraw) { redraw(); } }); this.fro.observe(c); }
+if (window.ResizeObserver) { this.fro = new ResizeObserver(size); this.fro.observe(c); }
 let s = 7; const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const segs = [], leaves = [], MAX = 7, SPEED = 430;
 const grow = (x, y, ang, len, d, t0, par) => {
@@ -679,11 +679,7 @@ host.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(
 host.addEventListener('pointerleave', () => { mx = -9999; my = -9999; nx = 0; ny = 0; });
 const still = this.quiet();
 const t0 = performance.now();
-const toM = (x, y) => [W / 2 + (x - 720) * k, H - (900 - y) * k];
-const bx0 = Math.min(...segs.map((q) => Math.min(q.x1, q.x2))), bx1 = Math.max(...segs.map((q) => Math.max(q.x1, q.x2))), by0 = Math.min(...segs.map((q) => Math.min(q.y1, q.y2)));
-let kt = 1, ox = 0;
-const fit = () => { const mob = W < 900, lbl = mob ? 70 : 110, top = mob ? H * .55 : 170, right = W - (mob ? 16 : Math.max(40, W * .055)), left = mob ? 16 : W * .46; kt = Math.min((right - left - 2 * lbl) / (bx1 - bx0), (H - top) / (900 - by0 + 40), mob ? 1 : k * .74); ox = right - lbl - (bx1 - bx0) * kt; };
-const toS = (x, y) => [ox + (x - bx0) * kt, H - (900 - y) * kt];
+const toS = (x, y) => [W / 2 + (x - 720) * k, H - (900 - y) * k];
 const near = (q) => { const a = toS((q.x1 + q.x2) / 2, (q.y1 + q.y2) / 2); return Math.hypot(a[0] - mx, a[1] - my); };
 const pill = (x, y, text, on, a) => {
 g.font = '600 12px "JetBrains Mono", monospace';
@@ -698,15 +694,14 @@ return w;
 };
 const frame = () => {
 const el = still ? 99 : (performance.now() - t0) / 1000 - .35;
-fit();
 g.clearRect(0, 0, W, H);
 const glowA = .10 + (hov ? .06 : 0);
-const cg = toS(980, 430), rg = g.createRadialGradient(cg[0], cg[1], 0, cg[0], cg[1], 520 * kt);
+const cg = toS(980, 430), rg = g.createRadialGradient(cg[0], cg[1], 0, cg[0], cg[1], 520 * k);
 rg.addColorStop(0, 'rgba(196,242,29,' + glowA + ')'); rg.addColorStop(1, 'rgba(196,242,29,0)');
 g.fillStyle = rg; g.fillRect(0, 0, W, H);
 for (const m of motes) {
 if (!still) { m.y -= m.v * .016; if (m.y < -10) { m.y = 910; } }
-const p = toM(m.x, m.y), x = p[0] + nx * 30 * m.z, y = p[1] + ny * 24 * m.z;
+const p = toS(m.x, m.y), x = p[0] + nx * 30 * m.z, y = p[1] + ny * 24 * m.z;
 g.fillStyle = m.m ? 'rgba(224,72,190,' + (.35 * m.z) + ')' : 'rgba(241,245,238,' + (.22 * m.z) + ')';
 const r = m.z * 1.6; g.fillRect(x - r, y - r, r * 2, r * 2);
 }
@@ -718,7 +713,7 @@ if (pr <= 0) { continue; }
 const a = toS(q.x1, q.y1), b = toS(q.x1 + (q.x2 - q.x1) * pr, q.y1 + (q.y2 - q.y1) * pr);
 const dist = near(q), boost = dist < 150 ? (1 - dist / 150) : 0;
 const base = .32 + .45 * (1 - q.d / MAX);
-const lw = Math.max(1, (6.5 - q.d * .8) * kt);
+const lw = Math.max(1, (6.5 - q.d * .8)) * k;
 g.lineCap = 'round';
 g.strokeStyle = 'rgba(196,242,29,' + (.10 + boost * .25) + ')'; g.lineWidth = lw * 4; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
 g.strokeStyle = 'rgba(196,242,29,' + Math.min(1, base + boost * .6) + ')'; g.lineWidth = lw; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
@@ -728,7 +723,7 @@ for (const q of segs) {
 if (el < q.t0 + q.dur) { continue; }
 const e = toS(q.x2, q.y2), lf = leaves.indexOf(q) >= 0;
 g.fillStyle = '#08110c'; g.strokeStyle = lf ? '#c4f21d' : 'rgba(196,242,29,.75)'; g.lineWidth = 1.4;
-g.beginPath(); g.arc(e[0], e[1], (lf ? 3.4 : 2.2) * Math.max(kt, .7), 0, Math.PI * 2); g.fill(); g.stroke();
+g.beginPath(); g.arc(e[0], e[1], (lf ? 3.4 : 2.2) * Math.max(k, .7), 0, Math.PI * 2); g.fill(); g.stroke();
 }
 if (!still && el > growEnd * .6 && el - lastPulse > .22 && pulses.length < 14) { lastPulse = el; const lf = (hov && rnd() < .6) ? hov.lf : leaves[Math.floor(rnd() * leaves.length)]; const pth = pathOf(lf); pulses.push({ pth: pth, L: pth.reduce((s2, q) => s2 + q.len, 0), t: 0 }); }
 g.globalCompositeOperation = 'lighter';
@@ -741,15 +736,14 @@ let q = pu.pth[0];
 for (const sq of pu.pth) { if (dd <= sq.len) { q = sq; break; } dd -= sq.len; }
 const f = Math.min(1, dd / q.len), p = toS(q.x1 + (q.x2 - q.x1) * f, q.y1 + (q.y2 - q.y1) * f);
 g.fillStyle = 'rgba(224,72,190,' + (tr === 0 ? .95 : .5 - tr * .09) + ')';
-g.beginPath(); g.arc(p[0], p[1], (tr === 0 ? 3 : 2.4 - tr * .3) * Math.max(kt, .7), 0, Math.PI * 2); g.fill();
+g.beginPath(); g.arc(p[0], p[1], (tr === 0 ? 3 : 2.4 - tr * .3) * Math.max(k, .7), 0, Math.PI * 2); g.fill();
 }
 }
 g.globalCompositeOperation = 'source-over';
 hov = null; let best = 70;
 const tagT = growEnd + .15;
 tags.forEach((t) => { const e = toS(t.lf.x2, t.lf.y2), d2 = Math.hypot(e[0] - mx, e[1] - my); if (d2 < best) { best = d2; hov = t; } });
-const placed = [];
-if (W >= 900) tags.forEach((t) => {
+tags.forEach((t) => {
 const a = still ? 1 : Math.max(0, Math.min(1, (el - tagT - t.i * .12) * 3));
 if (a <= 0) { return; }
 const e = toS(t.lf.x2, t.lf.y2), on = hov === t;
@@ -757,18 +751,13 @@ const left = t.lf.x2 < 980;
 g.strokeStyle = 'rgba(196,242,29,' + (.5 * a) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(e[0], e[1]); g.lineTo(e[0] + (left ? -16 : 16), e[1] - 16); g.stroke();
 g.font = '600 12px "JetBrains Mono", monospace';
 const w = g.measureText(t.n).width + 22;
-const px = left ? e[0] - 16 - w : e[0] + 16; let py = e[1] - 30;
-for (let guard = 0; guard < 6 && placed.some((r) => px < r[0] + r[2] + 6 && px + w + 6 > r[0] && py < r[1] + 30 && py + 30 > r[1]); guard++) { py -= 32; }
-placed.push([px, py, w]);
-if (py !== e[1] - 30) { g.strokeStyle = 'rgba(196,242,29,' + (.5 * a) + ')'; g.beginPath(); g.moveTo(e[0] + (left ? -16 : 16), e[1] - 16); g.lineTo(e[0] + (left ? -16 : 16), py + 26); g.stroke(); }
-pill(px, py, t.n, on, a);
+pill(left ? e[0] - 16 - w : e[0] + 16, e[1] - 30, t.n, on, a);
 if (on) { g.strokeStyle = 'rgba(196,242,29,.9)'; g.beginPath(); g.arc(e[0], e[1], 9 + Math.sin(el * 6) * 2, 0, Math.PI * 2); g.stroke(); }
 });
 g.restore();
 c.style.cursor = hov ? 'pointer' : 'crosshair';
 if (!still) { this.fraf = requestAnimationFrame(frame); }
 };
-if (still) { redraw = frame; }
 frame();
 }
 constructor(p) { super(p); this.state = { conv: 0, step: 0, flip: false, fb: [0, 1, 2, 3, 4, 5, 6].map((i) => ({ e: (i * 5) % 12, c: (i * 7) % 12, s: (i * 3) % 10, ok: i % 3 !== 1, v: 0 })), flaps: ['0', '.', '0', '0', '0'], fk: [0, 0, 0, 0, 0], di: 0, ti: 0, clock: '--:--:--', big: 'Conectamos.', act: 0, hov: false, tema: 'Todo', count: 0, h1a: 'Tecnología y gestión para que tu entidad ', h1b: 'haga más con menos.' }; }
@@ -1060,5 +1049,6 @@ setRail: (el) => { if (el) { this.startRail(el); } }
 }
 DCLite.mount(document.getElementById('app'), document.getElementById('tpl'), Component, {"material": "Metal"});
 </script>
+<script src="js/gts.js"></script>
 </body>
 </html>
