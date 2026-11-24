@@ -488,3 +488,14 @@ html{scroll-behavior:smooth}
 #solicitud .radios span{background:#F7F4EE}
 @media (max-width:640px){#solicitud .form{padding:22px}.pp-paso{grid-template-columns:48px 1fr;padding:18px}.pp-n{font-size:34px}}
 .pp-club{display:inline-flex !important;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 16px 8px 8px;border-radius:999px;text-decoration:none;font:500 14px 'Archivo',sans-serif}
+/* Presupuesto: el bloque «¿Solo es una duda?» pasa a claro para contrastar con el pie magenta (Sergi Pique - 2026-11-24) */
+.pp-duda .b-lin{color:#1D141B;border-color:rgba(29,20,27,.3);background:transparent}
+.pp-duda .b-lin:hover{background:#1D141B;color:#fff;border-color:#1D141B}
+/* Sin barra del HUB por ahora: Área de usuario pasa a la cabecera y los portales al pie. Cabecera más ancha para llevar los logos a la izquierda (Sergi Pique - 2026-11-24) */
+:root{--hub:0px}
+.hd{--hdtop:0px}
+.hd .w{max-width:1600px;padding-left:clamp(20px,3.2vw,56px);padding-right:clamp(20px,3.2vw,56px);gap:20px}
+.hd.flo .w{max-width:1560px}
+.hd .ic-usr{margin-left:-8px}
+@media (max-width:600px){.hd .ic-usr{display:none}}
+@media (max-width:1239px){.hd .w>.mnav{margin-left:0}.hd .w>a.ic[aria-label="Buscar"]{margin-left:auto}}
