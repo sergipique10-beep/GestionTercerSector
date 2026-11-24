@@ -293,3 +293,67 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .placa-v{position:relative;aspect-ratio:16/11;max-height:calc(100svh - 160px);width:100%;border-radius:24px;border:1px solid rgba(248,241,246,.1);background:rgba(13,10,13,.5);overflow:hidden}
 .placa-v canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 @media (max-width:900px){.placa-g{grid-template-columns:minmax(0,1fr)}}
+
+/* Servicios: la lista de áreas pasa a hueso para alternar con el hero y la placa oscuros (Sergi Pique - 2026-11-24) */
+section:has(> #grupos),section[style*="position:sticky"],.ticker{
+  --ink:#1D141B;--ink2:#1D141B;--cream:#1D141B;--soft:rgba(29,20,27,.7);--dim:rgba(29,20,27,.5);--line:rgba(29,20,27,.14);
+  --mag:#CE0BA5;--lime:#CE0BA5;--surface:#FFFFFF;color:#1D141B;color-scheme:light}
+section:has(> #grupos){background:#EEEAE2}
+section[style*="position:sticky"]{background:rgba(238,234,226,.9) !important;border-bottom-color:rgba(29,20,27,.1) !important}
+.ticker{background:#E2DED6;border-color:rgba(29,20,27,.08)}
+.ticker li::after{background:#CE0BA5}
+section:has(> #grupos) .eb,section[style*="position:sticky"] .eb{color:#A5088A}
+section:has(> #grupos) .h2 em{color:#CE0BA5}
+section:has(> #grupos) .row-l .n{color:#A5088A}
+section:has(> #grupos) .pill{background:rgba(206,11,165,.1);color:#A5088A}
+section:has(> #grupos) .row-l:hover .pill{background:rgba(255,255,255,.2);color:#fff}
+section[style*="position:sticky"] .chip{border-color:rgba(29,20,27,.2);color:#1D141B}
+section[style*="position:sticky"] .chip[aria-pressed="true"]{background:#1D141B;color:#fff;border-color:#1D141B}
+
+/* Bloque magenta: cursiva y botón visibles sobre el magenta */
+.sec.mag .h2,.sec.mag{color:#fff}
+.sec.mag .h2 em{color:#C4F21D}
+.sec.mag .b-lima{background:#0D0A0D;color:#fff}
+.sec.mag .b-lima:hover{background:#1D141B;color:#fff}
+
+/* Club: tarjeta de la cuota en magenta con letra blanca (antes salía blanco sobre blanco) (Sergi Pique - 2026-11-24) */
+#modalidades .card[style*="var(--ink)"]{background:#CE0BA5 !important;border-color:#CE0BA5 !important;color:#fff !important;box-shadow:0 30px 70px -30px rgba(206,11,165,.6)}
+#modalidades .card[style*="var(--ink)"] *{color:#fff}
+#modalidades .card[style*="var(--ink)"] p,#modalidades .card[style*="var(--ink)"] li{color:rgba(255,255,255,.88)}
+#modalidades .card[style*="var(--ink)"] .eb{color:#fff}
+#modalidades .card[style*="var(--ink)"] .eb::before{background:#C4F21D;box-shadow:0 0 0 3px rgba(196,242,29,.3)}
+#modalidades .card[style*="var(--ink)"] li::before{background:#C4F21D;box-shadow:0 0 0 4px rgba(196,242,29,.25)}
+#modalidades .card[style*="var(--ink)"] .b-lima{background:#0D0A0D;color:#fff}
+#modalidades .card[style*="var(--ink)"] .b-lima:hover{background:#1D141B}
+
+/* Únete al Club: formulario sobre hueso, sin foto detrás */
+#unete{--ink:#1D141B;--ink2:#1D141B;--cream:#1D141B;--soft:rgba(29,20,27,.7);--line:rgba(29,20,27,.14);--mag:#CE0BA5;background:#EEEAE2 !important;color:#1D141B;color-scheme:light}
+#unete::before,#unete::after{display:none !important}
+#unete .h2{color:#1D141B}#unete .h2 em{color:#CE0BA5}
+#unete .eb{color:#A5088A}
+#unete .p{color:rgba(29,20,27,.72)}
+#unete .form label,#unete label{color:#1D141B}
+#unete .form :is(input,select,textarea){background:#fff;border-color:rgba(29,20,27,.18);color:#1D141B}
+#unete .b-lima{background:#CE0BA5;color:#fff}
+
+/* Página Programas: un bloque por programa, alternando oscuro y hueso; las anclas no quedan bajo la cabecera (Sergi Pique - 2026-11-24) */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pg,.pg-idx{scroll-margin-top:90px}
+.pg{padding:clamp(70px,11vh,120px) 0}
+.pg-dark{background:radial-gradient(55% 70% at 85% 30%,rgba(206,11,165,.16),rgba(0,0,0,0) 70%),#0D0A0D;color:#F8F1F6}
+.pg-light{--ink:#1D141B;--ink2:#1D141B;--soft:rgba(29,20,27,.72);--line:rgba(29,20,27,.14);background:#EEEAE2;color:#1D141B}
+.pg-light .h2{color:#1D141B}.pg-light .eb{color:#A5088A}
+.pg-light .b-lin{color:#1D141B;border-color:rgba(29,20,27,.3)}.pg-light .b-lin:hover{background:#1D141B;color:#fff}
+.pg-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.pg-rev .pg-img{order:2}
+.pg-img{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;max-height:calc(100svh - 200px)}
+.pg-img img{width:100%;height:100% !important;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+.pg-img:hover img{transform:scale(1.04)}
+.pg-img figcaption{position:absolute;left:16px;bottom:16px;padding:6px 12px;border-radius:999px;background:rgba(13,10,13,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:500 12px 'JetBrains Mono',monospace}
+.pg-t .h2{font-size:clamp(44px,5.4vw,84px);margin-top:10px}
+.pg-lead{margin:18px 0 0;font:300 clamp(19px,1.6vw,24px)/1.35 var(--display);font-stretch:85%;color:inherit}
+.pg-t .p{margin-top:14px;max-width:560px}
+.pg-t .list{margin-top:18px}
+.pg-t .acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.pg-g{grid-template-columns:minmax(0,1fr)}.pg-rev .pg-img{order:0}}
