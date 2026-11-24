@@ -44,3 +44,8 @@ hero-servicios.webp  = svc-transformacion.webp
 svc-autodiagnostico.webp  https://unsplash.com/photos/1725112675082-5fc786ea4269
 svc-laboral.webp  https://unsplash.com/photos/1541071700035-0a1031bc75a1
 svc-igualdad.webp  https://unsplash.com/photos/1597374325883-40eab3b18712
+
+# Heroes con gente más adecuada (Sergi Pique - 2026-11-24)
+svc-autodiagnostico.webp  https://unsplash.com/photos/1743865318654-5586c91f5d3c  (en espejo)
+svc-laboral.webp  https://unsplash.com/photos/1724668639161-26d4a382dbe2
+svc-igualdad.webp  https://unsplash.com/photos/1755776793989-163cbc46e5cc
