@@ -453,3 +453,22 @@ html{scroll-behavior:smooth}
 @media (max-width:980px){.fx-head,.fx-split{grid-template-columns:1fr;gap:28px}.fx-g3{grid-template-columns:repeat(2,minmax(0,1fr))}.fx-cols{columns:1}}
 @media (max-width:640px){.sec.fx{padding:72px 0}.fx-g3,.fx-g2{grid-template-columns:1fr}.fx-stats>div{grid-template-columns:84px 1fr;padding:20px 22px}.fx-stats b{font-size:48px}}
 @media (prefers-reduced-motion:reduce){.fx-ic svg *{stroke-dashoffset:0;transition:none}.fx-card::before{transform:none;transition:none}.fx-aside::after{animation:none}}
+
+/* Logo de Conecta+ junto a gestióntercersector: cabecera, transición y pie; el logo se usa tal cual, sin recolorear (Sergi Pique - 2026-11-24) */
+.brand{display:inline-flex;align-items:center;gap:14px;white-space:nowrap}
+.brand-cx{display:inline-flex;align-items:center;line-height:0;opacity:.95;transition:opacity .3s}
+.brand-cx:hover{opacity:1}
+.brand-cx img{height:24px;width:auto;display:block}
+.brand-sep{width:1px;height:22px;background:rgba(248,241,246,.28)}
+@media (max-width:480px){.brand{gap:10px}.brand-cx img{height:19px}.brand-sep{height:18px}.brand .logo{font-size:16px}}
+@media (max-width:360px){.brand-cx,.brand-sep{display:none}}
+.cx-lamas .lm-logo{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
+.cx-lamas .lm-cx{height:clamp(30px,4.2vw,54px);width:auto;display:block}
+.cx-lamas .lm-sep{display:block;width:1px;height:clamp(28px,3.6vw,46px);background:rgba(248,241,246,.35)}
+.cx-lamas .lm-gts{font:inherit;color:#F8F1F6}
+.cx-lamas .lm-gts span{color:#F062D2}
+@media (max-width:560px){.cx-lamas .lm-logo{flex-direction:column;gap:14px}.cx-lamas .lm-sep{width:46px;height:1px}}
+.hp-cx{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;padding:8px 14px 8px 14px;border-radius:999px;background:#1D141B;text-decoration:none}
+.hp-cx span{font:600 11px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(248,241,246,.7)}
+.hp-cx img{height:20px;width:auto;display:block}
+.hp-col1 .hp-logo{display:block}
