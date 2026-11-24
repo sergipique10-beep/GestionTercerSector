@@ -251,3 +251,16 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .orbit .nd.on i{background:#F062D2;box-shadow:0 0 0 8px rgba(240,98,210,.2),0 0 24px rgba(240,98,210,.6)}
 @media (prefers-reduced-motion:reduce){.orbit svg,.orbit .core,.orbit .nd i::after{animation:none}}
 .orbit .core span{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Menú desplegable y panel móvil en blanco con letra negra: se distinguen sobre cualquier sección (Sergi Pique - 2026-11-23) */
+.mm-p,.mnav-p{background:#FBF9F6 !important;border:1px solid rgba(29,20,27,.08) !important;box-shadow:0 40px 90px -20px rgba(0,0,0,.75),0 0 0 1px rgba(206,11,165,.18) !important;color:#1D141B}
+.mm-p::after{content:"";position:absolute;top:-7px;right:var(--mm-tip,60px);width:14px;height:14px;background:#FBF9F6;transform:rotate(45deg);border-left:1px solid rgba(29,20,27,.08);border-top:1px solid rgba(29,20,27,.08)}
+.mm .mm-h{color:#A5088A}
+.mm .mm-col a,.mm-mlinks a,.mnav-p details summary{color:#1D141B}
+.mm .mm-col a:hover,.mm .mm-col a:focus-visible,.mm-mlinks a:hover,.mnav-p details summary:hover{background:#F0E6EE;color:#A5088A}
+.mm .mm-more{color:#CE0BA5;border-top-color:rgba(29,20,27,.1)}
+.mm .mm-more:hover{color:#A5088A}
+.mnav-p details summary::after{color:#CE0BA5}
+.mnav-p .mnav-cta{background:#CE0BA5;color:#fff}
+.mm-p :focus-visible,.mnav-p :focus-visible{outline-color:#CE0BA5}
+.mm-p::after{display:none}
