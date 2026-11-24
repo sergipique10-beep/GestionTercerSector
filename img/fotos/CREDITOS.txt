@@ -49,3 +49,4 @@ svc-igualdad.webp  https://unsplash.com/photos/1597374325883-40eab3b18712
 svc-autodiagnostico.webp  https://unsplash.com/photos/1743865318654-5586c91f5d3c  (en espejo)
 svc-laboral.webp  https://unsplash.com/photos/1724668639161-26d4a382dbe2
 svc-igualdad.webp  https://unsplash.com/photos/1755776793989-163cbc46e5cc
+conocenos.webp — Unsplash photo-1600880292203-757bb62b4baf (Sergi Pique - 2026-11-24)
