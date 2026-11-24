@@ -36,11 +36,11 @@
 .mm-mlinks a{display:block;padding:10px 12px;border-radius:10px;color:#dfe6dc;text-decoration:none;font:400 14.5px 'Archivo',sans-serif}
 .mm-mlinks a:hover{background:#12261a;color:#c4f21d}
 .mnav-cta{margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#c4f21d;color:#12261a;text-decoration:none;font:600 14px 'Archivo',sans-serif}
-@media (max-width:900px){.mm{display:none}.mnav{display:block}}
+@media (max-width:1239px){.mm{display:none}.mnav{display:block}}
 /* En la home, el menú vive dentro de la cabecera del hero */
 .fh-nav .mm{display:block;margin-left:auto}
 .fh-nav .mnav-p{display:flex;flex-direction:column;gap:2px;margin-left:0}
 .fh-nav .mnav-p a::after,.fh-nav .mm a::after{display:none}
-@media (max-width:900px){.fh-nav .mm{display:none}.fh-nav .mnav{margin-left:auto}}
-@media (max-width:900px){.mnav-p{position:fixed;left:16px;right:16px;top:118px;width:auto;max-height:calc(100vh - 140px)}}
+@media (max-width:1239px){.fh-nav .mm{display:none}.fh-nav .mnav{margin-left:auto}}
+@media (max-width:1239px){.mnav-p{position:fixed;left:16px;right:16px;top:118px;width:auto;max-height:calc(100vh - 140px)}}
 @media (max-width:600px){.fh-nav>.fh-btn,.hd .w>.btn{display:none}}

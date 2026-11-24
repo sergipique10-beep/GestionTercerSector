@@ -472,3 +472,8 @@ html{scroll-behavior:smooth}
 .hp-cx span{font:600 11px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(248,241,246,.7)}
 .hp-cx img{height:20px;width:auto;display:block}
 .hp-col1 .hp-logo{display:block}
+/* Cabecera en una sola línea con el logo doble: el botón «Pide presupuesto» vuelve a su sitio, a la derecha (Sergi Pique - 2026-11-24) */
+.hd .w{gap:22px;flex-wrap:nowrap}
+.brand{gap:11px}
+.brand-cx img{height:22px}
+@media (max-width:1239px){.hd .w>.mnav{margin-left:auto}}
