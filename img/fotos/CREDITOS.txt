@@ -39,3 +39,8 @@ svc-formacion.webp  https://unsplash.com/photos/1758270704262-ecc82b23dc37
 svc-igualdad.webp  https://unsplash.com/photos/1590650046871-92c887180603
 svc-asesorias.webp  https://unsplash.com/photos/1725208179317-c5e56702816a
 hero-servicios.webp  = svc-transformacion.webp
+
+# Heroes con arquitectura de Madrid y Barcelona (Sergi Pique - 2026-11-24)
+svc-autodiagnostico.webp  https://unsplash.com/photos/1725112675082-5fc786ea4269
+svc-laboral.webp  https://unsplash.com/photos/1541071700035-0a1031bc75a1
+svc-igualdad.webp  https://unsplash.com/photos/1597374325883-40eab3b18712
