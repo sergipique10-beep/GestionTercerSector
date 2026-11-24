@@ -260,10 +260,10 @@
       for (var i = 0; i < N.length; i++) {
         for (var j = i + 1; j < N.length; j++) {
           var d = Math.hypot(N[i].x - N[j].x, N[i].y - N[j].y);
-          if (d < 150) { ctx.strokeStyle = 'rgba(240,98,210,' + (0.34 * (1 - d / 150)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(N[j].x, N[j].y); ctx.stroke(); }
+          if (d < 150) { ctx.strokeStyle = 'rgba(206,11,165,' + (0.3 * (1 - d / 150)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(N[i].x, N[i].y); ctx.lineTo(N[j].x, N[j].y); ctx.stroke(); }
         }
       }
-      N.forEach(function (n) { ctx.fillStyle = n.m ? 'rgba(196,242,29,.9)' : 'rgba(240,98,210,.85)'; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.28); ctx.fill(); });
+      N.forEach(function (n) { ctx.fillStyle = n.m ? 'rgba(29,20,27,.55)' : 'rgba(206,11,165,.75)'; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.28); ctx.fill(); });
     }, { resize: function (W, H) {
       N = [];
       var n = Math.round(W * H / 16000);

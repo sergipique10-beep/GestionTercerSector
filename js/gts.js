@@ -342,3 +342,80 @@
 
 /* Hero de página: zoom lento de entrada de la foto de fondo (Sergi Pique - 2026-11-23) */
 (function () { var h = document.querySelector('.phx'); if (h) { requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add('in'); }); }); } })();
+
+/* Órbita animada: líneas del centro a cada nodo con pulsos de luz y recorrido automático por los tipos (Sergi Pique - 2026-11-23) */
+(function () {
+  'use strict';
+  var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.orbit').forEach(function (o) {
+    var nodes = Array.prototype.slice.call(o.querySelectorAll('.nd'));
+    var core = o.querySelector('.core span');
+    if (!nodes.length) { return; }
+    var base = core ? core.textContent : '';
+    nodes.forEach(function (n, k) { n.style.setProperty('--k', k); });
+
+    var cv = document.createElement('canvas');
+    cv.className = 'orb-net'; cv.setAttribute('aria-hidden', 'true');
+    o.insertBefore(cv, o.firstChild);
+    var ctx = cv.getContext('2d'), W = 0, H = 0, P = [];
+    var size = function () {
+      var r = o.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      P = nodes.map(function (n) { var b = n.querySelector('i').getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; });
+    };
+    size(); window.addEventListener('resize', size);
+
+    // Recorrido automático: cada 2,8 s se enciende el siguiente tipo; se para al pasar el ratón
+    var act = -1, paused = false, timer = 0;
+    var show = function (k) {
+      act = k;
+      nodes.forEach(function (x, j) { x.classList.toggle('on', j === k); });
+      if (core) {
+        core.classList.add('cambia');
+        setTimeout(function () { core.textContent = k < 0 ? base : (nodes[k].getAttribute('data-d') || base); core.classList.remove('cambia'); }, 200);
+      }
+    };
+    var next = function () { if (!paused) { show((act + 1) % nodes.length); } };
+    o.addEventListener('mouseenter', function () { paused = true; });
+    o.addEventListener('mouseleave', function () { paused = false; });
+    o.addEventListener('focusin', function () { paused = true; });
+    o.addEventListener('focusout', function () { paused = false; });
+    nodes.forEach(function (n, k) {
+      n.addEventListener('mouseenter', function () { act = k; });
+      n.addEventListener('focus', function () { act = k; });
+    });
+
+    var vis = false, raf = 0, t0 = performance.now();
+    var draw = function (now) {
+      raf = 0;
+      var t = (now - t0) / 1000, cx = W / 2, cy = H / 2;
+      ctx.clearRect(0, 0, W, H);
+      P.forEach(function (p, k) {
+        var on = nodes[k].classList.contains('on');
+        // línea curva del núcleo al nodo
+        var mx = (cx + p[0]) / 2 + (p[1] - cy) * 0.12, my = (cy + p[1]) / 2 - (p[0] - cx) * 0.12;
+        ctx.strokeStyle = on ? 'rgba(240,98,210,.7)' : 'rgba(248,241,246,.10)';
+        ctx.lineWidth = on ? 1.4 : 1;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(mx, my, p[0], p[1]); ctx.stroke();
+        // pulsos que viajan hacia el nodo (más en el activo)
+        var n = on ? 3 : 1;
+        for (var j = 0; j < n; j++) {
+          var f = ((t * (on ? 0.55 : 0.22) + k * 0.17 + j / n) % 1), a = 1 - f;
+          var bx = a * a * cx + 2 * a * f * mx + f * f * p[0], by = a * a * cy + 2 * a * f * my + f * f * p[1];
+          ctx.fillStyle = on ? 'rgba(240,98,210,' + (0.4 + 0.6 * Math.sin(f * Math.PI)) + ')' : 'rgba(196,242,29,' + (0.55 * Math.sin(f * Math.PI)) + ')';
+          ctx.beginPath(); ctx.arc(bx, by, on ? 2.6 : 1.8, 0, 6.283); ctx.fill();
+        }
+      });
+      if (vis && !quiet) { raf = requestAnimationFrame(draw); }
+    };
+    var start = function () { if (!raf) { raf = requestAnimationFrame(draw); } };
+    if (quiet) { draw(performance.now()); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        vis = e[0].isIntersecting;
+        if (vis) { size(); start(); if (!timer) { next(); timer = setInterval(next, 2800); } }
+        else if (timer) { clearInterval(timer); timer = 0; }
+      }, { threshold: 0.2 }).observe(o);
+    } else { vis = true; start(); timer = setInterval(next, 2800); }
+  });
+})();

@@ -328,3 +328,12 @@ html.cx-lamas-llega::after{content:"gestióntercersector";position:fixed;left:50
 .phx-h.phx-long{font-size:clamp(46px,min(6.6vw,10.5vh),112px) !important}
 .phx:has(.phx-card) .phx-h{max-width:min(1100px,calc(100% - 320px))}
 .phx-body{width:100%;box-sizing:border-box}
+
+/* Capas: la cabecera fija siempre por encima del contenido; el hero ya no se aísla (Sergi Pique - 2026-11-23) */
+.phx{isolation:auto}
+.phx-bg{z-index:0}
+.phx-veil{z-index:1}
+.phx-body{z-index:2}
+.phx-card{z-index:3}
+.hd{z-index:900}
+.hd .mm-p,.hd .mnav-p{z-index:910}

@@ -264,3 +264,16 @@ section[style*="rgba(241,245,238,.92)"]{background:rgba(13,10,13,.88) !important
 .mnav-p .mnav-cta{background:#CE0BA5;color:#fff}
 .mm-p :focus-visible,.mnav-p :focus-visible{outline-color:#CE0BA5}
 .mm-p::after{display:none}
+
+/* Boletín en rosa muy claro con letra negra: contrasta con el pie oscuro y con Sedes en hueso (Sergi Pique - 2026-11-24) */
+.home .nl{background:radial-gradient(60% 80% at 85% 15%,rgba(206,11,165,.16),rgba(206,11,165,0) 70%),radial-gradient(45% 60% at 8% 100%,rgba(196,242,29,.18),rgba(196,242,29,0) 70%),#F6E6F1;color:#1D141B}
+.home .nl .eb{color:#A5088A}.home .nl .eb::before{background:#CE0BA5;box-shadow:0 0 0 3px rgba(206,11,165,.2)}
+.home .nl-h{color:#1D141B}
+.home .nl-h em{color:#CE0BA5}
+.home .nl-f{border-top-color:rgba(29,20,27,.14)}
+.home .nl-f label{color:#A5088A}
+.home .nl-f p{color:rgba(29,20,27,.68)}
+.home .nl-f input{background:#fff;border-color:rgba(29,20,27,.18);color:#1D141B}
+.home .nl-f input::placeholder{color:rgba(29,20,27,.45)}
+.home .nl .b-lima{background:#CE0BA5;color:#fff}
+.home .nl .b-lima:hover{background:#A5088A}
