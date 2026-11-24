@@ -498,3 +498,22 @@
   }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { build(); draw(0); }, 150); });
 })();
+
+/* Barra de secciones: marca la sección visible (Sergi Pique - 2026-11-24) */
+(function () {
+  'use strict';
+  var nav = document.querySelector('.secnav');
+  if (!nav || !('IntersectionObserver' in window)) { return; }
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var map = {};
+  links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el) { map[el.id] = a; } });
+  var mark = function (id) {
+    links.forEach(function (a) { a.classList.toggle('on', a === map[id]); });
+    var a = map[id];
+    if (a && a.scrollIntoView && nav.scrollWidth > nav.clientWidth) { a.parentNode.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); }
+  };
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { mark(e.target.id); } });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+})();

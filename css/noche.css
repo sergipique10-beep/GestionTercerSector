@@ -357,3 +357,27 @@ html{scroll-behavior:smooth}
 .pg-t .list{margin-top:18px}
 .pg-t .acts{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
 @media (max-width:900px){.pg-g{grid-template-columns:minmax(0,1fr)}.pg-rev .pg-img{order:0}}
+
+/* Recursos: una sola página con anclas; descargas en piedra para alternar y anclas visibles bajo la cabecera (Sergi Pique - 2026-11-24) */
+.sec[id],section[id]{scroll-margin-top:90px}
+#descargas{--ink:#1D141B;--ink2:#1D141B;--cream:#1D141B;--soft:rgba(29,20,27,.72);--line:rgba(29,20,27,.14);--mag:#CE0BA5;--surface:#FFFFFF;background:#E2DED6 !important;color:#1D141B;color-scheme:light}
+#descargas .h2{color:#1D141B}#descargas .h2 em{color:#CE0BA5}#descargas .eb{color:#A5088A}
+#descargas .card{background:#F7F4EE;border-color:rgba(29,20,27,.08);color:#1D141B}
+#descargas .card p{color:rgba(29,20,27,.72)}
+#descargas .b-lin,#descargas .btn{color:#1D141B;border-color:rgba(29,20,27,.3)}
+#descargas .b-lin:hover{background:#1D141B;color:#fff}
+#descargas a:not(.btn){color:#A5088A}
+
+/* Barra de secciones en páginas únicas (Recursos, Conócenos): fija bajo la cabecera, marca la sección activa (Sergi Pique - 2026-11-24) */
+.secnav{position:sticky;top:78px;z-index:50;background:rgba(238,234,226,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(29,20,27,.1)}
+.secnav-w{display:flex;gap:6px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.secnav-w::-webkit-scrollbar{display:none}
+.secnav a{flex:none;display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(29,20,27,.18);color:#1D141B;font:600 13.5px 'Archivo',sans-serif;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.secnav a:hover{border-color:#1D141B;color:#1D141B}
+.secnav a.on{background:#1D141B;color:#fff;border-color:#1D141B}
+.secnav a:focus-visible{outline:2px solid #CE0BA5;outline-offset:2px}
+.secnav ~ section[id],.secnav ~ .sec[id]{scroll-margin-top:150px}
+.mm-solo .mm-top{padding-right:14px}
+.mnav-p .mnav-solo{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;color:#1D141B;font:600 15px 'Archivo',sans-serif;text-decoration:none}
+.mnav-p .mnav-solo:hover{background:#F0E6EE;color:#A5088A}
+@media (max-width:900px){.secnav{top:70px}}
