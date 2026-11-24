@@ -499,3 +499,17 @@ html{scroll-behavior:smooth}
 .hd .ic-usr{margin-left:-8px}
 @media (max-width:600px){.hd .ic-usr{display:none}}
 @media (max-width:1239px){.hd .w>.mnav{margin-left:0}.hd .w>a.ic[aria-label="Buscar"]{margin-left:auto}}
+/* Repaso de contraste en estados normales y al pasar el ratón (Sergi Pique - 2026-11-24) */
+.row-l:hover .n,.row-l:focus-visible .n,section:has(> #grupos) .row-l:hover .n{color:#fff !important}
+:is(.sec.white,.hm-need,.pg-idx,section:has(> #grupos)) .row-l .n{color:#A5088A}
+a.card:hover :is(h3,h4,b,strong){color:#F8F1F6}
+#descargas .b-osc:hover,.fx-l .b-osc:hover,.fx-p .b-osc:hover{background:#1D141B;color:#fff;border-color:#1D141B}
+.ticker li{color:rgba(29,20,27,.7)}
+.ticker li b{color:#1D141B}
+#modalidades .card[style*="var(--ink)"] :is(.eb,p,li,span,small){color:#fff !important}
+.sec.mag p{color:#fff}
+.cm:hover .cm-eb{color:#F062D2 !important}
+.sec.white .orbit .nd.on{color:#A5088A}
+.fx-nota{margin:28px 0 0;font-size:15px;color:var(--soft)}
+.fx-nota a{color:inherit;text-underline-offset:3px}
+.fx-d .fx-nota b{color:#F062D2;font-weight:600}
