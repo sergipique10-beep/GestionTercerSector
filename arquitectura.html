@@ -7,7 +7,7 @@
 <meta name="description" content="Esquema de la arquitectura de la información propuesta para gestiontercersector.org">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="css/fuentes.css">
-<!-- Esquema de arquitectura de la información (Sergi Pique - 2026-11-23) -->
+<!-- Esquema de arquitectura de la información (Sergi Pique - 2026-11-23) · actualizado con el menú, los nombres y la lógica de Conecta+ (Sergi Pique - 2026-11-24) -->
 <style>
 :root{--ink:#12261a;--cream:#f1f5ee;--line:#dfe3d6;--lime:#c4f21d;--mag:#b4098f;--soft:#3d4f43;--dark:#08110c}
 *{box-sizing:border-box}
@@ -34,7 +34,7 @@ h2{margin:0 0 8px;font:400 40px/1.05 'Instrument Serif',serif}
 .root b{display:block;font:400 30px/1.1 'Instrument Serif',serif;color:var(--lime)}
 .root span{font-size:14px;color:#c9d4cc}
 .util{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
-.util span{font:500 12px 'JetBrains Mono',monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.util span{color:var(--ink);font:500 12px 'JetBrains Mono',monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
 .trunk{width:2px;height:36px;background:var(--ink);margin:0 auto}
 .tree{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;padding-top:24px}
 .tree::before{content:"";position:absolute;top:0;left:10%;right:10%;border-top:2px solid var(--ink)}
@@ -70,47 +70,48 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--soft)}
 </head>
 <body>
 <header class="top"><div class="w">
-<p class="kick">Gestión Tercer Sector · Rediseño · Propuesta del 19/11/2026</p>
+<p class="kick">Gestión Tercer Sector · Rediseño · Propuesta del 19/11/2026 · actualizada el 24/11/2026</p>
 <h1>Arquitectura de <em>la información.</em></h1>
-<p class="lead">Cinco apartados organizados por lo que necesita la entidad, no por cómo trabaja el equipo por dentro. Nunca más de tres niveles: Inicio › Apartado › Ficha.</p>
-<nav class="toplinks" aria-label="Maqueta"><a href="index.html">Home</a><a href="servicios.html">Servicios</a><a href="servicio-laboral.html">Ficha de servicio</a><a href="club-gestion.html">Club Gestión</a><a href="https://gestiontercersector.org/laboratorio-digital/">Ficha de programa</a><a href="recursos.html">Recursos</a><a href="contacta.html">Contacta</a><a href="conocenos.html">Conócenos</a></nav>
+<p class="lead">Cinco apartados organizados por lo que necesita la entidad, no por cómo trabaja el equipo por dentro, con los mismos nombres y la misma lógica que la web de Fundación Conecta+. Nunca más de tres niveles: Inicio › Apartado › Ficha.</p>
+<nav class="toplinks" aria-label="Maqueta"><a href="index.html">Inicio</a><a href="conocenos.html">Conócenos</a><a href="servicios.html">Servicios</a><a href="servicio-laboral.html">Ficha de servicio</a><a href="club-gestion.html">Club Gestión</a><a href="programas.html">Programas</a><a href="recursos.html">Recursos</a><a href="contacta.html">Contacto</a></nav>
 </div></header>
 
 <main>
 <section><div class="w">
 <h2>Dónde vive el portal</h2>
-<p class="sub">gestiontercersector.org es uno de los portales del HUB de Fundación Conecta+. La barra del HUB va encima de la cabecera en todas las páginas.</p>
-<div class="hub" aria-label="Barra del HUB"><span class="pill">Fundación Conecta+ (HUB)</span><span class="pill on">Gestión Tercer Sector</span><span class="pill">Conecta IA</span><span class="pill">Voluntariado.net</span><span class="pill ext">InnovACCIÓN (externo)</span></div>
+<p class="sub">gestiontercersector.org es uno de los portales del HUB de Fundación Conecta+. La barra del HUB va encima de la cabecera y el logo de Conecta+ acompaña al de Gestión Tercer Sector en la cabecera, la transición de página y el pie.</p>
+<div class="hub" aria-label="Barra del HUB"><span class="pill">Fundación Conecta+ (HUB)</span><span class="pill on">Gestión Tercer Sector</span><span class="pill">Conecta IA</span><span class="pill">Voluntariado.net</span><span class="pill">Área de usuario</span></div>
 
-<div class="root"><b>gestiontercersector.org</b><span>Inicio · portal del HUB para entidades del tercer sector</span>
-<div class="util"><span>Buscador</span><span>Área de usuario</span><span>Botón «Pide una propuesta»</span></div></div>
+<div class="root"><b>conecta+ | gestiontercersector.org</b><span>Inicio · portal del HUB para entidades del tercer sector</span>
+<div class="util"><span>Buscador</span><span>Botón «Pide presupuesto»</span></div></div>
 <div class="trunk" aria-hidden="true"></div>
 
 <div class="tree">
-<div class="col"><span class="n">1</span><h3>Servicios<span class="tag t-up">reordenado</span></h3><p class="why">Índice nuevo con los 13 servicios en 5 grupos. Hoy están en 3 sitios.</p>
+<div class="col"><span class="n">1</span><h3>Conócenos<span class="tag t-up">4 → 1 página</span></h3><p class="why">Primero a la izquierda, como «La fundación» en Conecta+. Enlace directo, sin desplegable; sus partes van en la barra «Recorrido de la página».</p>
+<ul><li>Quiénes somos<small>antes «Qué es GTS»</small></li><li>Objetivo</li><li>A quién nos dirigimos</li><li>Equipo</li></ul></div>
+
+<div class="col"><span class="n">2</span><h3>Servicios<span class="tag t-up">reordenado</span></h3><p class="why">Desplegable con los 13 servicios en 5 grupos y el Club. Hoy están en 3 sitios.</p>
 <h4>Digitalización</h4><ul><li>Transformación digital</li><li>Soporte informático</li><li>Autodiagnóstico digital</li></ul>
 <h4>Ayudas</h4><ul><li>Kit Digital</li><li>Kit Consulting</li></ul>
 <h4>Gestión de la entidad</h4><ul><li>Jurídico</li><li>Laboral</li><li>Económico y fiscal</li><li>Seguros</li><li>Gestión integral</li></ul>
 <h4>Formación</h4><ul><li>Formación</li><li>Igualdad de género</li></ul>
-<h4>Administraciones</h4><ul><li>Asesorías municipales</li></ul></div>
+<h4>Administraciones</h4><ul><li>Asesorías municipales</li></ul>
+<h4>Club Gestión</h4><ul><li>Club Gestión<small>una sola página: ventajas, aplicaciones, cuota y preinscripción</small></li></ul></div>
 
-<div class="col"><span class="n">2</span><h3>Club Gestión<span class="tag t-up">sube de nivel</span></h3><p class="why">Hoy es un subapartado de Servicios con dos páginas casi iguales.</p>
-<ul><li>Qué es y ventajas<small>+1.000 entidades socias</small></li><li>Aplicaciones incluidas<small>con acceso a la demo</small></li><li>Modalidades y precio<small>Básica · Premium</small></li><li>Preinscríbete</li></ul></div>
+<div class="col"><span class="n">3</span><h3>Programas<span class="tag t-up">antes «Proyectos»</span></h3><p class="why">Landing de Programas y, debajo, una subpágina por programa con su propia landing. Ningún enlace saca de la web.</p>
+<ul><li>Laboratorio Digital</li><li>Asesoría Digital para Entidades<small>antes «Asesoría Digital (SAAD)»</small></li><li>DigitalizaciONG<small>con sus recursos y clústeres</small></li><li>Espacio Ágil y Espazo Áxil</li><li>Puerto Cero</li><li>Sherpas Digitales</li><li>Jornada Pixel</li><li>Informe de Innovación y Transformación Digital<small>antes «Informe Innovación y TD»</small></li></ul></div>
 
-<div class="col"><span class="n">3</span><h3>Programas<span class="tag t-up">antes «Proyectos»</span></h3><p class="why">Con índice propio; hoy el menú enlaza a la home.</p>
-<ul><li>Laboratorio Digital</li><li>Asesoría Digital (SAAD)</li><li>DigitalizaciONG<small>con sus recursos y clústeres</small></li><li>Espacio Ágil y Espazo Áxil</li><li>Puerto Cero</li><li>Sherpas Digitales</li><li>Jornada Pixel</li><li>Informe Innovación y TD</li><li>InnovACCIÓN<small>enlace externo</small></li></ul></div>
+<div class="col"><span class="n">4</span><h3>Recursos<span class="tag t-new">nuevo</span></h3><p class="why">Una sola página con buscador; enlace directo y barra de secciones. Reúne contenido que ya existe pero no se encuentra.</p>
+<ul><li>Blog y noticias<small>hoy «Noticias del Sector», 496 entradas sin filtros</small></li><li>Preguntas frecuentes<small>hoy fuera del menú y con enlaces que dan 404</small></li><li>Publicaciones y descargables<small>los 18 clústeres de recursos, el software GTS y la app de registro horario</small></li></ul></div>
 
-<div class="col"><span class="n">4</span><h3>Recursos<span class="tag t-new">nuevo</span></h3><p class="why">Reúne contenido que ya existe pero no se encuentra.</p>
-<ul><li>Actualidad<small>hoy «Noticias del Sector», 496 entradas sin filtros</small></li><li>Preguntas frecuentes<small>hoy fuera del menú y con enlaces que dan 404</small></li><li>Biblioteca<small>hoy 18 clústeres solo con enlace directo</small></li><li>Descargas<small>software GTS y app de registro horario, fuera del menú</small></li><li>Boletín</li></ul></div>
-
-<div class="col"><span class="n">5</span><h3>Conócenos<span class="tag t-up">4 → 1 página</span></h3><p class="why">Una sola página con anclas; hoy el menú enlaza a la home.</p>
-<ul><li>Qué es GTS</li><li>Objetivo<small>ancla</small></li><li>A quién nos dirigimos<small>ancla</small></li><li>Equipo</li><li>Contacta y sedes<small>hoy 3 páginas; queda 1 con motivo</small></li></ul></div>
+<div class="col"><span class="n">5</span><h3>Contacto<span class="tag t-new">en el menú</span></h3><p class="why">Último del menú, como en Conecta+. Hoy son 3 páginas; queda 1 con el motivo de la consulta.</p>
+<ul><li>Escríbenos<small>formulario por motivo, teléfono y horario</small></li><li>Sedes<small>Andalucía, Cataluña, Galicia y Madrid</small></li></ul></div>
 </div>
-<p class="legend"><span><span class="tag t-new">nuevo</span> apartado que hoy no existe</span><span><span class="tag t-up">cambio</span> existe pero se reordena o se renombra</span></p>
+<p class="legend"><span><span class="tag t-new">nuevo</span> apartado que hoy no existe o no está en el menú</span><span><span class="tag t-up">cambio</span> existe pero se reordena o se renombra</span></p>
 
 <div class="side">
-<div class="box dash"><h3>Fuera del menú</h3><ul><li>Área de usuario (desde la cabecera): acceso a aplicaciones, alta de entidad, mi cuenta</li><li>Formularios y páginas de «¡Gracias!»</li><li>Aviso legal, privacidad y cookies</li></ul></div>
-<div class="box"><h3>Pie (igual en todo el sitio)</h3><ul><li>Sedes y teléfonos: Málaga, El Prat de Llobregat, Vigo y Madrid</li><li>Servicios por grupo</li><li>Enlaces del HUB</li><li>Legal y boletín</li></ul></div>
+<div class="box dash"><h3>Fuera del menú</h3><ul><li>Área de usuario (barra del HUB): acceso a aplicaciones, alta de entidad, mi cuenta</li><li>Formularios y páginas de «¡Gracias!»</li><li>Aviso legal, privacidad, cookies, accesibilidad y canal de denuncia</li></ul></div>
+<div class="box"><h3>Pie (igual en todo el sitio)</h3><ul><li>«¿Hablamos?» con el botón «Escríbenos»</li><li>«Un portal de conecta+» y teléfono, horario y sedes</li><li>Columnas Gestión Tercer Sector · Accesos · Boletín</li><li>Fila legal, sellos y «Volver arriba»</li></ul></div>
 </div>
 </div></section>
 
@@ -120,13 +121,29 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--soft)}
 <div class="tablewrap"><table>
 <thead><tr><th>Sistema</th><th>Contenido</th><th>Regla</th></tr></thead>
 <tbody>
-<tr><td>Barra del HUB</td><td>Fundación Conecta+, Gestión Tercer Sector, Conecta IA, Voluntariado.net</td><td>Encima de la cabecera, en castellano</td></tr>
-<tr><td>Navegación global</td><td>Servicios, Club Gestión, Programas, Recursos, Conócenos</td><td>5 elementos; cada uno abre su índice; accesible con teclado</td></tr>
-<tr><td>Utilidades de cabecera</td><td>Buscador, Área de usuario, «Pide una propuesta»</td><td>En todas las páginas; en móvil, fuera del menú hamburguesa</td></tr>
-<tr><td>Navegación local</td><td>Otros servicios del grupo, otros programas</td><td>Al final de cada ficha; en los índices, filtros o anclas</td></tr>
-<tr><td>Migas de pan</td><td>Inicio › Apartado › Ficha</td><td>En todas las páginas menos la home</td></tr>
-<tr><td>Enlaces cruzados</td><td>Servicio ↔ preguntas del área ↔ noticias del tema ↔ Club; Programa ↔ recursos ↔ noticias</td><td>Generados por taxonomía, no a mano</td></tr>
-<tr><td>Pie</td><td>Sedes, servicios por grupo, HUB, legal, boletín</td><td>Igual en todo el sitio</td></tr>
+<tr><td>Barra del HUB</td><td>Fundación Conecta+, Gestión Tercer Sector, Conecta IA, Voluntariado.net, Área de usuario</td><td>Encima de la cabecera, en castellano</td></tr>
+<tr><td>Navegación global</td><td>Conócenos · Servicios ▾ · Programas ▾ · Recursos · Contacto</td><td>5 elementos. Desplegable solo donde hay fichas (Servicios y Programas); las páginas únicas van con enlace directo. Accesible con teclado; por debajo de 1240 px pasa a menú hamburguesa («Abrir menú»)</td></tr>
+<tr><td>Utilidades de cabecera</td><td>Logo Conecta+ | gestióntercersector, buscador y «Pide presupuesto»</td><td>En todas las páginas; el botón siempre a la derecha</td></tr>
+<tr><td>Barra de secciones</td><td>Conócenos, Recursos y Contacto</td><td>Fija bajo la cabecera; se anuncia como «Recorrido de la página», igual que en Conecta+</td></tr>
+<tr><td>Navegación local</td><td>«Volver a Servicios», otros servicios del grupo, «Volver a Programas»</td><td>«Volver a» lleva siempre a la página de la que cuelga, nunca a un ancla</td></tr>
+<tr><td>Migas de pan</td><td>Inicio › Apartado › Grupo › Ficha</td><td>En todas las páginas menos la home (Conecta+ no las usa; aquí se mantienen para orientar)</td></tr>
+<tr><td>Pie</td><td>¿Hablamos? · Escríbenos, columnas, boletín, legal</td><td>Igual en todo el sitio</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section><div class="w">
+<h2>Nombres alineados con Conecta+</h2>
+<p class="sub">Un solo nombre por cosa en el menú, el título, las migas y el pie, y sin siglas que un lector de pantalla tenga que deletrear.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Dónde</th><th>Antes</th><th>Ahora</th></tr></thead>
+<tbody>
+<tr><td>Menú y página de contacto</td><td>Contacta (fuera del menú)</td><td>Contacto, con Escríbenos y Sedes</td></tr>
+<tr><td>Botón principal</td><td>«Pide una propuesta», «Pide presupuesto», «Pedir presupuesto»</td><td>«Pide presupuesto»; el envío del formulario, «Enviar solicitud»</td></tr>
+<tr><td>Recursos</td><td>Actualidad · Biblioteca · Descargas</td><td>Blog y noticias · Publicaciones y descargables</td></tr>
+<tr><td>Conócenos</td><td>Qué es GTS</td><td>Quiénes somos</td></tr>
+<tr><td>Programas</td><td>Asesoría Digital (SAAD) · Informe Innovación y TD</td><td>Asesoría Digital para Entidades · Informe de Innovación y Transformación Digital</td></tr>
+<tr><td>Pie</td><td>Sedes y contacto · Descargas · «Pide una propuesta»</td><td>Sedes · Publicaciones y descargables · «Escríbenos»</td></tr>
+<tr><td>Lectores de pantalla</td><td>Logo leído como «gestióntercersector»; menú móvil «Menú»</td><td>«Gestión Tercer Sector, inicio»; «Abrir menú»</td></tr>
 </tbody></table></div>
 </div></section>
 
@@ -135,18 +152,18 @@ footer{padding:40px 0 60px;font-size:13px;color:var(--soft)}
 <p class="sub">Datos comprobados en la web pública el 23/11/2026.</p>
 <div class="changes">
 <div class="box"><b>Servicios en un índice</b>Hoy en 3 sitios: menú, /servicios/ (fuera del menú) y Gestión administrativa, que repite 7 de ellos.</div>
-<div class="box"><b>Club Gestión a primer nivel</b>Hoy es un subapartado de Servicios con /club-gestion/ y /que-es-el-club-gestion/ casi iguales.</div>
-<div class="box"><b>Proyectos → Programas</b>Mismo término que la institucional y con página índice propia.</div>
-<div class="box"><b>Recursos, apartado nuevo</b>Ordena Noticias del Sector, preguntas frecuentes, descargas y los 18 clústeres.</div>
-<div class="box"><b>Conócenos y Contacta</b>De 4 y 3 páginas a una sola cada una.</div>
+<div class="box"><b>Club Gestión dentro de Servicios</b>Una sola página en lugar de /club-gestion/ y /que-es-el-club-gestion/, casi iguales.</div>
+<div class="box"><b>Proyectos → Programas</b>Mismo término que la institucional, con landing propia y una subpágina por programa.</div>
+<div class="box"><b>Recursos, apartado nuevo</b>Ordena Noticias del Sector, preguntas frecuentes, descargas y los 18 clústeres en una sola página.</div>
+<div class="box"><b>Conócenos y Contacto</b>De 4 y 3 páginas a una sola cada una, con su barra de secciones.</div>
 <div class="box"><b>Ninguna URL se borra</b>De las 87 páginas publicadas, el menú actual enlaza 22. Todas se mantienen, se funden con redirección 301 o pasan a borrador.</div>
 </div>
 </div></section>
 
 <section><div class="w">
-<h2>Pendiente antes de diseñar</h2>
+<h2>Pendiente</h2>
 <div class="side">
-<div class="box"><h3>Decisiones del equipo</h3><ul><li>Objetivos de la web e indicadores</li><li>Perfiles prioritarios</li><li>Servicio o producto que más interesa impulsar</li><li>Precios y condiciones visibles del Club</li><li>Acceso a Analytics o Matomo y Search Console</li></ul></div>
+<div class="box"><h3>Decisiones del equipo</h3><ul><li>Subpáginas de cada programa: landings definitivas (hoy los enlaces van a su bloque en Programas)</li><li>Transformación digital y Soporte informático: separar o fusionar</li><li>Dirección definitiva de Fundación Conecta+ para el logo y el pie</li><li>Objetivos de la web e indicadores; perfiles prioritarios</li><li>Precios y condiciones visibles del Club</li><li>Acceso a Analytics o Matomo y Search Console</li></ul></div>
 <div class="box"><h3>Validación</h3><ul><li>Card sorting abierto con el equipo de GTS (5–8 personas) para contrastar los grupos de Servicios</li><li>Tree testing con 5–8 entidades y las 4 tareas clave: pedir presupuesto, unirse al Club, resolver una duda y encontrar un recurso</li></ul></div>
 </div>
 </div></section>
