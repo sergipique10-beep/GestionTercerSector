@@ -35,112 +35,98 @@
     return { size: size };
   }
 
-  // ---------- Hero: chip hecho de partículas; cada satélite es una entidad por conectar ----------
+  // ---------- Hero: metamorfosis. Las partículas del chip se transforman en los iconos de las áreas (Sergi Pique - 2026-11-24) ----------
   var chip = document.getElementById('chip');
   if (chip) {
-    var P = [], SAT = [], mx = -9999, my = -9999, cx = 0, cy = 0, Sz = 0, done = 0;
-    var nEl = document.querySelector('[data-chip="n"]'), tEl = document.querySelector('[data-chip="t"]'), cap = document.querySelector('.hx-cap');
-    var build = function (W, H) {
-      P = []; SAT = []; done = 0;
-      Sz = Math.min(W * 0.62, H * 0.6);
-      cx = W / 2; cy = H * 0.46;
-      var half = Sz / 2, step = Sz / (W < 520 ? 24 : 34), rad = Sz * 0.1, die = Sz * 0.24;
-      var inside = function (x, y) {
-        var ax = Math.abs(x), ay = Math.abs(y);
-        if (ax > half || ay > half) { return false; }
-        if (ax > half - rad && ay > half - rad) { return Math.hypot(ax - (half - rad), ay - (half - rad)) <= rad; }
-        return true;
-      };
+    var FORMAS = [
+      { n: 'Gestión Tercer Sector', d: 'Gestión y digitalización para entidades', k: 'chip', u: 'servicios.html' },
+      { n: 'Jurídico', d: 'Estatutos, contratos y trámites', k: 'doc', u: 'servicio-juridico.html' },
+      { n: 'Económico y fiscal', d: 'Cuentas, impuestos y subvenciones', k: 'barras', u: 'servicio-economico-fiscal.html' },
+      { n: 'Seguros', d: 'Responsabilidad civil y voluntariado', k: 'escudo', u: 'servicio-seguros.html' },
+      { n: 'Digitalización', d: 'Nube, soporte y ciberseguridad', k: 'nube', u: 'servicio-transformacion-digital.html' },
+      { n: 'Formación', d: 'Cursos para equipos y juntas', k: 'birrete', u: 'servicio-formacion.html' }
+    ];
+    var P = [], F = [], cur = 0, tk = 0, mx = -9999, my = -9999, cx = 0, cy = 0, Sz = 0;
+    var cap = document.querySelector('.hx-cap'), capN = cap && cap.querySelector('[data-chip="n"]'), capD = cap && cap.querySelector('[data-chip="d"]');
+    var COL = ['248,241,246', '196,242,29', '240,98,210', '248,241,246'];
+    var chipPts = function () {
+      var half = Sz / 2, step = Sz / (Sz < 300 ? 22 : 30), rad = Sz * 0.1, die = Sz * 0.24, pts = [];
       for (var gx = -half; gx <= half; gx += step) {
         for (var gy = -half; gy <= half; gy += step) {
-          if (!inside(gx, gy)) { continue; }
-          var inDie = Math.abs(gx) < die && Math.abs(gy) < die;
-          var ring = Math.abs(Math.max(Math.abs(gx), Math.abs(gy)) - die) < step * 0.6;
+          var ax = Math.abs(gx), ay = Math.abs(gy);
+          if (ax > half - rad && ay > half - rad && Math.hypot(ax - (half - rad), ay - (half - rad)) > rad) { continue; }
+          var inDie = ax < die && ay < die, ring = Math.abs(Math.max(ax, ay) - die) < step * 0.6;
           if (!inDie && !ring && Math.random() < 0.18) { continue; }
-          P.push({ hx: cx + gx + (Math.random() - 0.5) * step * 0.5, hy: cy + gy + (Math.random() - 0.5) * step * 0.5,
-                   c: inDie ? 2 : (ring ? 0 : (Math.random() < 0.7 ? 0 : 3)), ph: Math.random() * 6.28 });
+          pts.push([cx + gx, cy + gy, inDie ? 2 : (ring ? 1 : 0)]);
         }
       }
-      // Patillas a los cuatro lados
-      var pins = 7, pl = Sz * 0.16;
       for (var s = 0; s < 4; s++) {
-        for (var k = 0; k < pins; k++) {
-          var off = -half + rad + (k + 0.5) * ((Sz - 2 * rad) / pins);
-          for (var d = step; d < pl; d += step * 0.7) {
-            var px = s === 0 ? off : (s === 1 ? half + d : (s === 2 ? off : -half - d));
-            var py = s === 0 ? -half - d : (s === 1 ? off : (s === 2 ? half + d : off));
-            P.push({ hx: cx + px, hy: cy + py, c: 1, ph: Math.random() * 6.28, pin: true });
+        for (var k = 0; k < 7; k++) {
+          var off = -half + rad + (k + 0.5) * ((Sz - 2 * rad) / 7);
+          for (var d = step; d < Sz * 0.16; d += step * 0.7) {
+            pts.push([cx + (s === 0 ? off : (s === 1 ? half + d : (s === 2 ? off : -half - d))), cy + (s === 0 ? -half - d : (s === 1 ? off : (s === 2 ? half + d : off))), 3]);
           }
         }
       }
-      P.forEach(function (p) {
-        var a = Math.random() * 6.28, r = Math.max(W, H) * (0.4 + Math.random() * 0.5);
-        p.x = quiet ? p.hx : cx + Math.cos(a) * r; p.y = quiet ? p.hy : cy + Math.sin(a) * r; p.vx = 0; p.vy = 0;
-      });
-      // Satélites: entidades alrededor del chip
-      var want = 30, tries = 0;
-      while (SAT.length < want && tries < 4000) {
-        tries++;
-        var x = 16 + Math.random() * (W - 32), y = 16 + Math.random() * (H - 70);
-        if (Math.hypot(x - cx, y - cy) < Sz * 0.82) { continue; }
-        if (SAT.some(function (o) { return Math.hypot(o.x - x, o.y - y) < 34; })) { continue; }
-        var pp = P.filter(function (q) { return q.pin; });
-        var tgt = pp.reduce(function (b, q) { return Math.hypot(q.hx - x, q.hy - y) < Math.hypot(b.hx - x, b.hy - y) ? q : b; }, pp[0]);
-        SAT.push({ x: x, y: y, on: false, k: 0, tx: tgt.hx, ty: tgt.hy, ph: Math.random() * 6.28 });
-      }
-      if (tEl) { tEl.textContent = SAT.length; }
-      if (nEl) { nEl.textContent = '0'; }
-      if (cap) { cap.classList.remove('ok'); }
+      return pts;
     };
-    var COL = ['196,242,29', '241,245,238', '224,72,190', '160,200,40'];
+    var iconPts = function (k) {
+      if (k === 'chip') { return chipPts(); }
+      var w = Math.round(Sz * 1.25), off = document.createElement('canvas'); off.width = w; off.height = w;
+      var g = off.getContext('2d'), u = w / 100;
+      g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 9 * u;
+      if (k === 'doc') { g.beginPath(); g.moveTo(24 * u, 10 * u); g.lineTo(62 * u, 10 * u); g.lineTo(78 * u, 26 * u); g.lineTo(78 * u, 90 * u); g.lineTo(24 * u, 90 * u); g.closePath(); g.stroke(); [38, 52, 66].forEach(function (y) { g.beginPath(); g.moveTo(36 * u, y * u); g.lineTo(66 * u, y * u); g.stroke(); }); }
+      if (k === 'barras') { [[18, 58], [38, 40], [58, 26], [78, 12]].forEach(function (r) { g.fillRect((r[0] - 7) * u, (r[1] + 8) * u, 14 * u, (80 - r[1]) * u); }); g.beginPath(); g.moveTo(10 * u, 90 * u); g.lineTo(92 * u, 90 * u); g.stroke(); }
+      if (k === 'escudo') { g.beginPath(); g.moveTo(50 * u, 8 * u); g.lineTo(84 * u, 20 * u); g.quadraticCurveTo(84 * u, 72 * u, 50 * u, 92 * u); g.quadraticCurveTo(16 * u, 72 * u, 16 * u, 20 * u); g.closePath(); g.stroke(); g.beginPath(); g.moveTo(34 * u, 50 * u); g.lineTo(46 * u, 62 * u); g.lineTo(68 * u, 38 * u); g.stroke(); }
+      if (k === 'nube') { g.beginPath(); g.arc(34 * u, 58 * u, 16 * u, Math.PI * 0.5, Math.PI * 1.5); g.arc(52 * u, 40 * u, 22 * u, Math.PI * 1.1, Math.PI * 1.95); g.arc(72 * u, 58 * u, 16 * u, Math.PI * 1.5, Math.PI * 0.5); g.closePath(); g.stroke(); }
+      if (k === 'birrete') { g.beginPath(); g.moveTo(50 * u, 22 * u); g.lineTo(92 * u, 40 * u); g.lineTo(50 * u, 58 * u); g.lineTo(8 * u, 40 * u); g.closePath(); g.fill(); g.beginPath(); g.moveTo(26 * u, 50 * u); g.lineTo(26 * u, 72 * u); g.quadraticCurveTo(50 * u, 86 * u, 74 * u, 72 * u); g.lineTo(74 * u, 50 * u); g.stroke(); g.beginPath(); g.moveTo(86 * u, 44 * u); g.lineTo(86 * u, 70 * u); g.stroke(); }
+      var data = g.getImageData(0, 0, w, w).data, pts = [], st = Math.max(3, Math.round(w / 58));
+      for (var y = 0; y < w; y += st) { for (var x = 0; x < w; x += st) { if (data[(y * w + x) * 4 + 3] > 128) { pts.push([cx - w / 2 + x, cy - w / 2 + y, Math.random() < 0.18 ? 1 : 2]); } } }
+      return pts;
+    };
+    var assign = function () {
+      var f = F[cur];
+      P.forEach(function (p, i) { var t = f[i % f.length]; p.tx = t[0]; p.ty = t[1]; p.c = t[2]; p.extra = i >= f.length; });
+      if (capN) { capN.textContent = FORMAS[cur].n; }
+      if (capD) { capD.textContent = FORMAS[cur].d; }
+      if (cap) { cap.setAttribute('href', FORMAS[cur].u); }
+    };
+    var build = function (W, H) {
+      Sz = Math.min(W * 0.6, H * 0.56); cx = W / 2; cy = H * 0.46;
+      F = FORMAS.map(function (f) { return iconPts(f.k); });
+      var n = Math.max.apply(null, F.map(function (f) { return f.length; }));
+      var old = P; P = [];
+      for (var i = 0; i < n; i++) {
+        var a = Math.random() * 6.28, r = Math.max(W, H) * (0.4 + Math.random() * 0.5), o = old[i];
+        P.push({ x: o ? o.x : cx + Math.cos(a) * r, y: o ? o.y : cy + Math.sin(a) * r, vx: 0, vy: 0, ph: Math.random() * 6.28 });
+      }
+      cur = 0; tk = 0; assign();
+      if (quiet) { P.forEach(function (p) { p.x = p.tx; p.y = p.ty; }); }
+    };
     stage(chip, function (ctx, W, H, dt, t) {
       ctx.clearRect(0, 0, W, H);
-      // halo
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Sz);
       g.addColorStop(0, 'rgba(206,11,165,.14)'); g.addColorStop(1, 'rgba(206,11,165,0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      // líneas de satélites conectados
-      SAT.forEach(function (s) {
-        if (!s.on) { return; }
-        s.k = Math.min(1, s.k + dt * 2.2);
-        var ex = s.x + (s.tx - s.x) * s.k, ey = s.y + (s.ty - s.y) * s.k;
-        ctx.strokeStyle = 'rgba(196,242,29,.28)'; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(ex, ey); ctx.stroke();
-        if (s.k >= 1) {
-          var f = (t * 0.6 + s.ph) % 1;
-          ctx.fillStyle = 'rgba(196,242,29,.9)';
-          ctx.beginPath(); ctx.arc(s.x + (s.tx - s.x) * f, s.y + (s.ty - s.y) * f, 1.6, 0, 6.28); ctx.fill();
+      if (!quiet) {
+        tk += dt;
+        if (tk > (cur === 0 ? 4 : 3)) {
+          tk = 0; cur = (cur + 1) % FORMAS.length; assign();
+          P.forEach(function (p) { p.vx += (Math.random() - 0.5) * 6; p.vy += (Math.random() - 0.5) * 6; });
         }
-      });
-      // partículas
+      }
       for (var i = 0; i < P.length; i++) {
         var p = P[i];
         if (!quiet) {
-          var fx = (p.hx + Math.sin(t * 1.3 + p.ph) * 1.2 - p.x) * 0.06, fy = (p.hy + Math.cos(t * 1.1 + p.ph) * 1.2 - p.y) * 0.06;
+          var fx = (p.tx + Math.sin(t * 1.4 + p.ph) * 1.1 - p.x) * 0.055, fy = (p.ty + Math.cos(t * 1.2 + p.ph) * 1.1 - p.y) * 0.055;
           var dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-          if (d2 < 8100) { var dd = Math.sqrt(d2) || 1, push = (90 - dd) / 90 * 2.4; fx += dx / dd * push; fy += dy / dd * push; }
-          p.vx = (p.vx + fx) * 0.82; p.vy = (p.vy + fy) * 0.82;
+          if (d2 < 8100) { var dd = Math.sqrt(d2) || 1, push = (90 - dd) / 90 * 2.6; fx += dx / dd * push; fy += dy / dd * push; }
+          p.vx = (p.vx + fx) * 0.84; p.vy = (p.vy + fy) * 0.84;
           p.x += p.vx; p.y += p.vy;
         }
-        var a = p.c === 1 ? 0.55 : (p.c === 2 ? 0.95 : 0.85);
-        ctx.fillStyle = 'rgba(' + COL[p.c] + ',' + a + ')';
+        ctx.fillStyle = 'rgba(' + COL[p.c] + ',' + (p.extra ? 0.3 : (p.c === 3 ? 0.55 : 0.92)) + ')';
         ctx.fillRect(p.x - 1.3, p.y - 1.3, 2.6, 2.6);
       }
-      // satélites
-      SAT.forEach(function (s) {
-        if (!s.on && Math.hypot(s.x - mx, s.y - my) < 46) {
-          s.on = true; done++;
-          if (nEl) { nEl.textContent = done; }
-          if (cap && done === SAT.length) { cap.classList.add('ok'); cap.childNodes[1].textContent = '¡Todas las entidades conectadas! '; }
-        }
-        var pulse = 0.5 + 0.5 * Math.sin(t * 2 + s.ph);
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = s.on ? 'rgba(196,242,29,.9)' : 'rgba(241,245,238,' + (0.22 + pulse * 0.12) + ')';
-        ctx.beginPath(); ctx.arc(s.x, s.y, 6, 0, 6.28); ctx.stroke();
-        ctx.fillStyle = s.on ? '#c4f21d' : 'rgba(241,245,238,.45)';
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.on ? 3 : 2, 0, 6.28); ctx.fill();
-        if (s.on) { ctx.strokeStyle = 'rgba(196,242,29,' + (0.25 * pulse) + ')'; ctx.beginPath(); ctx.arc(s.x, s.y, 10 + pulse * 4, 0, 6.28); ctx.stroke(); }
-      });
     }, { resize: build });
     var host = chip.parentNode;
     host.addEventListener('pointermove', function (e) { var r = chip.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
