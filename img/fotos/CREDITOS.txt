@@ -50,3 +50,18 @@ svc-autodiagnostico.webp  https://unsplash.com/photos/1743865318654-5586c91f5d3c
 svc-laboral.webp  https://unsplash.com/photos/1724668639161-26d4a382dbe2
 svc-igualdad.webp  https://unsplash.com/photos/1755776793989-163cbc46e5cc
 conocenos.webp — Unsplash photo-1600880292203-757bb62b4baf (Sergi Pique - 2026-11-24)
+
+# Fotos de personas y tecnología para un portal más tecnológico (Sergi Pique - 2026-11-25)
+hero-servicios.webp — Unsplash photo-1560264357-8d9202250f21
+contacta.webp — Unsplash photo-1555421689-3f034debb7a6
+prog-agil.webp — Unsplash photo-1620325867502-221cfb5faa5f
+prog-pixel.webp — Unsplash photo-1627931539006-d5c4677e05ea
+prog-puerto.webp — Unsplash photo-1522071901873-411886a10004
+prog-sherpas.webp — Unsplash photo-1583777458845-047acbeb7d21
+svc-asesorias.webp — Unsplash photo-1758599543123-fa34a8358933
+svc-economico.webp — Unsplash photo-1599658880436-c61792e70672
+svc-igualdad.webp — Unsplash photo-1573165067541-4cd6d9837902
+svc-integral.webp — Unsplash photo-1580894894513-541e068a3e2b
+svc-juridico.webp — Unsplash photo-1634474588578-7f0565a1cea5
+svc-laboral.webp — Unsplash photo-1758873272955-3b066dd11c6b
+svc-seguros.webp — Unsplash photo-1510915228340-29c85a43dcfe
