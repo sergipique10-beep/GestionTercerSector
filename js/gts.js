@@ -426,14 +426,14 @@
   var cv = document.getElementById('placa');
   if (!cv) { return; }
   var quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ctx = cv.getContext('2d'), W = 0, H = 0, T = [], PU = [], CE = [], C = {}, done = 0, mx = -9999, my = -9999, t = 0;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, T = [], PU = [], CE = [], C = {}, done = 0, full = 0, mx = -9999, my = -9999, t = 0;
   var nEl = document.querySelector('[data-placa="n"]'), tEl = document.querySelector('[data-placa="t"]');
   var MAGT = '240,98,210', MAG = '206,11,165', LIMA = '196,242,29', INK = '248,241,246';
   var build = function () {
     var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height; cv.width = Math.max(1, W * d); cv.height = Math.max(1, H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
     var s = Math.min(W * 0.34, H * 0.44), h = s / 2, pins = 6, g = s / (pins + 1);
-    C = { cx: W / 2, cy: H / 2, s: s }; T = []; PU = []; done = 0;
+    C = { cx: W / 2, cy: H / 2, s: s }; T = []; PU = []; done = 0; full = 0;
     [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(function (sd, si) {
       for (var k = 0; k < pins; k++) {
         var off = -h + g * (k + 1), px = C.cx + (sd[0] ? sd[0] * h : off), py = C.cy + (sd[1] ? sd[1] * h : off);
@@ -443,7 +443,7 @@
         if (sd[0]) { y += dir; } else { x += dir; } p.push([x, y]);
         x = sd[0] ? (sd[0] > 0 ? W - 22 : 22) : x; y = sd[1] ? (sd[1] > 0 ? H - 22 : 22) : y; p.push([x, y]);
         var L = 0; for (var i = 1; i < p.length; i++) { L += Math.abs(p[i][0] - p[i - 1][0]) + Math.abs(p[i][1] - p[i - 1][1]); }
-        T.push({ p: p, L: L, on: false, cell: si * pins + k });
+        T.push({ p: p, L: L, on: false, cell: (si * pins + k) < 12 ? si * pins + k : si * pins + k + 1 });  // la celda central (12) se reserva para el chip completo (Sergi Pique - 2026-11-25)
       }
     });
     CE = []; var n = 5, cs = s * 0.62 / n;
@@ -461,7 +461,7 @@
     for (var x = 12; x < W; x += 24) { for (var y = 12; y < H; y += 24) { ctx.fillRect(x, y, 1.4, 1.4); } }
     T.forEach(function (tr) {
       var e = tr.p[tr.p.length - 1];
-      if (!tr.on && Math.hypot(e[0] - mx, e[1] - my) < 34) { tr.on = true; done++; if (nEl) { nEl.textContent = done; } PU.push({ t: tr, d: tr.L, v: 260, big: true }); }
+      if (!tr.on && Math.hypot(e[0] - mx, e[1] - my) < 34) { tr.on = true; done++; if (nEl) { nEl.textContent = done; } PU.push({ t: tr, d: tr.L, v: 260, big: true }); if (done === T.length) { full = 0.01; var cap = nEl && nEl.closest('.placa-n'); if (cap) { cap.classList.add('ok'); } } }
       ctx.lineWidth = tr.on ? 1.6 : 1; ctx.strokeStyle = tr.on ? 'rgba(' + MAGT + ',.75)' : 'rgba(' + INK + ',.13)';
       ctx.beginPath(); ctx.moveTo(tr.p[0][0], tr.p[0][1]); for (var i = 1; i < tr.p.length; i++) { ctx.lineTo(tr.p[i][0], tr.p[i][1]); } ctx.stroke();
       ctx.beginPath(); ctx.arc(e[0], e[1], tr.on ? 6 : 5, 0, 6.283);
@@ -480,6 +480,8 @@
     ctx.beginPath(); if (ctx.roundRect) { ctx.roundRect(C.cx - h, C.cy - h, C.s, C.s, C.s * 0.08); } else { ctx.rect(C.cx - h, C.cy - h, C.s, C.s); } ctx.fill(); ctx.stroke();
     CE.forEach(function (c, i) {
       var lit = T.some(function (tr) { return tr.on && tr.cell % CE.length === i; });
+      // Con las 24 entidades conectadas se enciende el cuadro central: el chip queda completo (Sergi Pique - 2026-11-25)
+      if (i === 12 && full > 0) { full = Math.min(1, full + dt * 1.5); var gl = 0.75 + 0.25 * Math.sin(performance.now() / 300); ctx.fillStyle = 'rgba(' + LIMA + ',' + (full * gl) + ')'; ctx.fillRect(c.x - c.s / 2, c.y - c.s / 2, c.s, c.s); ctx.shadowColor = 'rgba(' + LIMA + ',.8)'; ctx.shadowBlur = 18 * full; ctx.fillRect(c.x - c.s / 2, c.y - c.s / 2, c.s, c.s); ctx.shadowBlur = 0; return; }
       c.v = Math.max(lit ? 0.55 : 0, c.v - dt * 0.5);
       ctx.fillStyle = c.v > 0.02 ? 'rgba(' + MAG + ',' + (0.25 + 0.75 * c.v) + ')' : 'rgba(' + INK + ',.06)';
       ctx.fillRect(c.x - c.s / 2, c.y - c.s / 2, c.s, c.s);

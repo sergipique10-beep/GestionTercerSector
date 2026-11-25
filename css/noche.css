@@ -578,3 +578,5 @@ a.card:hover :is(h3,h4,b,strong){color:#F8F1F6}
 @media (max-width:980px){.cn-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.cn-col{min-height:420px}}
 @media (max-width:640px){.cn-g4{grid-template-columns:1fr}.cn-col{min-height:340px}}
 @media (prefers-reduced-motion:reduce){.cn-chip{animation:none}}
+.placa-n.ok{color:#C4F21D}
+.placa-n.ok::after{content:" · chip completo ✓"}
