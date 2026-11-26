@@ -530,3 +530,107 @@
     });
   });
 })();
+
+/* Maqueta funcional: buscador del sitio, área de usuario y formularios por correo (Sergi Pique - 2026-11-26) */
+(function () {
+  'use strict';
+  var CORREO = 'info@gestiontercersector.org';
+  var PAGINAS = ['index.html', 'servicios.html', 'servicio-transformacion-digital.html', 'servicio-soporte-informatico.html', 'servicio-autodiagnostico-digital.html', 'servicio-kit-digital.html', 'servicio-kit-consulting.html', 'servicio-juridico.html', 'servicio-laboral.html', 'servicio-economico-fiscal.html', 'servicio-seguros.html', 'servicio-gestion-integral.html', 'servicio-formacion.html', 'servicio-igualdad-de-genero.html', 'servicio-asesorias-municipales.html', 'club-gestion.html', 'programas.html', 'programa-laboratorio-digital.html', 'programa-asesoria-digital-saad.html', 'programa-digitalizaciong.html', 'programa-espacio-agil.html', 'programa-puerto-cero.html', 'programa-sherpas-digitales.html', 'programa-jornada-pixel.html', 'programa-informe-innovacion.html', 'recursos.html', 'contacta.html', 'conocenos.html', 'presupuesto.html'];
+
+  // Área de usuario: lleva al acceso a las aplicaciones del Club Gestión
+  document.querySelectorAll('a[href="#"]').forEach(function (a) {
+    if (/usuario/i.test(a.getAttribute('aria-label') || a.textContent)) { a.setAttribute('href', 'club-gestion.html#aplicaciones'); }
+  });
+
+  // Formularios: abren el correo con los datos rellenados
+  var abrirCorreo = function (asunto, cuerpo) {
+    window.location.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+  };
+  var avisar = function (form, texto) {
+    var b = form.querySelector('button[type="submit"], button:not([type])');
+    if (b) { if (!b.dataset.orig) { b.dataset.orig = b.textContent; } b.textContent = texto; setTimeout(function () { b.textContent = b.dataset.orig; }, 6000); }
+  };
+  document.querySelectorAll('form.form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lineas = [], servicio = '';
+      form.querySelectorAll('label').forEach(function (l) {
+        var c = l.querySelector('input:not([type="checkbox"]):not([type="radio"]), select, textarea');
+        if (!c || !c.value) { return; }
+        var nombre = (l.childNodes[0] && l.childNodes[0].nodeType === 3 ? l.childNodes[0].textContent : l.textContent).trim();
+        if (c.tagName === 'SELECT') { servicio = c.value; }
+        lineas.push(nombre + ': ' + c.value);
+      });
+      form.querySelectorAll('fieldset').forEach(function (fs) {
+        var r = fs.querySelector('input[type="radio"]:checked');
+        var lg = fs.querySelector('legend');
+        if (r && lg) { lineas.push(lg.textContent.trim() + ' ' + r.parentNode.textContent.trim()); }
+      });
+      var asunto = (/contacta/.test(location.pathname) ? 'Consulta' : 'Solicitud de presupuesto') + (servicio ? ': ' + servicio : '');
+      abrirCorreo(asunto, lineas.join('\n') + '\n\nEnviado desde ' + document.title);
+      avisar(form, 'Se abre tu correo para enviarla');
+    });
+  });
+  document.querySelectorAll('form.hp-news, form.nl-f').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = form.querySelector('input[type="email"]');
+      if (m && !m.value) { m.focus(); return; }
+      abrirCorreo('Alta en el Boletín BTS', 'Quiero recibir el Boletín BTS en este correo: ' + (m ? m.value : ''));
+      avisar(form, 'Se abre tu correo');
+    });
+  });
+
+  // Buscador de Recursos: busca en todas las páginas de la maqueta
+  var fb = document.getElementById('buscar');
+  var q = document.getElementById('q');
+  if (!fb || !q) { return; }
+  var norm = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var res = document.createElement('div');
+  res.setAttribute('aria-live', 'polite');
+  res.style.cssText = 'max-width:720px;margin-top:20px';
+  fb.parentNode.insertBefore(res, fb.nextSibling);
+  var indice = null;
+  var cargar = function () {
+    if (indice) { return Promise.resolve(indice); }
+    return Promise.all(PAGINAS.map(function (p) {
+      return fetch(p).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html');
+        d.querySelectorAll('script,style,svg,nav,footer,form,.mnav,.mega').forEach(function (x) { x.remove(); });
+        var t = (d.title || p).split(' · ')[0];
+        var m = d.querySelector('main');
+        var tx = function (el) { if (!el) { return ''; } var w = d.createTreeWalker(el, 4), out = [], n; while ((n = w.nextNode())) { out.push(n.nodeValue); } return out.join(' '); };
+        var txt = tx(d.querySelector('header h1')) + ' ' + tx(m);
+        return { p: p, t: t, x: txt.replace(/\s+/g, ' ').trim() };
+      }).catch(function () { return { p: p, t: p, x: '' }; });
+    })).then(function (l) { indice = l; return l; });
+  };
+  var buscar = function () {
+    var v = q.value.trim();
+    if (!v) { res.innerHTML = ''; return; }
+    res.innerHTML = '<p class="p">Buscando…</p>';
+    cargar().then(function (l) {
+      var pal = norm(v).split(/\s+/).filter(Boolean);
+      var hits = l.map(function (it) {
+        var nx = norm(it.x), nt = norm(it.t), pts = 0;
+        for (var i = 0; i < pal.length; i++) {
+          var c = nx.split(pal[i]).length - 1, ct = nt.indexOf(pal[i]) !== -1 ? 10 : 0;
+          if (!c && !ct) { return null; }
+          pts += c + ct;
+        }
+        var k = nx.indexOf(pal[0]), a = Math.max(0, k - 70);
+        var trozo = (a ? '…' : '') + it.x.substr(a, 170).trim() + '…';
+        return { it: it, pts: pts, s: trozo };
+      }).filter(Boolean).sort(function (a, b) { return b.pts - a.pts; }).slice(0, 8);
+      if (!hits.length) { res.innerHTML = '<p class="p">No hemos encontrado nada con «' + esc(v) + '». Prueba con otra palabra o <a href="contacta.html" style="color:inherit">escríbenos</a>.</p>'; return; }
+      res.innerHTML = '<p class="p" style="margin-bottom:8px">' + hits.length + (hits.length === 1 ? ' resultado' : ' resultados') + ' para «' + esc(v) + '»</p>' + hits.map(function (h) {
+        return '<p class="p" style="margin:12px 0 0"><a href="' + h.it.p + '" style="color:inherit;font-weight:700;text-underline-offset:3px">' + esc(h.it.t) + ' →</a><br><span style="opacity:.75;font-size:14px">' + esc(h.s) + '</span></p>';
+      }).join('');
+    });
+  };
+  fb.addEventListener('submit', function (e) { e.preventDefault(); buscar(); });
+  var inicial = new URLSearchParams(location.search).get('q');
+  if (inicial) { q.value = inicial; buscar(); }
+  if (location.hash === '#buscar') { setTimeout(function () { q.focus({ preventScroll: true }); }, 300); }
+})();
