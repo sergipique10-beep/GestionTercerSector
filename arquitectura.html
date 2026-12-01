@@ -16,6 +16,10 @@ a{color:var(--ink)}a:hover{color:var(--mag)}
 .w{max-width:1280px;margin:0 auto;padding:0 40px}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
 header.top{background:var(--dark);color:var(--cream);padding:72px 0 64px}
+/* Cabecera con foto de personas y velo oscuro para leer el texto (Sergi Pique - 2026-12-01) */
+header.top{position:relative;overflow:hidden;isolation:isolate;background:var(--dark) url(img/fotos/arquitectura.webp) center 40%/cover no-repeat;padding:120px 0 72px}
+header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(8,17,12,.92) 0%,rgba(8,17,12,.78) 45%,rgba(8,17,12,.35) 100%)}
+.top .toplinks a{background:rgba(8,17,12,.45);border-color:rgba(241,245,238,.35)}
 .kick{margin:0 0 18px;font:500 13px 'JetBrains Mono',monospace;color:var(--lime)}
 h1{margin:0;font:400 clamp(44px,6vw,84px)/.95 'Instrument Serif',serif;letter-spacing:-.01em}
 h1 em{color:var(--lime)}

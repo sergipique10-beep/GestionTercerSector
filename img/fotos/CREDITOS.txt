@@ -61,3 +61,28 @@ svc-integral.webp — Unsplash photo-1580894894513-541e068a3e2b
 svc-juridico.webp — Unsplash photo-1634474588578-7f0565a1cea5
 svc-laboral.webp — Unsplash photo-1758873272955-3b066dd11c6b
 svc-seguros.webp — Unsplash photo-1510915228340-29c85a43dcfe
+
+# Cabeceras con personas, ambiente español (Sergi Pique - 2026-12-01)
+hero-servicios.webp  Unsplash photo-1531497865144-0464ef8fb9a9
+svc-transformacion.webp  Unsplash photo-1603201667230-bd139210db18
+svc-informatico.webp  Unsplash photo-1568359415705-47e98104af04
+svc-autodiagnostico.webp  Unsplash photo-1522199899308-2eef382e2158
+svc-kit-digital.webp  Unsplash photo-1757405939046-7658d7426026
+svc-kit-consulting.webp  Unsplash photo-1624555130296-e551faf8969b
+svc-juridico.webp  Unsplash photo-1551836022-4c4c79ecde51
+svc-laboral.webp  Unsplash photo-1758518731706-be5d5230e5a5
+svc-economico.webp  Unsplash photo-1573878732633-a0a5055dbdb8
+svc-seguros.webp  Unsplash photo-1562071707-7249ab429b2a
+svc-integral.webp  Unsplash photo-1576267423048-15c0040fec78
+svc-formacion.webp  Unsplash photo-1664382953481-141e97ad9825
+svc-igualdad.webp  Unsplash photo-1646066490241-d386dbb63539
+svc-asesorias.webp  Unsplash photo-1708190425234-4d1098e378f3
+conocenos.webp  Unsplash photo-1714976327299-398b8fcc2e06
+contacta.webp  Unsplash photo-1663767117072-a97deef95956 (sustituye a 1507206130118, recorte malo)
+club.webp  Unsplash photo-1630487656049-6db93a53a7e9
+programas.webp  Unsplash photo-1549057446-9f5c6ac91a04
+recursos.webp  Unsplash photo-1758518727600-2c5f48419eac
+prog-informe.webp  Unsplash photo-1794065680623-4f7e0543cd88
+prog-lab.webp  Unsplash photo-1681949103006-70066fb25dfe
+arquitectura.webp  Unsplash photo-1794065680404-0bfb9d2c00a3
+prog-pixel.webp  Unsplash photo-1587825140708-dfaf72ae4b04 (antes sala vacía, sin personas)

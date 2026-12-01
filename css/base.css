@@ -289,6 +289,8 @@ body{background:var(--paper)}
 .phx-crumb [aria-current]{color:#F8F1F6}
 .phx-h{max-width:1100px;font-size:clamp(56px,min(10vw,15vh),168px) !important;line-height:.86 !important;letter-spacing:-.05em !important;color:#F8F1F6}
 .phx-h em{display:inline-block;color:var(--mag,#F062D2);letter-spacing:-.025em;padding-right:.06em}
+/* En las fichas de programa (sin noche.css) el magenta oscuro no se lee sobre la foto (Sergi Pique - 2026-12-01) */
+.phx .phx-h em{color:#F062D2}
 .phx-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-top:clamp(18px,3.4vh,34px);padding-top:clamp(16px,2.6vh,26px);border-top:1px solid rgba(248,241,246,.18)}
 .phx-foot .lead{margin:0;max-width:560px;font-size:clamp(15px,min(1.25vw,2.1vh),18px);color:rgba(248,241,246,.86)}
 .phx-foot .acts{margin:0;display:flex;gap:12px;flex-wrap:wrap}
