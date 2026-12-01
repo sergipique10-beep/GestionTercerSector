@@ -86,3 +86,9 @@ prog-informe.webp  Unsplash photo-1794065680623-4f7e0543cd88
 prog-lab.webp  Unsplash photo-1681949103006-70066fb25dfe
 arquitectura.webp  Unsplash photo-1794065680404-0bfb9d2c00a3
 prog-pixel.webp  Unsplash photo-1587825140708-dfaf72ae4b04 (antes sala vacía, sin personas)
+
+# Cambio de fotos pedido el 01/12 (Sergi Pique - 2026-12-01)
+svc-economico.webp  Unsplash photo-1758876201767-a3d9922be8c8 (sustituye a la anterior)
+svc-seguros.webp  Unsplash photo-1758599543129-5269a8f29e68 (dos hombres dándose la mano)
+svc-asesorias.webp  Unsplash photo-1522202176988-66273c2fd55f (sustituye a la anterior)
+recursos.webp  Unsplash photo-1701760211237-a98c5832c492 (sustituye a la anterior)
