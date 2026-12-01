@@ -634,3 +634,12 @@
   if (inicial) { q.value = inicial; buscar(); }
   if (location.hash === '#buscar') { setTimeout(function () { q.focus({ preventScroll: true }); }, 300); }
 })();
+
+/* Mide el pie de la cabecera con foto para colocar la etiqueta justo encima (Sergi Pique - 2026-12-01) */
+(function(){
+  var h=document.querySelector('.phx'),ft=h&&h.querySelector('.phx-foot');
+  if(!h||!ft||!h.querySelector('.phx-card'))return;
+  function fit(){h.style.setProperty('--phx-foot',(h.getBoundingClientRect().bottom-ft.getBoundingClientRect().top)+'px');}
+  fit();addEventListener('resize',fit);addEventListener('load',fit);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();

@@ -302,6 +302,10 @@ body{background:var(--paper)}
 .phx-club:hover{color:var(--mag,#F062D2)}
 @keyframes phxin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .phx-intro{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(40px,7vh,80px)}
+/* La etiqueta baja a la derecha, justo encima de la línea del pie, para no tapar caras de la foto (Sergi Pique - 2026-12-01) */
+.phx-card{top:auto;bottom:calc(var(--phx-foot,170px) + 28px)}
+/* Si abajo hay una cara, la etiqueta vuelve arriba con la clase is-arriba (Sergi Pique - 2026-12-01) */
+.phx-card.is-arriba{top:calc(120px + 6vh);bottom:auto}
 @media (max-width:1100px){.phx-card{display:none}}
 @media (max-width:900px){.phx{min-height:88svh}.phx-body{padding-top:150px}.phx-veil{background:linear-gradient(0deg,rgba(13,10,13,.96) 0%,rgba(13,10,13,.6) 45%,rgba(13,10,13,.35) 100%),radial-gradient(70% 60% at 0% 100%,rgba(206,11,165,.3),transparent 70%)}}
 @media (prefers-reduced-motion:reduce){.phx-bg img{transform:none;transition:none}.phx-card{animation:none}}
