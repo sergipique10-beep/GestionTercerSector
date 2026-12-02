@@ -1,0 +1,78 @@
+/* Ajustes a mano de las paletas del selector «Modo» (2026-12-02).
+   css/modos.css se genera con tools/paletas.mjs; aquí van las correcciones que el generador no puede deducir. */
+
+/* ---------- Oscuras (Bosque y Verde marca): en las secciones claras el acento vuelve a magenta y los botones siguen en lima ---------- */
+html[data-paleta="bosque"] :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),section[style*="position:sticky"],.ticker,#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p,.secnav){--magsolid:#CE0BA5;--magdeep:#A5088A;--mag:#CE0BA5;--lime:#CE0BA5}
+html[data-paleta="verde"] :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),section[style*="position:sticky"],.ticker,#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p,.secnav){--magsolid:#B4098F;--magdeep:#8E0874;--mag:#B4098F;--lime:#B4098F}
+html[data-paleta="bosque"] :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima{background:#C4F21D;color:#16281C}
+html[data-paleta="verde"] :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima{background:#1C3E2B;color:#C4F21D}
+html:is([data-paleta="bosque"],[data-paleta="verde"]) :is(.sec.white,.home .mi,.home .hm-need,.home .club-mini,.home .hm-news,.home .hm-sedes,.home .nl,section:has(> #grupos),#unete,.pg-light,#descargas,.sec.fx-l,.sec.fx-p) .b-lima:hover{background:#D6FF3D;color:#16281C}
+/* El magenta de la sección .mag pasa a verde y su cursiva a lima */
+html[data-paleta="bosque"] .sec.mag{background:#132519}
+html[data-paleta="verde"] .sec.mag{background:#234B34}
+
+/* ---------- Claras (Papel, Lima y Magenta suave) ---------- */
+/* Etiquetas: el rosa pálido de sobre oscuro no se lee sobre claro; en las zonas oscuras se mantiene */
+html[data-paleta="papel"]{--magpale:#A5088A}
+html[data-paleta="lima"]{--magpale:#A8088A}
+html[data-paleta="magenta"]{--magpale:#B0098D}
+html:is([data-paleta="papel"],[data-paleta="lima"],[data-paleta="magenta"]) :is(.hd,.mm-p,.mnav-p,.hx,.ph,.phx,.hp,.cx-lamas,.placa,.sd-map,.fx-stats,.fx-aside,.home .st,.sec.dark){--magpale:#F2C2E9;--magsolid:#CE0BA5;--magdeep:#A5088A}
+/* Rueda de «Con quién trabajamos»: nodos y tipo activo visibles sobre claro */
+html[data-paleta="papel"] .orbit .nd i{background:rgba(28,62,43,.22);box-shadow:0 0 0 6px rgba(28,62,43,.06)}
+html[data-paleta="lima"] .orbit .nd i{background:rgba(18,38,26,.22);box-shadow:0 0 0 6px rgba(18,38,26,.06)}
+html[data-paleta="magenta"] .orbit .nd i{background:rgba(30,22,32,.22);box-shadow:0 0 0 6px rgba(30,22,32,.06)}
+html:is([data-paleta="papel"],[data-paleta="lima"],[data-paleta="magenta"]) .orbit .nd.on{color:var(--magpale)}
+html:is([data-paleta="papel"],[data-paleta="lima"],[data-paleta="magenta"]) .orbit .nd.on i{background:#CE0BA5}
+html:is([data-paleta="papel"],[data-paleta="lima"],[data-paleta="magenta"]) .orbit svg circle{stroke:rgba(0,0,0,.14)}
+
+/* Club: la tarjeta de la cuota pasa a lima en las oscuras; su texto deja de ser blanco */
+html[data-paleta="bosque"] #modalidades .card[style*="var(--ink)"] :is(*,.eb,p,li,span,small){color:#16281C !important}
+html[data-paleta="verde"] #modalidades .card[style*="var(--ink)"] :is(*,.eb,p,li,span,small){color:#1C3E2B !important}
+html:is([data-paleta="bosque"],[data-paleta="verde"]) #modalidades .card[style*="var(--ink)"] .eb::before,html:is([data-paleta="bosque"],[data-paleta="verde"]) #modalidades .card[style*="var(--ink)"] li::before{background:#CE0BA5}
+html:is([data-paleta="bosque"],[data-paleta="verde"]) #modalidades .card[style*="var(--ink)"] .b-lima{background:#16281C;color:#C4F21D !important}
+
+/* ---------- Revisión de acentos en todas las páginas (2026-12-02) ---------- */
+/* Tarjeta destacada (Kit Digital, Asesorías municipales…) y chip de cifras: en las oscuras el degradado lima dejaba el texto blanco ilegible; vuelven a magenta y acaban en el verde de la paleta */
+html[data-paleta="bosque"] .fx-aside{background:linear-gradient(140deg,#CE0BA5,#7A0866 70%,#132519);color:#fff}
+html[data-paleta="verde"] .fx-aside{background:linear-gradient(140deg,#CE0BA5,#7A0866 70%,#1C3E2B);color:#fff}
+html:is([data-paleta="bosque"],[data-paleta="verde"]) .cn-c2{background:#CE0BA5}
+/* Etiqueta «Programa» sobre la foto de las tarjetas: fondo oscuro, texto claro */
+html:not([data-paleta="gts"]) :is(.rail .pc .tg,.hm-prog .tg){color:#fff}
+/* Contacta: la tarjeta de datos de contacto lleva el oscuro de cada paleta */
+html[data-paleta="bosque"] .card[style*="#1D141B"]{background:#16281C !important;border-color:#16281C !important}
+html:is([data-paleta="verde"],[data-paleta="papel"]) .card[style*="#1D141B"]{background:#1C3E2B !important;border-color:#1C3E2B !important}
+html[data-paleta="lima"] .card[style*="#1D141B"]{background:#12261A !important;border-color:#12261A !important}
+html[data-paleta="magenta"] .card[style*="#1D141B"]{background:#1E1620 !important;border-color:#1E1620 !important}
+html:is([data-paleta="bosque"],[data-paleta="verde"],[data-paleta="papel"],[data-paleta="lima"]) .card[style*="#1D141B"] .eb[style]{color:#C4F21D !important}
+/* Enlace fijo «Maqueta · ver arquitectura» */
+html:not([data-paleta="gts"]) a[href="arquitectura.html"][style*="position:fixed"]{background:#12261A !important;color:#C4F21D !important}
+html[data-paleta="bosque"] a[href="arquitectura.html"][style*="position:fixed"]{background:#16281C !important}
+html[data-paleta="magenta"] a[href="arquitectura.html"][style*="position:fixed"]{background:#1E1620 !important;color:#F062D2 !important}
+/* Conócenos: la cita sobre la franja .mag (verde en las oscuras) remata en lima */
+html:is([data-paleta="bosque"],[data-paleta="verde"]) .sec.mag .cn-q em{color:#C4F21D}
+/* Presupuesto: la pastilla «−20 %» sigue en magenta con texto blanco */
+html:is([data-paleta="bosque"],[data-paleta="verde"]) .phx-club b{color:#fff}
+/* Presupuesto: opción marcada del formulario en el magenta de botón */
+html:is([data-paleta="papel"],[data-paleta="lima"],[data-paleta="magenta"]) :is(#solicitud,form,.sec) .radios input:checked+span{background:#CE0BA5;border-color:#CE0BA5;color:#fff}
+
+/* ---------- Lima · acento verde lima en los héroes, las cifras de la home y el pie (todas las páginas, 2026-12-02) ----------
+   El resto de secciones conserva los acentos de la paleta. Los botones siguen en magenta. */
+html[data-paleta="lima"] :is(.hd,.hubbar,.hx,.ph,.phx,.home .st){--mag:#C4F21D;--magpale:#C4F21D;--lime:#C4F21D}
+/* Héroes: halos y detalles en lima (la animación de la home se tiñe en js/home.js) */
+html[data-paleta="lima"] :is(.hx,.ph){background:radial-gradient(55% 60% at 74% 45%,rgba(196,242,29,.16),rgba(0,0,0,0) 70%),radial-gradient(40% 50% at 92% 96%,rgba(196,242,29,.07),rgba(0,0,0,0) 70%),var(--bg)}
+html[data-paleta="lima"] .ph .matrix{background-image:linear-gradient(rgba(196,242,29,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(196,242,29,.07) 1px,transparent 1px)}
+html[data-paleta="lima"] .phx-veil{background:linear-gradient(0deg,rgba(13,29,20,.96) 0%,rgba(13,29,20,.6) 45%,rgba(13,29,20,.35) 100%),radial-gradient(70% 60% at 0% 100%,rgba(196,242,29,.18),transparent 70%)}
+html[data-paleta="lima"] .phx .phx-h em{color:#C4F21D}
+html[data-paleta="lima"] .ph .eb::before{box-shadow:0 0 0 3px rgba(196,242,29,.25)}
+html[data-paleta="lima"] .hx-eb{color:#C4F21D}
+html[data-paleta="lima"] a.hx-cap i{background:#C4F21D;box-shadow:0 0 0 4px rgba(196,242,29,.25)}
+html[data-paleta="lima"] a.hx-cap .hx-go{color:#C4F21D}
+html[data-paleta="lima"] a.hx-cap:hover{border-color:rgba(196,242,29,.5)}
+/* Cifras de la home sobre foto: velo verde oscuro con brillo lima */
+html[data-paleta="lima"] .home .st::after{background:linear-gradient(120deg,rgba(18,38,26,.9) 0%,rgba(18,38,26,.82) 50%,rgba(84,110,10,.75) 100%)}
+/* Pie: «¿Hablamos?» y halo en lima (las pistas se tiñen en js/gts.js); los títulos de la tarjeta blanca siguen en magenta */
+html[data-paleta="lima"] .hp-bg{background:radial-gradient(60% 70% at 80% 18%,rgba(196,242,29,.2),rgba(196,242,29,0) 70%),radial-gradient(45% 55% at 12% 70%,rgba(196,242,29,.09),rgba(196,242,29,0) 70%),linear-gradient(160deg,#203027 0%,#16261C 60%,#102016 100%)}
+html[data-paleta="lima"] .hp-h em{color:#C4F21D}
+html[data-paleta="lima"] .hp-dots i:nth-child(2){background:#C4F21D}
+/* El logo conserva su magenta de marca */
+html[data-paleta="lima"] .hd .logo span{color:#F062D2}

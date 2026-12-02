@@ -588,3 +588,7 @@ a.card:hover :is(h3,h4,b,strong){color:#F8F1F6}
   .orbit .core b{flex:none;font-size:calc(clamp(17px,1.9vw,25px) * var(--cs,1))}
   .orbit .core span{display:block;flex:none;font-family:var(--text);-webkit-line-clamp:unset;overflow:visible;min-height:0;max-width:none;font-size:calc(13px * var(--cs,1));line-height:1.45}
 }
+
+/* Menú móvil: los enlaces sueltos (Conócenos, Recursos, Contacto) salían en negro sobre el panel oscuro (2026-12-02) */
+.mnav-p .mnav-solo{color:#F8F1F6}
+.mnav-p .mnav-solo:hover{background:rgba(206,11,165,.14);color:#fff}

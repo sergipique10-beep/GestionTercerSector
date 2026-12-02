@@ -44,3 +44,44 @@
 @media (max-width:1239px){.fh-nav .mm{display:none}.fh-nav .mnav{margin-left:auto}}
 @media (max-width:1239px){.mnav-p{position:fixed;left:16px;right:16px;top:118px;width:auto;max-height:calc(100vh - 140px)}}
 @media (max-width:600px){.fh-nav>.fh-btn,.hd .w>.btn{display:none}}
+
+/* Selector «Modo»: paletas de color, en la cabecera (siempre oscura) y al pie del menú móvil (2026-12-02) */
+.hd .modo{position:relative;flex:none}
+.hd .modo-btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 10px;border-radius:999px;border:1px solid rgba(248,241,246,.25);background:transparent;color:#F8F1F6;font:600 13px 'Archivo Expanded',sans-serif;cursor:pointer;transition:border-color .25s,background .25s}
+.hd .modo-btn:hover,.hd .modo-btn[aria-expanded="true"]{border-color:rgba(248,241,246,.6);background:rgba(248,241,246,.06)}
+.hd .modo-sw{display:inline-flex;align-items:center}
+.hd .modo-sw i{width:14px;height:14px;border-radius:50%;margin-left:-5px;border:1.5px solid #1A1219}
+.hd .modo-sw i:first-child{margin-left:0}
+.hd .modo-lbl,.hd .modo-chev{display:none}
+.hd .modo-chev{width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin:0 4px 0 0;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.hd .modo-btn[aria-expanded="true"] .modo-chev{transform:translateY(1px) rotate(225deg)}
+.hd .modo-menu{position:absolute;top:calc(100% + 12px);right:0;z-index:920;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 110px);overflow:auto;padding:8px;border-radius:22px;background:linear-gradient(160deg,#1E141D 0%,#140E14 60%);border:1px solid rgba(248,241,246,.1);box-shadow:0 40px 90px -20px rgba(0,0,0,.8),0 0 0 1px rgba(206,11,165,.14);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1),visibility .25s}
+.hd .modo.open .modo-menu{opacity:1;visibility:visible;transform:none}
+.hd .modo-group{padding:10px 12px 6px;font:600 11px 'Archivo Expanded',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,241,246,.5)}
+.hd .modo-item{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;width:100%;padding:8px 10px;border:0;border-radius:14px;background:none;text-align:left;cursor:pointer;color:rgba(248,241,246,.72);font:inherit;transition:background .25s,color .25s}
+.hd .modo-item:hover,.hd .modo-item:focus-visible{background:rgba(248,241,246,.07);color:#F8F1F6;outline-offset:-2px}
+.hd .modo-item b{display:block;font:600 14px 'Archivo Expanded',sans-serif;color:#F8F1F6}
+.hd .modo-item small{display:block;margin-top:2px;font:400 12.5px/1.35 'Montserrat',sans-serif;color:rgba(248,241,246,.55)}
+.hd .modo-ok{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;opacity:0;background:#F062D2;color:#1A1219;font:700 12px sans-serif}
+.hd .modo-item[aria-checked="true"] .modo-ok{opacity:1}
+.hd .modo-tile{position:relative;width:44px;height:34px;border-radius:9px;overflow:hidden;border:1px solid rgba(248,241,246,.14)}
+.hd .modo-tile span{position:absolute;left:7px;height:3px;border-radius:2px}
+.hd .modo-tile span:nth-child(1){top:9px;width:22px}
+.hd .modo-tile span:nth-child(2){top:16px;width:15px;opacity:.6}
+.hd .modo-tile i{position:absolute;right:6px;bottom:6px;width:12px;height:8px;border-radius:5px}
+.hd .mnav-modo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:14px 12px 4px;border-top:1px solid rgba(248,241,246,.1)}
+.hd .mnav-modo>span{font:600 11px 'Archivo Expanded',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(248,241,246,.6)}
+.hd .mnav-modo>div{display:flex;gap:8px;flex-wrap:wrap}
+.hd .mm-sw{width:34px;height:34px;padding:3px;border-radius:50%;border:1.5px solid transparent;background:none;cursor:pointer}
+.hd .mm-sw span{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(248,241,246,.2)}
+.hd .mm-sw i{position:absolute;right:0;bottom:0;width:50%;height:50%}
+.hd .mm-sw[aria-checked="true"]{border-color:#F062D2}
+@media (min-width:1320px){.hd .modo-btn{padding:0 12px 0 10px}.hd .modo-lbl,.hd .modo-chev{display:inline-block}}
+@media (max-width:600px){.hd .modo{display:none}}
+@media (prefers-reduced-motion:reduce){.hd .modo-menu,.hd .modo-chev{transition:none}}
+/* Con el selector «Modo» la cabecera va más justa: el logo y el botón no se encogen ni se parten (2026-12-02) */
+.hd .brand,.hd .w>.btn{flex:none;white-space:nowrap}
+.hd .modo-lbl,.hd .modo-chev{display:none !important}
+@media (min-width:1560px){.hd .modo-btn{padding:0 12px 0 10px}.hd .modo-lbl,.hd .modo-chev{display:inline-block !important}}
+@media (min-width:1240px) and (max-width:1439px){.hd .w{gap:10px !important}.hd .mm .mm-top{padding:0 9px}.hd .w>.btn{padding:0 14px !important}}
+@media (min-width:1240px) and (max-width:1365px){.hd .w{padding-left:24px !important;padding-right:24px !important}.hd .mm .mm-top{padding:0 6px;font-size:13px}}
