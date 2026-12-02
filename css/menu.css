@@ -2,7 +2,7 @@
 .mm{position:static;margin-left:auto}
 .mm-ul{display:flex;gap:6px;margin:0;padding:0;list-style:none}
 .mm-i{position:static}
-.mm .mm-top{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;color:#dfe6dc;text-decoration:none;font:500 14px 'Archivo',sans-serif;transition:background .25s,color .25s}
+.mm .mm-top{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;color:#dfe6dc;text-decoration:none;font:500 14px 'Archivo Expanded',sans-serif;transition:background .25s,color .25s}
 .mm .mm-top::after{display:none}
 .mm .mm-top:hover,.mm-i:focus-within .mm-top,.mm-i:hover .mm-top{background:rgba(241,245,238,.08);color:#f1f5ee}
 .mm .mm-top[aria-current="page"]{color:#c4f21d}
@@ -15,10 +15,10 @@
 .mm-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px 24px}
 .mm-h{margin:0 0 10px;font:500 12px 'JetBrains Mono',monospace;color:#c4f21d}
 .mm-col ul{margin:0;padding:0;list-style:none;display:grid;gap:2px}
-.mm .mm-col a{display:block;padding:8px 10px;margin:0 -10px;border-radius:10px;color:#f1f5ee;text-decoration:none;font:400 15px/1.3 'Archivo',sans-serif}
+.mm .mm-col a{display:block;padding:8px 10px;margin:0 -10px;border-radius:10px;color:#f1f5ee;text-decoration:none;font:400 15px/1.3 'Archivo Expanded',sans-serif}
 .mm .mm-col a::after{display:none}
 .mm .mm-col a:hover,.mm .mm-col a:focus-visible{background:#12261a;color:#c4f21d}
-.mm .mm-more{display:inline-flex;margin-top:18px;padding-top:16px;border-top:1px solid #1d3325;width:100%;color:#c4f21d;text-decoration:none;font:600 14px 'Archivo',sans-serif}
+.mm .mm-more{display:inline-flex;margin-top:18px;padding-top:16px;border-top:1px solid #1d3325;width:100%;color:#c4f21d;text-decoration:none;font:600 14px 'Archivo Expanded',sans-serif}
 .mm .mm-more::after{display:none}
 .mm .mm-more:hover{color:#f1f5ee}
 .mm-open .mm-p{opacity:0 !important;visibility:hidden !important}
@@ -28,14 +28,14 @@
 .mnav>summary{list-style:none;cursor:pointer;width:44px;height:44px;border-radius:50%;border:1px solid rgba(241,245,238,.25);color:#f1f5ee;display:inline-flex;align-items:center;justify-content:center}
 .mnav summary::-webkit-details-marker{display:none}
 .mnav-p{position:absolute;right:0;top:54px;z-index:60;display:flex;flex-direction:column;gap:2px;width:min(320px,calc(100vw - 40px));max-height:75vh;overflow:auto;background:#0b1a10;border:1px solid #1d3325;border-radius:18px;padding:10px}
-.mnav-p details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;color:#f1f5ee;font:600 15px 'Archivo',sans-serif}
+.mnav-p details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;color:#f1f5ee;font:600 15px 'Archivo Expanded',sans-serif}
 .mnav-p details summary::after{content:"+";color:#c4f21d;font-size:20px}
 .mnav-p details[open] summary::after{content:"–"}
 .mnav-p details summary:hover{background:#12261a}
 .mm-mlinks{display:flex;flex-direction:column;padding:0 0 8px 12px}
-.mm-mlinks a{display:block;padding:10px 12px;border-radius:10px;color:#dfe6dc;text-decoration:none;font:400 14.5px 'Archivo',sans-serif}
+.mm-mlinks a{display:block;padding:10px 12px;border-radius:10px;color:#dfe6dc;text-decoration:none;font:400 14.5px 'Archivo Expanded',sans-serif}
 .mm-mlinks a:hover{background:#12261a;color:#c4f21d}
-.mnav-cta{margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#c4f21d;color:#12261a;text-decoration:none;font:600 14px 'Archivo',sans-serif}
+.mnav-cta{margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;background:#c4f21d;color:#12261a;text-decoration:none;font:600 14px 'Archivo Expanded',sans-serif}
 @media (max-width:1239px){.mm{display:none}.mnav{display:block}}
 /* En la home, el menú vive dentro de la cabecera del hero */
 .fh-nav .mm{display:block;margin-left:auto}

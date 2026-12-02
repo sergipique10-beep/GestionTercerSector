@@ -486,7 +486,7 @@
       ctx.fillStyle = c.v > 0.02 ? 'rgba(' + MAG + ',' + (0.25 + 0.75 * c.v) + ')' : 'rgba(' + INK + ',.06)';
       ctx.fillRect(c.x - c.s / 2, c.y - c.s / 2, c.s, c.s);
     });
-    ctx.font = '600 ' + Math.max(10, C.s * 0.07) + 'px Archivo, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(' + INK + ',.55)';
+    ctx.font = '600 ' + Math.max(10, C.s * 0.07) + 'px "Archivo Expanded", sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(' + INK + ',.55)';
     ctx.fillText('GTS', C.cx, C.cy + h - C.s * 0.06);
   };
   var raf = 0, last = 0, vis = false;

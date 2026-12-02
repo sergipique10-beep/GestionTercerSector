@@ -278,7 +278,7 @@
         ctx.strokeStyle = 'rgba(240,98,210,' + (0.6 * (1 - pulse)) + ')'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(s.px, s.py, 6 + pulse * 18, 0, 6.28); ctx.stroke();
         ctx.fillStyle = '#f062d2'; ctx.beginPath(); ctx.arc(s.px, s.py, on ? 7 : 5, 0, 6.28); ctx.fill();
-        ctx.font = '600 ' + (W < 420 ? 11 : 13) + 'px Archivo, sans-serif';
+        ctx.font = '600 ' + (W < 420 ? 11 : 13) + 'px "Archivo Expanded", sans-serif';
         var lbl = s.n, tw = ctx.measureText(lbl).width, lx = s.px + 12, ly = s.py - 12;
         if (lx + tw + 16 > W) { lx = s.px - tw - 28; }
         ctx.fillStyle = on ? 'rgba(240,98,210,.95)' : 'rgba(13,10,13,.8)';

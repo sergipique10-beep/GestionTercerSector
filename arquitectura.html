@@ -11,7 +11,7 @@
 <style>
 :root{--ink:#12261a;--cream:#f1f5ee;--line:#dfe3d6;--lime:#c4f21d;--mag:#b4098f;--soft:#3d4f43;--dark:#08110c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.55 'Archivo',system-ui,sans-serif}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.55 'Archivo Expanded',system-ui,sans-serif}
 a{color:var(--ink)}a:hover{color:var(--mag)}
 .w{max-width:1280px;margin:0 auto;padding:0 40px}
 .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
@@ -21,21 +21,21 @@ header.top{position:relative;overflow:hidden;isolation:isolate;background:var(--
 header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(8,17,12,.92) 0%,rgba(8,17,12,.78) 45%,rgba(8,17,12,.35) 100%)}
 .top .toplinks a{background:rgba(8,17,12,.45);border-color:rgba(241,245,238,.35)}
 .kick{margin:0 0 18px;font:500 13px 'JetBrains Mono',monospace;color:var(--lime)}
-h1{margin:0;font:400 clamp(44px,6vw,84px)/.95 'Instrument Serif',serif;letter-spacing:-.01em}
+h1{margin:0;font:italic 400 clamp(34px,4.4vw,62px)/1 var(--accent);letter-spacing:-.01em}
 h1 em{color:var(--lime)}
 .lead{margin:22px 0 0;max-width:720px;color:#c9d4cc;font-size:18px}
 .toplinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.toplinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #2c4a36;border-radius:999px;color:var(--cream);text-decoration:none;font:600 14px 'Archivo',sans-serif}
+.toplinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #2c4a36;border-radius:999px;color:var(--cream);text-decoration:none;font:600 14px 'Archivo Expanded',sans-serif}
 .toplinks a:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 section{padding:56px 0;border-bottom:1px solid var(--line)}
-h2{margin:0 0 8px;font:400 40px/1.05 'Instrument Serif',serif}
+h2{margin:0 0 8px;font:italic 400 30px/1.1 var(--accent)}
 .sub{margin:0 0 28px;color:var(--soft);max-width:760px}
 .hub{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px 'Archivo',sans-serif}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px 'Archivo Expanded',sans-serif}
 .pill.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .pill.ext{border-style:dashed;color:var(--soft)}
 .root{margin:28px auto 0;max-width:560px;text-align:center;background:var(--ink);color:var(--cream);border-radius:18px;padding:20px 24px}
-.root b{display:block;font:400 30px/1.1 'Instrument Serif',serif;color:var(--lime)}
+.root b{display:block;font:italic 400 23px/1.15 var(--accent);color:var(--lime)}
 .root span{font-size:14px;color:#c9d4cc}
 .util{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
 .util span{color:var(--ink);font:500 12px 'JetBrains Mono',monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
@@ -44,32 +44,32 @@ h2{margin:0 0 8px;font:400 40px/1.05 'Instrument Serif',serif}
 .tree::before{content:"";position:absolute;top:0;left:10%;right:10%;border-top:2px solid var(--ink)}
 .col{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
 .col::before{content:"";position:absolute;top:-24px;left:50%;height:24px;border-left:2px solid var(--ink)}
-.col h3{margin:0 0 4px;font:700 17px 'Archivo',sans-serif}
+.col h3{margin:0 0 4px;font:700 17px 'Archivo Expanded',sans-serif}
 .col .n{font:500 12px 'JetBrains Mono',monospace;color:var(--mag)}
 .col .why{margin:6px 0 12px;font-size:13px;color:var(--soft)}
-.col h4{margin:14px 0 6px;font:600 11px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.col h4{margin:14px 0 6px;font:600 11px 'Archivo Expanded',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .col ul{margin:0;padding:0;list-style:none}
 .col li{padding:6px 0;border-top:1px solid #eef0ea;font-size:14px}
 .col li small{display:block;color:var(--soft);font-size:12px}
-.tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font:600 10.5px 'Archivo',sans-serif;vertical-align:1px}
+.tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font:600 10.5px 'Archivo Expanded',sans-serif;vertical-align:1px}
 .t-new{background:var(--lime);color:var(--ink)}
 .t-up{background:#f3d3ea;color:#7a0661}
 .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
-.box h3{margin:0 0 8px;font:700 16px 'Archivo',sans-serif}
+.box h3{margin:0 0 8px;font:700 16px 'Archivo Expanded',sans-serif}
 .box p,.box li{font-size:14px;color:var(--soft)}
 .box ul{margin:0;padding-left:18px}
 .dash{border-style:dashed}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
 th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#e8ede3;font:600 12px 'Archivo',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+th{background:#e8ede3;font:600 12px 'Archivo Expanded',sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .tablewrap{overflow-x:auto}
 .changes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .changes .box b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:16px}
 footer{padding:40px 0 60px;font-size:13px;color:var(--soft)}
 @media (max-width:1100px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.tree::before,.col::before{display:none}}
-@media (max-width:640px){.w{padding:0 20px}.tree,.side{grid-template-columns:minmax(0,1fr)}h2{font-size:32px}}
+@media (max-width:640px){.w{padding:0 20px}.tree,.side{grid-template-columns:minmax(0,1fr)}h2{font-size:24px}}
 </style>
 </head>
 <body>
