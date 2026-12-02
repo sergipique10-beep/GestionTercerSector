@@ -118,13 +118,21 @@
   var hub = document.querySelector('.hubbar');
   if (hd) {
     var hubH = hub ? hub.offsetHeight : 0;
+    // Visible en todo el hero; pasado el hero se oculta al bajar y reaparece al subir (2026-12-02)
+    var hero = document.querySelector('.hx, .phx, .ph');
+    var lastY = window.scrollY || 0;
     var onS = function () {
       var y = window.scrollY || 0;
       hd.style.setProperty('--hdtop', Math.max(0, hubH - y) + 'px');
       hd.classList.toggle('flo', y > 80);
-      var pie = document.querySelector('.hp');
-      hd.classList.toggle('away', !!pie && pie.getBoundingClientRect().top < 100);
+      var heroEnd = hero ? hero.offsetTop + hero.offsetHeight - hd.offsetHeight : 80;
+      var dy = y - lastY;
+      if (y <= heroEnd || hd.contains(document.activeElement)) { hd.classList.remove('away'); }
+      else if (dy > 4) { hd.classList.add('away'); }
+      else if (dy < -4) { hd.classList.remove('away'); }
+      if (Math.abs(dy) > 4 || y <= heroEnd) { lastY = y; }
     };
+    hd.addEventListener('focusin', function () { hd.classList.remove('away'); });
     onS();
     window.addEventListener('scroll', onS, { passive: true });
   }
@@ -642,4 +650,26 @@
   function fit(){h.style.setProperty('--phx-foot',(h.getBoundingClientRect().bottom-ft.getBoundingClientRect().top)+'px');}
   fit();addEventListener('resize',fit);addEventListener('load',fit);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+
+/* Órbita: encoge el texto del círculo central hasta que cabe en el cuadrado inscrito, para que nunca rebase el círculo (2026-12-02) */
+(function () {
+  'use strict';
+  document.querySelectorAll('.orbit .core').forEach(function (core) {
+    var b = core.querySelector('b'), sp = core.querySelector('span');
+    if (!sp) { return; }
+    var fit = function () {
+      if (getComputedStyle(core).display === 'none') { return; }
+      var cs = getComputedStyle(core);
+      var avail = core.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var s = 1;
+      core.style.setProperty('--cs', s);
+      var used = function () { return (b ? b.offsetHeight : 0) + sp.offsetHeight + parseFloat(getComputedStyle(sp).marginTop); };
+      while (s > 0.5 && used() > avail) { s -= 0.04; core.style.setProperty('--cs', s.toFixed(2)); }
+    };
+    new MutationObserver(fit).observe(sp, { childList: true, characterData: true, subtree: true });
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+    fit();
+  });
 })();

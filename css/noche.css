@@ -580,3 +580,11 @@ a.card:hover :is(h3,h4,b,strong){color:#F8F1F6}
 @media (prefers-reduced-motion:reduce){.cn-chip{animation:none}}
 .placa-n.ok{color:#C4F21D}
 .placa-n.ok::after{content:" · chip completo ✓"}
+
+/* Órbita de «Con quién trabajamos»: cabe entera en la pantalla y el texto del centro nunca rebasa el círculo (2026-12-02) */
+@media (min-width:721px){
+  .orbit{width:min(760px,100%,calc(100svh - 130px))}
+  .orbit .core{width:54%;padding:7.9%;overflow:hidden;gap:0}
+  .orbit .core b{flex:none;font-size:calc(clamp(17px,1.9vw,25px) * var(--cs,1))}
+  .orbit .core span{display:block;flex:none;font-family:var(--text);-webkit-line-clamp:unset;overflow:visible;min-height:0;max-width:none;font-size:calc(13px * var(--cs,1));line-height:1.45}
+}
