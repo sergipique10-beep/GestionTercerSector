@@ -239,6 +239,8 @@ function reglas(nodos, id, P) {
   let out = '';
   for (const n of nodos) {
     if (n.at) { const r = reglas(n.hijos, id, P); if (r) out += `${n.at}{\n${r}}\n`; continue; }
+    // Barras de etiquetas: mismo aspecto en todas las paletas (css/modos-ajustes.css)
+    if (/\.(sv-filtros|secnav)\b/.test(n.sel)) continue;
     const osc = ZONA_OSC.test(' ' + n.sel);
     const decl = [];
     let fondoRelleno = false;

@@ -299,7 +299,7 @@ section:has(> #grupos),section[style*="position:sticky"],.ticker{
   --ink:#1D141B;--ink2:#1D141B;--cream:#1D141B;--soft:rgba(29,20,27,.7);--dim:rgba(29,20,27,.5);--line:rgba(29,20,27,.14);
   --mag:#CE0BA5;--lime:#CE0BA5;--surface:#FFFFFF;color:#1D141B;color-scheme:light}
 section:has(> #grupos){background:#EEEAE2}
-section[style*="position:sticky"]{background:rgba(238,234,226,.9) !important;border-bottom-color:rgba(29,20,27,.1) !important}
+
 .ticker{background:#E2DED6;border-color:rgba(29,20,27,.08)}
 .ticker li::after{background:#CE0BA5}
 section:has(> #grupos) .eb,section[style*="position:sticky"] .eb{color:#A5088A}
@@ -307,8 +307,8 @@ section:has(> #grupos) .h2 em{color:#CE0BA5}
 section:has(> #grupos) .row-l .n{color:#A5088A}
 section:has(> #grupos) .pill{background:rgba(206,11,165,.1);color:#A5088A}
 section:has(> #grupos) .row-l:hover .pill{background:rgba(255,255,255,.2);color:#fff}
-section[style*="position:sticky"] .chip{border-color:rgba(29,20,27,.2);color:#1D141B}
-section[style*="position:sticky"] .chip[aria-pressed="true"]{background:#1D141B;color:#fff;border-color:#1D141B}
+
+
 
 /* Bloque magenta: cursiva y botón visibles sobre el magenta */
 .sec.mag .h2,.sec.mag{color:#fff}

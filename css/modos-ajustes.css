@@ -76,3 +76,15 @@ html[data-paleta="lima"] .hp-h em{color:#C4F21D}
 html[data-paleta="lima"] .hp-dots i:nth-child(2){background:#C4F21D}
 /* El logo conserva su magenta de marca */
 html[data-paleta="lima"] .hd .logo span{color:#F062D2}
+
+/* ---------- Barras de etiquetas (2026-12-03) ----------
+   Filtros de Servicios (.sv-filtros) y recorrido de Recursos, Contacta y Conócenos (.secnav): franja oscura con la etiqueta activa
+   en lima, igual en todas las paletas (el generador no las toca). Bajo el navbar cuando se ve; en su hueco cuando se oculta.
+   La de Servicios deja de verse al llegar a «Una sola red» porque la acota .sv-zona. */
+html[data-paleta] :is(.sv-filtros,.secnav){position:sticky;top:78px;z-index:40;background:#1D141B;border-bottom:1px solid rgba(248,241,246,.08);box-shadow:0 12px 30px -20px rgba(0,0,0,.55);-webkit-backdrop-filter:none;backdrop-filter:none;transition:top .45s cubic-bezier(.16,1,.3,1)}
+html[data-paleta] body:has(.hd.away) :is(.sv-filtros,.secnav){top:0}
+@media (max-width:900px){html[data-paleta] :is(.sv-filtros,.secnav){top:70px}}
+html[data-paleta] :is(.sv-filtros .chip,.secnav a){background:transparent;border-color:rgba(248,241,246,.22);color:#F8F1F6}
+html[data-paleta] :is(.sv-filtros .chip,.secnav a):hover{background:rgba(248,241,246,.1);border-color:rgba(248,241,246,.5);color:#fff}
+html[data-paleta] :is(.sv-filtros .chip[aria-pressed="true"],.secnav a.on),html[data-paleta] :is(.sv-filtros .chip[aria-pressed="true"],.secnav a.on):hover{background:#C4F21D;border-color:#C4F21D;color:#1D141B}
+html[data-paleta] :is(.sv-filtros .chip,.secnav a):focus-visible{outline:2px solid #C4F21D;outline-offset:2px}
