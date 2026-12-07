@@ -43,11 +43,11 @@ const PALETAS = {
   },
   lima: {
     nombre: 'Lima', tipo: 'clara',
-    fondo: '#FFFFFF', fondo2: '#F4F6EE', superficie: '#EEF0E8', tinta: '#12261A', tintaOsc: '#12261A',
-    claro: '#C4F21D', claro2: '#EEF0E8', claroCarta: '#FFFFFF',
-    oscFondo: '#0E1F15', oscTinta: '#F1F5EE',
-    magLuz: '#A8088A', magSol: '#CE0BA5', magHondo: '#A8088A', magPalido: '#F6E6F1', lima: '#C4F21D',
-    relleno: '#CE0BA5', rellenoHover: '#A8088A', sobreRelleno: '#FFFFFF'
+    fondo: '#FFFFFF', fondo2: '#F6F7EF', superficie: '#EEF0E8', tinta: '#141A0B', tintaOsc: '#141A0B',
+    claro: '#C9EC34', claro2: '#EEF1E4', claroCarta: '#FFFFFF',
+    oscFondo: '#11160A', oscTinta: '#F1F5EE',
+    magLuz: '#A3077C', magSol: '#B8098F', magHondo: '#A3077C', magPalido: '#F6E6F1', lima: '#C4F21D',
+    relleno: '#A3077C', rellenoHover: '#82055F', sobreRelleno: '#FFFFFF'
   },
   magenta: {
     nombre: 'Magenta suave', tipo: 'clara',
