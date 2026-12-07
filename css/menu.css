@@ -42,7 +42,7 @@
 .fh-nav .mnav-p{display:flex;flex-direction:column;gap:2px;margin-left:0}
 .fh-nav .mnav-p a::after,.fh-nav .mm a::after{display:none}
 @media (max-width:1239px){.fh-nav .mm{display:none}.fh-nav .mnav{margin-left:auto}}
-@media (max-width:1239px){.mnav-p{position:fixed;left:16px;right:16px;top:118px;width:auto;max-height:calc(100vh - 140px)}}
+@media (max-width:1239px){.mnav-p{position:fixed;left:16px;right:16px;top:var(--mnav-top,118px);width:auto;max-height:var(--mnav-max,calc(100vh - 140px))}}
 @media (max-width:600px){.fh-nav>.fh-btn,.hd .w>.btn{display:none}}
 
 /* Selector «Modo»: paletas de color, en la cabecera (siempre oscura) y al pie del menú móvil (2026-12-02) */
@@ -85,3 +85,9 @@
 @media (min-width:1560px){.hd .modo-btn{padding:0 12px 0 10px}.hd .modo-lbl,.hd .modo-chev{display:inline-block !important}}
 @media (min-width:1240px) and (max-width:1439px){.hd .w{gap:10px !important}.hd .mm .mm-top{padding:0 9px}.hd .w>.btn{padding:0 14px !important}}
 @media (min-width:1240px) and (max-width:1365px){.hd .w{padding-left:24px !important;padding-right:24px !important}.hd .mm .mm-top{padding:0 6px;font-size:13px}}
+
+/* Cabecera en el móvil para todas las páginas (también las de Programas): una sola fila y el botón del menú siempre a la vista (Sergi Pique - 2026-12-07) */
+@media (max-width:600px){.hd .w{flex-wrap:nowrap;gap:12px}.hd .ic-usr{display:none}.hd .brand{min-width:0}}
+/* Enlaces sueltos del menú móvil con el mismo aspecto que los desplegables (en las páginas sin noche.css salían subrayados) */
+.mnav-p .mnav-solo{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;color:#f1f5ee;font:600 15px 'Archivo Expanded',sans-serif;text-decoration:none}
+.mnav-p .mnav-solo:hover{background:#12261a}

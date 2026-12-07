@@ -22,6 +22,15 @@
       document.querySelectorAll('.mm-i.mm-open').forEach(function (x) { x.classList.remove('mm-open'); });
     }
   });
+  // El panel del menú móvil se abre justo debajo del botón, sin taparlo, sea cual sea la altura de la cabecera (Sergi Pique - 2026-12-07)
+  document.querySelectorAll('.mnav').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) { return; }
+      var b = d.querySelector('summary').getBoundingClientRect();
+      d.style.setProperty('--mnav-top', Math.round(b.bottom + 10) + 'px');
+      d.style.setProperty('--mnav-max', Math.round(innerHeight - b.bottom - 26) + 'px');
+    });
+  });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.mm-p a, .mnav-p a');
     if (a) {

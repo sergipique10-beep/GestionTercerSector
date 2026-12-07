@@ -264,7 +264,8 @@ a.hx-cap:hover .hx-go{transform:translateX(3px)}
 .hx-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,13,.92) 0%,rgba(13,10,13,.72) 34%,rgba(13,10,13,.18) 62%,rgba(13,10,13,.35) 100%),linear-gradient(0deg,rgba(13,10,13,.85) 0%,rgba(13,10,13,0) 30%),linear-gradient(180deg,rgba(13,10,13,.6) 0%,rgba(13,10,13,0) 22%)}
 @keyframes hx-foto-in{to{transform:scale(1)}}
 .hx:has(.hx-foto)::before{z-index:1}
-.hx:has(.hx-foto) .hd,.hx:has(.hx-foto) .hx-body{position:relative;z-index:2}
+.hx:has(.hx-foto) .hx-body{position:relative;z-index:2}
+/* La cabecera no se toca: es fija y va por encima (z-index 50); antes la dejé por debajo del texto y tapaba menús y buscador (Sergi Pique - 2026-12-07) */
 .hx:has(.hx-foto) .hx-art{opacity:.45;mix-blend-mode:screen}
 @media (max-width:900px){.hx-foto img{object-position:58% 60%}.hx-foto::after{background:linear-gradient(0deg,rgba(13,10,13,.95) 0%,rgba(13,10,13,.55) 55%,rgba(13,10,13,.45) 100%)}}
 @media (prefers-reduced-motion:reduce){.hx-foto img{animation:none;transform:none}}

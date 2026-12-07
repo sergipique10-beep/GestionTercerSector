@@ -615,3 +615,7 @@ body:has(.hx-acts a[href*="presupuesto"],.phx-foot a[href*="presupuesto"]) .hd:n
 /* Menú móvil: los enlaces sueltos (Conócenos, Recursos, Contacto) salían en negro sobre el panel oscuro (2026-12-02) */
 .mnav-p .mnav-solo{color:#F8F1F6}
 .mnav-p .mnav-solo:hover{background:rgba(206,11,165,.14);color:#fff}
+/* Móvil: con la lupa y el selector de modo, el botón del menú se salía por la derecha y no se podía pulsar.
+   Se ajustan huecos y tamaño de los logos para que todo quepa (Sergi Pique - 2026-12-07) */
+@media (max-width:480px){.hd .w{gap:10px}}
+@media (max-width:420px){.brand{gap:8px}.brand-cx img{height:16px}.brand-sep{height:16px}.brand .logo{font-size:14.5px}}
