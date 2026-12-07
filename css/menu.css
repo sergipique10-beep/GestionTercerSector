@@ -91,3 +91,7 @@
 /* Enlaces sueltos del menú móvil con el mismo aspecto que los desplegables (en las páginas sin noche.css salían subrayados) */
 .mnav-p .mnav-solo{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;color:#f1f5ee;font:600 15px 'Archivo Expanded',sans-serif;text-decoration:none}
 .mnav-p .mnav-solo:hover{background:#12261a}
+/* El desplegable de Programas (y cualquiera que no sea el de Servicios) se abre centrado bajo su enlace, no pegado al borde derecho de la cabecera (Sergi Pique - 2026-12-07) */
+@media (min-width:1240px){.mm-i:not(.mm-i-svc):not(.mm-solo){position:relative}.mm-i:not(.mm-i-svc):not(.mm-solo) .mm-p,.hd.flo .mm-i:not(.mm-i-svc):not(.mm-solo) .mm-p{left:50%;right:auto;translate:-50% 0;top:calc(100% + 12px)}}
+/* Páginas de Programas (sin noche.css): en el ordenador la cabecera cabe en una fila; el acceso de usuario ya está en la barra superior (Sergi Pique - 2026-12-07) */
+@media (min-width:1240px){html:not(:has(link[href*="noche.css"])) .hd .w{flex-wrap:nowrap;gap:20px}html:not(:has(link[href*="noche.css"])) .hd .ic-usr{display:none}}
