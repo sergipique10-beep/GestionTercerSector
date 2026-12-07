@@ -46,7 +46,7 @@ const PALETAS = {
     fondo: '#FFFFFF', fondo2: '#F6F7EF', superficie: '#EEF0E8', tinta: '#141A0B', tintaOsc: '#141A0B',
     claro: '#C9EC34', claro2: '#EEF1E4', claroCarta: '#FFFFFF',
     oscFondo: '#11160A', oscTinta: '#F1F5EE',
-    magLuz: '#A3077C', magSol: '#B8098F', magHondo: '#A3077C', magPalido: '#F6E6F1', lima: '#C4F21D',
+    magLuz: '#A3077C', magSol: '#A3077C', magHondo: '#A3077C', magPalido: '#F6E6F1', lima: '#C4F21D',
     relleno: '#A3077C', rellenoHover: '#82055F', sobreRelleno: '#FFFFFF'
   },
   magenta: {
