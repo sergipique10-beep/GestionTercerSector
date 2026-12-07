@@ -343,3 +343,7 @@ html.cx-lamas-llega::after{content:"gestióntercersector";position:fixed;left:50
 .phx-card{z-index:3}
 .hd{z-index:900}
 .hd .mm-p,.hd .mnav-p{z-index:910}
+/* Punto de interés de cada foto de cabecera (--fx en la etiqueta img) para que en el móvil no se corten las caras (Sergi Pique - 2026-12-07) */
+.phx-bg img{object-position:var(--fx,50%) var(--fy,40%)}
+/* En el móvil la etiqueta de resumen no se ve: el título usa todo el ancho y no se parte palabra a palabra */
+@media (max-width:1100px){.phx:has(.phx-card) .phx-h{max-width:none}}

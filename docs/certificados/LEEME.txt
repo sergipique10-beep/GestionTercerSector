@@ -1,0 +1,3 @@
+Certificados que se descargan desde los sellos del pie. Hay que dejar aquí los PDF con estos nombres:
+ens.pdf · iso-9001.pdf · iso-14001.pdf · iso-27001.pdf · all-digital.pdf · erasmus.pdf
+(Sergi Pique - 2026-12-07)

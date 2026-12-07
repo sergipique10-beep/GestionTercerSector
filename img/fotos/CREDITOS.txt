@@ -92,3 +92,6 @@ svc-economico.webp  Unsplash photo-1758876201767-a3d9922be8c8 (sustituye a la an
 svc-seguros.webp  Unsplash photo-1758599543129-5269a8f29e68 (dos hombres dándose la mano)
 svc-asesorias.webp  Unsplash photo-1522202176988-66273c2fd55f (sustituye a la anterior)
 recursos.webp  Unsplash photo-1701760211237-a98c5832c492 (sustituye a la anterior)
+
+# Portada con personas (Sergi Pique - 2026-12-07)
+portada.webp — Unsplash photo-1641849460719-b36172b45b35 (grupo de la mano frente al atardecer, en B/N con luz magenta por CSS)

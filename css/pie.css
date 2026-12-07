@@ -78,3 +78,10 @@
 @keyframes hpspin{to{transform:rotate(360deg)}}
 @media (max-width:900px){.hp{min-height:0}}
 @media (prefers-reduced-motion:reduce){.hp-ring{animation:none}}
+/* Sellos del pie: cada uno descarga su certificado en PDF (Sergi Pique - 2026-12-07) */
+a.hp-sello{gap:5px;text-decoration:none;transition:background .2s,border-color .2s,color .2s,transform .2s}
+a.hp-sello svg{opacity:.55;transition:opacity .2s,transform .2s}
+a.hp-sello:hover{background:var(--magsolid,#CE0BA5);border-color:var(--magsolid,#CE0BA5);color:#fff;transform:translateY(-1px)}
+a.hp-sello:hover svg{opacity:1;transform:translateY(1px)}
+a.hp-sello:focus-visible{outline:2px solid var(--magsolid,#CE0BA5);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){a.hp-sello,a.hp-sello svg{transition:none}a.hp-sello:hover,a.hp-sello:hover svg{transform:none}}

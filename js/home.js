@@ -206,7 +206,8 @@
   }
 
   // ---------- Contadores ----------
-  var fmt = function (n) { return n >= 1000 ? n.toLocaleString('es-ES').replace(/,/g, '.') : String(n); };
+  // En español los miles llevan punto también con 4 cifras (1.000); toLocaleString no lo pone (Sergi Pique - 2026-12-07)
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
   var cnt = document.querySelectorAll('[data-count]');
   if (cnt.length && 'IntersectionObserver' in window && !quiet) {
     cnt.forEach(function (el) { el.textContent = '0'; });
