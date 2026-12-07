@@ -28,3 +28,19 @@ button.ic{font:inherit}
 @media (max-width:700px){.bsc{right:16px;top:calc(100% + 6px);max-height:calc(100svh - 110px);border-radius:18px;padding:10px}.bsc-f input{font-size:16px}.bsc-k{grid-row:auto;justify-self:start}.bsc-r a{grid-template-columns:minmax(0,1fr)}.bsc-d{grid-column:1}}
 @media (prefers-reduced-motion:reduce){.bsc-r a,.bsc-x,.bsc-sug a{transition:none}}
 @media (max-width:1239px){.hd .w>.bsc-btn{margin-left:auto}}
+/* Con las paletas del selector «Modo» el texto del panel heredaba colores claros sobre fondo blanco. El panel tiene siempre sus propios colores (Sergi Pique - 2026-12-07) */
+html .bsc{background:#fff !important;color:#1D141B !important;border-color:rgba(29,20,27,.1) !important}
+html .bsc .bsc-f{background:#EEEAE2 !important}
+html .bsc .bsc-f:focus-within{border-color:#CE0BA5 !important}
+html .bsc .bsc-f input,html .bsc .bsc-x,html .bsc .bsc-r a,html .bsc .bsc-r b,html .bsc .bsc-sug a{color:#1D141B !important}
+html .bsc .bsc-f input::placeholder{color:rgba(29,20,27,.55) !important}
+html .bsc .bsc-x{background:transparent !important;border-color:rgba(29,20,27,.18) !important}
+html .bsc .bsc-r li[aria-selected="true"] a,html .bsc .bsc-r a:hover{background:#EEEAE2 !important}
+html .bsc .bsc-d{color:rgba(29,20,27,.72) !important}
+html .bsc .bsc-n,html .bsc .bsc-sug{color:rgba(29,20,27,.7) !important}
+html .bsc .bsc-sug a{background:transparent !important;border-color:rgba(29,20,27,.2) !important}
+html .bsc .bsc-sug a:hover{border-color:#CE0BA5 !important;color:#A5088A !important}
+html .bsc .bsc-k{background:rgba(206,11,165,.1) !important;color:#A5088A !important}
+html .bsc .bsc-todo a{color:#A5088A !important}
+html .bsc mark{background:rgba(196,242,29,.6) !important;color:#1D141B !important}
+html .bsc .bsc-f input:focus,html .bsc .bsc-f input:focus-visible{outline:none !important;box-shadow:none !important}

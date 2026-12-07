@@ -619,3 +619,9 @@ body:has(.hx-acts a[href*="presupuesto"],.phx-foot a[href*="presupuesto"]) .hd:n
    Se ajustan huecos y tamaño de los logos para que todo quepa (Sergi Pique - 2026-12-07) */
 @media (max-width:480px){.hd .w{gap:10px}}
 @media (max-width:420px){.brand{gap:8px}.brand-cx img{height:16px}.brand-sep{height:16px}.brand .logo{font-size:14.5px}}
+/* Barra de secciones que repite los accesos de la cabecera: fuera del flujo, escondida arriba y visible al bajar (Sergi Pique - 2026-12-07) */
+html .secnav.sn-flota,html[data-paleta] .secnav.sn-flota{position:fixed;left:0;right:0;top:78px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .35s var(--ease,ease),visibility .3s,top .25s}
+html .secnav.sn-flota.sn-vis,html[data-paleta] .secnav.sn-flota.sn-vis{opacity:1;visibility:visible;transform:none}
+html body:has(.hd.away) .secnav.sn-flota{top:0}
+@media (max-width:900px){html .secnav.sn-flota,html[data-paleta] .secnav.sn-flota{top:70px}html body:has(.hd.away) .secnav.sn-flota{top:0}}
+@media (prefers-reduced-motion:reduce){html .secnav.sn-flota{transition:none}}

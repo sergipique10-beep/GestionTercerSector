@@ -529,6 +529,20 @@
     es.forEach(function (e) { if (e.isIntersecting) { mark(e.target.id); } });
   }, { rootMargin: '-40% 0px -55% 0px' });
   Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  // Si la cabecera de la página ya tiene los mismos accesos, la barra no se repite debajo: aparece fija arriba
+  // cuando esos accesos salen de la pantalla, para tenerlos siempre a mano al bajar (Sergi Pique - 2026-12-07)
+  var hero = document.querySelector('.phx, .ph, .hx');
+  var dup = hero && links.length && links.every(function (a) { return hero.querySelector('a[href="' + a.getAttribute('href') + '"]'); });
+  if (dup) {
+    var chips = hero.querySelector('a[href="' + links[0].getAttribute('href') + '"]').parentNode;
+    nav.classList.add('sn-flota');
+    new IntersectionObserver(function (es) {
+      var fuera = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+      nav.classList.toggle('sn-vis', fuera);
+      if (fuera) { nav.removeAttribute('inert'); } else { nav.setAttribute('inert', ''); }
+    }, { threshold: 0 }).observe(chips);
+    nav.setAttribute('inert', '');
+  }
 })();
 
 /* Fichas de servicio: foco que sigue al cursor en las tarjetas oscuras (Sergi Pique - 2026-11-24) */
