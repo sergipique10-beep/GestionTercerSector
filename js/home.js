@@ -43,7 +43,6 @@
   var chip = document.getElementById('chip');
   if (chip) {
     var FORMAS = [
-      { n: 'Gestión Tercer Sector', d: 'Gestión y digitalización para entidades', k: 'chip', u: 'servicios.html' },
       { n: 'Jurídico', d: 'Estatutos, contratos y trámites', k: 'doc', u: 'servicio-juridico.html' },
       { n: 'Económico y fiscal', d: 'Cuentas, impuestos y subvenciones', k: 'barras', u: 'servicio-economico-fiscal.html' },
       { n: 'Seguros', d: 'Responsabilidad civil y voluntariado', k: 'escudo', u: 'servicio-seguros.html' },
@@ -52,7 +51,8 @@
     ];
     var P = [], F = [], SAT = [], cur = 0, tk = 0, ct = 0, mx = -9999, my = -9999, cx = 0, cy = 0, Sz = 0, Wd = 0, Hd = 0, chipEnd = 6;
     var cap = document.querySelector('.hx-cap'), capN = cap && cap.querySelector('[data-chip="n"]'), capD = cap && cap.querySelector('[data-chip="d"]');
-    var COL = ['248,241,246', '196,242,29', '240,98,210', '248,241,246'];
+    // Solo los iconos de las áreas, sin el chip, en blanco para que se vean sobre la foto oscura (Sergi Pique - 2026-12-07)
+    var COL = ['255,255,255', '255,255,255', '255,255,255', '255,255,255'];
     var SCOL = ['240,98,210', '196,242,29', '248,241,246'];
     var chipPts = function () {
       var half = Sz / 2, step = Sz / (Sz < 300 ? 22 : 30), rad = Sz * 0.1, die = Sz * 0.24, pts = [];
@@ -106,6 +106,7 @@
     var buildSat = function (W, H) {
       SAT = [];
       var pins = F[0].filter(function (q) { return q[2] === 3; });
+      if (!pins.length) { chipEnd = 0; return; } // sin chip no hay patillas ni esferas
       var want = W < 560 ? 7 : 12, tries = 0;
       while (SAT.length < want && tries < 5000) {
         tries++;
@@ -139,7 +140,7 @@
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Sz);
       g.addColorStop(0, 'rgba(' + tinte('206,11,165') + ',.14)'); g.addColorStop(1, 'rgba(' + tinte('206,11,165') + ',0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      var isChip = cur === 0;
+      var isChip = FORMAS[cur].k === 'chip';
       if (!quiet) {
         tk += dt; ct += dt;
         if (tk > (isChip ? chipEnd : 3)) {
@@ -188,7 +189,7 @@
         }
         var base = p.extra ? 0.3 : (p.c === 3 ? 0.55 : 0.92);
         ctx.fillStyle = 'rgba(' + tinte(COL[p.c]) + ',' + base * p.a + ')';
-        ctx.fillRect(p.x - 1.3, p.y - 1.3, 2.6, 2.6);
+        ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
       }
       // Esferas
       for (var m = 0; m < SAT.length; m++) {
