@@ -118,13 +118,21 @@
   var hub = document.querySelector('.hubbar');
   if (hd) {
     var hubH = hub ? hub.offsetHeight : 0;
+    // Visible en todo el hero; pasado el hero se oculta al bajar y reaparece al subir (2026-12-02)
+    var hero = document.querySelector('.hx, .phx, .ph');
+    var lastY = window.scrollY || 0;
     var onS = function () {
       var y = window.scrollY || 0;
       hd.style.setProperty('--hdtop', Math.max(0, hubH - y) + 'px');
       hd.classList.toggle('flo', y > 80);
-      var pie = document.querySelector('.hp');
-      hd.classList.toggle('away', !!pie && pie.getBoundingClientRect().top < 100);
+      var heroEnd = hero ? hero.offsetTop + hero.offsetHeight - hd.offsetHeight : 80;
+      var dy = y - lastY;
+      if (y <= heroEnd || hd.contains(document.activeElement)) { hd.classList.remove('away'); }
+      else if (dy > 4) { hd.classList.add('away'); }
+      else if (dy < -4) { hd.classList.remove('away'); }
+      if (Math.abs(dy) > 4 || y <= heroEnd) { lastY = y; }
     };
+    hd.addEventListener('focusin', function () { hd.classList.remove('away'); });
     onS();
     window.addEventListener('scroll', onS, { passive: true });
   }
@@ -232,6 +240,9 @@
   var W = 0, H = 0, DPR = 1, G = 56, cols = 0, rows = 0;
   var traces = [], pulses = [], mx = -999, my = -999, raf = 0, visible = true;
   var rnd = function (a, b) { return a + Math.random() * (b - a); };
+  // Paleta Lima: el magenta del pie pasa a verde lima (2026-12-02)
+  var acento = function () { return document.documentElement.getAttribute('data-paleta') === 'lima' ? '196,242,29' : '240,98,210'; };
+  document.addEventListener('gts:paleta', function () { build(); });
 
   // Pistas ortogonales con algún giro, como en una placa
   var build = function () {
@@ -265,13 +276,13 @@
     for (var i = 0; i < cols; i++) { for (var j = 0; j < rows; j++) { bctx.fillRect(i * G + G / 2 - 0.75, j * G + G / 2 - 0.75, 1.5, 1.5); } }
     bctx.lineWidth = 1; bctx.lineJoin = 'round';
     traces.forEach(function (tr) {
-      bctx.strokeStyle = 'rgba(240,98,210,.13)';
+      bctx.strokeStyle = 'rgba(' + acento() + ',.13)';
       bctx.beginPath(); bctx.moveTo(tr[0][0], tr[0][1]);
       tr.forEach(function (p) { bctx.lineTo(p[0], p[1]); });
       bctx.stroke();
       [tr[0], tr[tr.length - 1]].forEach(function (p) {
         bctx.beginPath(); bctx.arc(p[0], p[1], 3, 0, Math.PI * 2);
-        bctx.strokeStyle = 'rgba(240,98,210,.32)'; bctx.stroke();
+        bctx.strokeStyle = 'rgba(' + acento() + ',.32)'; bctx.stroke();
       });
     });
     pulses = [];
@@ -302,7 +313,7 @@
     // Halo del cursor: ilumina las pistas cercanas
     if (mx > -900) {
       var g = ctx.createRadialGradient(mx, my, 0, mx, my, 220);
-      g.addColorStop(0, 'rgba(240,98,210,.12)'); g.addColorStop(1, 'rgba(240,98,210,0)');
+      g.addColorStop(0, 'rgba(' + acento() + ',.12)'); g.addColorStop(1, 'rgba(' + acento() + ',0)');
       ctx.fillStyle = g; ctx.fillRect(mx - 220, my - 220, 440, 440);
     }
     if (pulses.length < Math.max(8, traces.length / 4) && Math.random() < 0.25) { spawn(); }
@@ -311,7 +322,7 @@
       p.d += p.v * dt;
       var head = at(p, Math.min(p.d, p.total));
       var near = mx > -900 ? Math.max(0, 1 - Math.hypot(head[0] - mx, head[1] - my) / 240) : 0;
-      var col = p.mag ? '240,98,210' : '196,242,29';
+      var col = p.mag ? acento() : '196,242,29';
       var tail = 46;
       for (var s = 0; s < 8; s++) {
         var a = at(p, Math.max(0, Math.min(p.d, p.total) - tail * s / 8));
@@ -486,7 +497,7 @@
       ctx.fillStyle = c.v > 0.02 ? 'rgba(' + MAG + ',' + (0.25 + 0.75 * c.v) + ')' : 'rgba(' + INK + ',.06)';
       ctx.fillRect(c.x - c.s / 2, c.y - c.s / 2, c.s, c.s);
     });
-    ctx.font = '600 ' + Math.max(10, C.s * 0.07) + 'px Archivo, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(' + INK + ',.55)';
+    ctx.font = '600 ' + Math.max(10, C.s * 0.07) + 'px "Archivo Expanded", sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(' + INK + ',.55)';
     ctx.fillText('GTS', C.cx, C.cy + h - C.s * 0.06);
   };
   var raf = 0, last = 0, vis = false;
@@ -642,4 +653,130 @@
   function fit(){h.style.setProperty('--phx-foot',(h.getBoundingClientRect().bottom-ft.getBoundingClientRect().top)+'px');}
   fit();addEventListener('resize',fit);addEventListener('load',fit);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+
+/* Órbita: encoge el texto del círculo central hasta que cabe en el cuadrado inscrito, para que nunca rebase el círculo (2026-12-02) */
+(function () {
+  'use strict';
+  document.querySelectorAll('.orbit .core').forEach(function (core) {
+    var b = core.querySelector('b'), sp = core.querySelector('span');
+    if (!sp) { return; }
+    var fit = function () {
+      if (getComputedStyle(core).display === 'none') { return; }
+      var cs = getComputedStyle(core);
+      var avail = core.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var s = 1;
+      core.style.setProperty('--cs', s);
+      var used = function () { return (b ? b.offsetHeight : 0) + sp.offsetHeight + parseFloat(getComputedStyle(sp).marginTop); };
+      while (s > 0.5 && used() > avail) { s -= 0.04; core.style.setProperty('--cs', s.toFixed(2)); }
+    };
+    new MutationObserver(fit).observe(sp, { childList: true, characterData: true, subtree: true });
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
+    fit();
+  });
+})();
+
+/* Selector «Modo»: paletas de color. El <head> ya pone data-paleta antes de pintar (desde ?paleta= o localStorage);
+   aquí se monta el desplegable en la cabecera y las muestras al pie del menú móvil. Los colores de cada paleta
+   están en css/modos.css (generado con tools/paletas.mjs) y css/modos-ajustes.css (2026-12-02) */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var hdw = document.querySelector('.hd .w');
+  if (!hdw) { return; }
+  var PALETAS = [
+    { id: 'gts', grupo: 'Oscuros', nombre: 'Gestión Tercer Sector', desc: 'La paleta de siempre. Negro ciruela, magenta y lima, con secciones en hueso.', c: ['#0D0A0D', '#F8F1F6', '#CE0BA5', '#C4F21D'] },
+    { id: 'bosque', grupo: 'Oscuros', nombre: 'Bosque', desc: 'Casi negro verdoso, lima y magenta.', c: ['#0B1510', '#F1F5EE', '#C4F21D', '#CE0BA5'] },
+    { id: 'verde', grupo: 'Oscuros', nombre: 'Verde marca', desc: 'Fondo en el verde oscuro oficial, lima protagonista.', c: ['#1C3E2B', '#FFFFFF', '#C4F21D', '#E24BC4'] },
+    { id: 'papel', grupo: 'Claros', nombre: 'Papel', desc: 'Crema suave, texto verde oscuro, botones y enlaces en magenta.', c: ['#F7F6EF', '#1C3E2B', '#CE0BA5', '#C4F21D'] },
+    { id: 'lima', grupo: 'Claros', nombre: 'Lima', desc: 'Blanco con franjas lima, como los posts de redes.', c: ['#FFFFFF', '#12261A', '#CE0BA5', '#C4F21D'] },
+    { id: 'magenta', grupo: 'Claros', nombre: 'Magenta suave', desc: 'Blanco con tintes magenta y acentos lima.', c: ['#FFFFFF', '#1E1620', '#CE0BA5', '#FBEEF8'] }
+  ];
+  var porId = function (id) { return PALETAS.filter(function (p) { return p.id === id; })[0] || PALETAS[0]; };
+
+  // Botón y desplegable en la cabecera, junto al área de usuario
+  var box = document.createElement('div');
+  box.className = 'modo';
+  box.innerHTML = '<button class="modo-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="modoMenu">' +
+    '<span class="modo-sw" aria-hidden="true"><i></i><i></i><i></i></span><span class="modo-lbl">Modo</span><span class="modo-chev" aria-hidden="true"></span></button>' +
+    '<div class="modo-menu" id="modoMenu" role="menu" aria-label="Paleta de colores"></div>';
+  var ancla = hdw.querySelector('.mnav') || hdw.querySelector('.btn');
+  hdw.insertBefore(box, ancla);
+  var btn = box.querySelector('.modo-btn'), menu = box.querySelector('.modo-menu'), items = [], mms = [];
+
+  var pon = function (id, guardar) {
+    var p = porId(id);
+    root.setAttribute('data-paleta', p.id);
+    items.forEach(function (b) { b.setAttribute('aria-checked', b.dataset.paleta === p.id ? 'true' : 'false'); });
+    mms.forEach(function (b) { var on = b.dataset.paleta === p.id; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    var sw = btn.querySelectorAll('.modo-sw i');
+    sw[0].style.background = p.c[0]; sw[1].style.background = p.c[2]; sw[2].style.background = p.c[3];
+    btn.setAttribute('aria-label', 'Modo de color: ' + p.nombre + '. Cambiar paleta');
+    if (guardar) { try { localStorage.setItem('gts-paleta', p.id); } catch (e) {} }
+    document.dispatchEvent(new CustomEvent('gts:paleta', { detail: { id: p.id } }));
+  };
+  var abre = function () {
+    box.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+    var cur = menu.querySelector('[aria-checked="true"]') || items[0];
+    setTimeout(function () { if (cur) { cur.focus(); } }, 30);
+  };
+  var cierra = function (foco) {
+    if (!box.classList.contains('open')) { return; }
+    box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+    if (foco) { btn.focus(); }
+  };
+
+  ['Oscuros', 'Claros'].forEach(function (g) {
+    var h = document.createElement('div');
+    h.className = 'modo-group'; h.setAttribute('role', 'presentation'); h.textContent = g;
+    menu.appendChild(h);
+    PALETAS.filter(function (p) { return p.grupo === g; }).forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'modo-item'; b.tabIndex = -1; b.dataset.paleta = p.id;
+      b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', 'false');
+      b.innerHTML = '<span class="modo-tile" aria-hidden="true" style="background:' + p.c[0] + '"><span style="background:' + p.c[1] + '"></span><span style="background:' + p.c[1] + '"></span><i style="background:' + p.c[2] + '"></i></span>' +
+        '<span><b>' + p.nombre + '</b><small>' + (p.id === 'gts' ? 'Predeterminada. ' : '') + p.desc + '</small></span><span class="modo-ok" aria-hidden="true">✓</span>';
+      b.addEventListener('click', function () { pon(p.id, true); cierra(true); });
+      menu.appendChild(b); items.push(b);
+    });
+  });
+
+  // Muestras al pie del menú móvil (radiogroup)
+  var mnavp = hdw.querySelector('.mnav-p');
+  if (mnavp) {
+    var fila = document.createElement('div');
+    fila.className = 'mnav-modo';
+    fila.innerHTML = '<span id="mnavModoLbl">Modo</span><div role="radiogroup" aria-labelledby="mnavModoLbl"></div>';
+    var grupo = fila.querySelector('div');
+    PALETAS.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mm-sw'; b.dataset.paleta = p.id;
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false'); b.setAttribute('aria-label', p.nombre);
+      b.innerHTML = '<span aria-hidden="true" style="background:' + p.c[0] + '"><i style="background:' + p.c[2] + '"></i></span>';
+      b.addEventListener('click', function () { pon(p.id, true); });
+      grupo.appendChild(b); mms.push(b);
+    });
+    grupo.addEventListener('keydown', function (e) {
+      var i = mms.indexOf(document.activeElement), n = mms.length, j = -1;
+      if (i < 0) { return; }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { j = (i + 1) % n; } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { j = (i - 1 + n) % n; }
+      if (j < 0) { return; }
+      e.preventDefault(); mms[j].click(); mms[j].focus();
+    });
+    mnavp.appendChild(fila);
+  }
+
+  btn.addEventListener('click', function () { if (box.classList.contains('open')) { cierra(false); } else { abre(); } });
+  menu.addEventListener('keydown', function (e) {
+    var i = items.indexOf(document.activeElement), n = items.length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % n].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + n) % n].focus(); }
+    else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+    else if (e.key === 'End') { e.preventDefault(); items[n - 1].focus(); }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cierra(true); }
+    else if (e.key === 'Tab') { cierra(false); }
+  });
+  document.addEventListener('click', function (e) { if (!box.contains(e.target)) { cierra(false); } });
+  pon(root.getAttribute('data-paleta') || 'gts', false);
 })();

@@ -1,7 +1,11 @@
-/* Fuentes alojadas en la propia maqueta (Fontsource, licencia OFL): Archivo variable con anchura y peso, Instrument Serif y JetBrains Mono (Sergi Pique - 2026-11-23) */
-@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../fonts/archivo-latin-standard-normal.woff2) format('woff2-variations'),url(../fonts/archivo-latin-standard-normal.woff2) format('woff2')}
-@font-face{font-family:'Archivo';font-style:italic;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../fonts/archivo-latin-standard-italic.woff2) format('woff2-variations'),url(../fonts/archivo-latin-standard-italic.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-display:swap;font-weight:400;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+/* Fuentes alojadas en la propia maqueta (Fontsource, licencia OFL): Archivo Expanded, Montserrat y JetBrains Mono (Sergi Pique - 2026-11-23) */
+/* Archivo Expanded: la Archivo variable fijada a su anchura máxima (125 %), para títulos, menús, botones y acentos en cursiva */
+@font-face{font-family:'Archivo Expanded';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:125%;src:url(../fonts/archivo-latin-standard-normal.woff2) format('woff2-variations'),url(../fonts/archivo-latin-standard-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Expanded';font-style:italic;font-display:swap;font-weight:100 900;font-stretch:125%;src:url(../fonts/archivo-latin-standard-italic.woff2) format('woff2-variations'),url(../fonts/archivo-latin-standard-italic.woff2) format('woff2')}
+/* Montserrat: solo para los párrafos de texto */
+@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/montserrat-latin-wght-normal.woff2) format('woff2-variations'),url(../fonts/montserrat-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:italic;font-display:swap;font-weight:100 900;src:url(../fonts/montserrat-latin-wght-italic.woff2) format('woff2-variations'),url(../fonts/montserrat-latin-wght-italic.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:400;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:500;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+/* Archivo a anchura normal: solo para el logotipo de la barra de navegación, que se mantiene como estaba (2026-12-02) */
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(../fonts/archivo-latin-standard-normal.woff2) format('woff2-variations'),url(../fonts/archivo-latin-standard-normal.woff2) format('woff2')}

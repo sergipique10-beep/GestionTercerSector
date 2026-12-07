@@ -1,5 +1,5 @@
 /* Pie del HUB Conecta+ adaptado a Gestión Tercer Sector · cabe en una pantalla (Sergi Pique - 2026-11-23) */
-.hp{position:relative;height:900px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:#0d1f14;color:#f1f5ee;font-family:'Archivo',system-ui,sans-serif}
+.hp{position:relative;height:900px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:#0d1f14;color:#f1f5ee;font-family:'Archivo Expanded',system-ui,sans-serif}
 .hp .w{max-width:1440px;margin:0 auto;padding-left:clamp(20px,3.5vw,52px);padding-right:clamp(20px,3.5vw,52px);box-sizing:border-box;width:100%}
 .hp-bg{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 38%,#173a24 0%,rgba(13,31,20,0) 70%),radial-gradient(40% 40% at 85% 90%,rgba(180,9,143,.16) 0%,rgba(13,31,20,0) 70%),#0a1910}
 /* Fondo tecnológico: placa de circuito con pulsos de datos (Sergi Pique - 2026-11-23) */
@@ -8,7 +8,7 @@
 .hp>*{position:relative;z-index:1}
 .hp>.hp-bg{position:absolute;z-index:0}
 .hp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hp-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;font:600 12px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#dfe6dc}
+.hp-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;font:600 12px 'Archivo Expanded',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#dfe6dc}
 .hp-brand{display:inline-flex;align-items:center;gap:10px}
 .hp-dots{display:inline-grid;grid-template-columns:repeat(2,6px);gap:2px}
 .hp-dots i{width:6px;height:6px;border-radius:50%;background:#c4f21d}
@@ -23,32 +23,32 @@
 @keyframes hpping{to{box-shadow:0 0 0 10px rgba(196,242,29,0)}}
 .hp-cta{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:8px;padding-bottom:28px}
 .hp-kick{margin:0 0 6px;font-size:17px;color:#f1f5ee}
-.hp-h{margin:0;font:400 clamp(72px,10vw,148px)/.95 'Instrument Serif',serif;letter-spacing:-.02em;color:#fff}
+.hp-h{margin:0;font:italic 400 clamp(52px,7.2vw,108px)/.98 var(--accent);letter-spacing:-.02em;color:#fff}
 .hp-h em{color:#c4f21d}
 .hp-acts{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.hp-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#c4f21d;color:#12261a;text-decoration:none;font:600 16px 'Archivo',sans-serif;transition:transform .35s cubic-bezier(.16,1,.3,1),background .2s}
+.hp-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:#c4f21d;color:#12261a;text-decoration:none;font:600 16px 'Archivo Expanded',sans-serif;transition:transform .35s cubic-bezier(.16,1,.3,1),background .2s}
 .hp-btn:hover{transform:translateY(-2px);background:#d6ff3d;color:#12261a}
-.hp-mail{color:#fff;text-decoration:none;font:600 16px 'Archivo',sans-serif}
+.hp-mail{color:#fff;text-decoration:none;font:600 16px 'Archivo Expanded',sans-serif}
 .hp-mail:hover{color:#c4f21d}
 .hp-panel{margin:0 clamp(10px,1.4vw,20px);padding:26px clamp(20px,2.4vw,32px) 0;border-radius:22px 22px 0 0;background:rgba(17,40,26,.88);border:1px solid rgba(241,245,238,.08);border-bottom:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .hp-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:28px}
-.hp-logo{display:inline-block;font:700 26px 'Archivo',sans-serif;color:#f1f5ee;text-decoration:none;letter-spacing:-.01em}
+.hp-logo{display:inline-block;font:700 26px 'Archivo Expanded',sans-serif;color:#f1f5ee;text-decoration:none;letter-spacing:-.01em}
 .hp-logo span{color:#c4f21d}
 .hp-claim{margin:10px 0 10px;max-width:300px;font-size:13.5px;line-height:1.5;color:#c9d4cc}
-.hp-tel{margin:0;font:600 15px 'Archivo',sans-serif}
+.hp-tel{margin:0;font:600 15px 'Archivo Expanded',sans-serif}
 .hp-tel a{color:#fff;text-decoration:none}
-.hp-sedes{margin:4px 0 0;font:600 14px 'Archivo',sans-serif;color:#f1f5ee}
-.hp-h4{margin:0 0 10px;font:600 12px 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#aebcb2}
+.hp-sedes{margin:4px 0 0;font:600 14px 'Archivo Expanded',sans-serif;color:#f1f5ee}
+.hp-h4{margin:0 0 10px;font:600 12px 'Archivo Expanded',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#aebcb2}
 .hp nav a{display:block;padding:4px 0;color:#f1f5ee;text-decoration:none;font-size:15px}
 .hp nav a:hover{color:#c4f21d}
 .hp-news{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(241,245,238,.3);padding-bottom:6px}
-.hp-news input{flex:1 1 auto;min-width:0;min-height:40px;border:0;background:transparent;color:#fff;font:400 15px 'Archivo',sans-serif}
+.hp-news input{flex:1 1 auto;min-width:0;min-height:40px;border:0;background:transparent;color:#fff;font:400 15px 'Archivo Expanded',sans-serif}
 .hp-news input::placeholder{color:#aebcb2}
-.hp-news button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#c4f21d;color:#12261a;font:600 18px 'Archivo',sans-serif;cursor:pointer}
+.hp-news button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#c4f21d;color:#12261a;font:600 18px 'Archivo Expanded',sans-serif;cursor:pointer}
 .hp-fine{margin:8px 0 10px;font-size:12px;color:#aebcb2}
 .hp-fine a{color:#f1f5ee}
 .hp-sellos{display:flex;flex-wrap:wrap;gap:6px}
-.hp-sello{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border:1px solid rgba(241,245,238,.28);border-radius:999px;font:600 11px 'Archivo',sans-serif;color:#dfe6dc}
+.hp-sello{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border:1px solid rgba(241,245,238,.28);border-radius:999px;font:600 11px 'Archivo Expanded',sans-serif;color:#dfe6dc}
 .hp-legal{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px;padding:14px 0 16px;border-top:1px solid rgba(241,245,238,.14);font-size:12.5px;color:#c9d4cc}
 .hp-ll{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .hp-ll a{color:#c9d4cc;text-decoration:none}
@@ -67,12 +67,12 @@
 /* Tarjeta del pie como en Conecta+ y alto de una pantalla en cualquier portátil (Sergi Pique - 2026-11-23) */
 .hp{height:auto;min-height:100svh}
 .hp-cta{padding-top:clamp(8px,2vh,24px);padding-bottom:clamp(18px,4vh,40px)}
-.hp-h{font-size:clamp(64px,min(10vw,15vh),148px)}
+.hp-h{font-size:clamp(46px,min(7.2vw,11vh),108px)}
 .hp-panel{margin:0 clamp(12px,1.7vw,24px) clamp(12px,1.7vw,24px);padding:clamp(24px,3.4vh,36px) clamp(22px,2.6vw,36px) 12px;border-radius:28px;background:rgba(8,6,8,.58);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
 .hp-legal{margin-top:clamp(14px,2.4vh,24px)}
 .hp-up{position:relative;width:64px;height:64px;margin-left:10px;border:0 !important;background:none !important;color:#f8f1f6}
 .hp-ring{position:absolute;inset:0;width:100%;height:100%;animation:hpspin 14s linear infinite}
-.hp-ring text{font:600 9.5px 'Archivo',sans-serif;letter-spacing:.22em;fill:currentColor}
+.hp-ring text{font:600 9.5px 'Archivo Expanded',sans-serif;letter-spacing:.22em;fill:currentColor}
 .hp-arr{position:absolute;inset:14px;border-radius:50%;border:1px solid rgba(248,241,246,.3);display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s,border-color .3s}
 .hp-up:hover .hp-arr{background:var(--mag,#c4f21d);color:#080608;border-color:transparent}
 @keyframes hpspin{to{transform:rotate(360deg)}}

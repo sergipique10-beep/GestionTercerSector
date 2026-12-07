@@ -6,6 +6,10 @@
   var hub = document.querySelector('.hubbar');
   if (hub) { document.documentElement.style.setProperty('--hub', hub.offsetHeight + 'px'); }
   requestAnimationFrame(function () { document.body.classList.add('ready'); });
+  // Paleta Lima: el magenta de la animación del hero pasa a verde lima (2026-12-02)
+  var raizDoc = document.documentElement;
+  var tinte = function (c) { return raizDoc.getAttribute('data-paleta') === 'lima' && (c === '240,98,210' || c === '206,11,165') ? '196,242,29' : c; };
+  document.addEventListener('gts:paleta', function () { if (quiet) { window.dispatchEvent(new Event('resize')); } });
 
   // Utilidad: canvas nítido que se pausa fuera de pantalla
   function stage(cv, draw, opts) {
@@ -133,7 +137,7 @@
     stage(chip, function (ctx, W, H, dt, t) {
       ctx.clearRect(0, 0, W, H);
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Sz);
-      g.addColorStop(0, 'rgba(206,11,165,.14)'); g.addColorStop(1, 'rgba(206,11,165,0)');
+      g.addColorStop(0, 'rgba(' + tinte('206,11,165') + ',.14)'); g.addColorStop(1, 'rgba(' + tinte('206,11,165') + ',0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       var isChip = cur === 0;
       if (!quiet) {
@@ -147,9 +151,9 @@
       // Barrido de montaje: un marco magenta que se abre del núcleo al borde del chip
       if (isChip && T > 0.4 && T < 2) {
         var q = Math.min(1, (T - 0.4) / 1.2), hs = Sz * (0.24 + 0.26 * q), al = (1 - q) * 0.7;
-        ctx.strokeStyle = 'rgba(240,98,210,' + al + ')'; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(' + tinte('240,98,210') + ',' + al + ')'; ctx.lineWidth = 1.5;
         ctx.strokeRect(cx - hs, cy - hs, hs * 2, hs * 2);
-        ctx.fillStyle = 'rgba(206,11,165,' + al * 0.12 + ')'; ctx.fillRect(cx - hs, cy - hs, hs * 2, hs * 2);
+        ctx.fillStyle = 'rgba(' + tinte('206,11,165') + ',' + al * 0.12 + ')'; ctx.fillRect(cx - hs, cy - hs, hs * 2, hs * 2);
       }
       // Líneas de las esferas conectadas, con un pulso que viaja hacia el chip
       for (var j = 0; j < SAT.length; j++) {
@@ -161,11 +165,11 @@
         if (s.k > 0.01 && s.v > 0.01) {
           var sx = s.x + Math.sin(t * 0.8 + s.ph) * 3, sy = s.y + Math.cos(t * 0.7 + s.ph) * 3;
           var ex = sx + (s.tx - sx) * s.k, ey = sy + (s.ty - sy) * s.k;
-          ctx.strokeStyle = 'rgba(' + s.col + ',' + 0.32 * s.v + ')'; ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(' + tinte(s.col) + ',' + 0.32 * s.v + ')'; ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
           if (s.k > 0.97) {
             var f = (t * 0.55 + s.ph) % 1;
-            ctx.fillStyle = 'rgba(' + s.col + ',' + 0.95 * s.v + ')';
+            ctx.fillStyle = 'rgba(' + tinte(s.col) + ',' + 0.95 * s.v + ')';
             ctx.beginPath(); ctx.arc(sx + (s.tx - sx) * f, sy + (s.ty - sy) * f, 1.8, 0, 6.28); ctx.fill();
           }
         }
@@ -183,7 +187,7 @@
           p.a += ((live ? 1 : 0.14) - p.a) * Math.min(1, dt * 5);
         }
         var base = p.extra ? 0.3 : (p.c === 3 ? 0.55 : 0.92);
-        ctx.fillStyle = 'rgba(' + COL[p.c] + ',' + base * p.a + ')';
+        ctx.fillStyle = 'rgba(' + tinte(COL[p.c]) + ',' + base * p.a + ')';
         ctx.fillRect(p.x - 1.3, p.y - 1.3, 2.6, 2.6);
       }
       // Esferas
@@ -193,11 +197,11 @@
         var ox = o.x + Math.sin(t * 0.8 + o.ph) * 3, oy = o.y + Math.cos(t * 0.7 + o.ph) * 3, rr = o.r * (0.4 + 0.6 * o.v);
         var pulse = 0.5 + 0.5 * Math.sin(t * 2 + o.ph);
         var sg = ctx.createRadialGradient(ox - rr * 0.35, oy - rr * 0.35, rr * 0.1, ox, oy, rr * 2.6);
-        sg.addColorStop(0, 'rgba(' + o.col + ',' + 0.95 * o.v + ')');
-        sg.addColorStop(0.38, 'rgba(' + o.col + ',' + 0.55 * o.v + ')');
-        sg.addColorStop(1, 'rgba(' + o.col + ',0)');
+        sg.addColorStop(0, 'rgba(' + tinte(o.col) + ',' + 0.95 * o.v + ')');
+        sg.addColorStop(0.38, 'rgba(' + tinte(o.col) + ',' + 0.55 * o.v + ')');
+        sg.addColorStop(1, 'rgba(' + tinte(o.col) + ',0)');
         ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(ox, oy, rr * 2.6, 0, 6.28); ctx.fill();
-        if (o.k > 0.97) { ctx.strokeStyle = 'rgba(' + o.col + ',' + 0.28 * pulse * o.v + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ox, oy, rr * 2.2 + pulse * 5, 0, 6.28); ctx.stroke(); }
+        if (o.k > 0.97) { ctx.strokeStyle = 'rgba(' + tinte(o.col) + ',' + 0.28 * pulse * o.v + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(ox, oy, rr * 2.2 + pulse * 5, 0, 6.28); ctx.stroke(); }
       }
     }, { resize: build });
     var host = chip.parentNode;
@@ -279,7 +283,7 @@
         ctx.strokeStyle = 'rgba(240,98,210,' + (0.6 * (1 - pulse)) + ')'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(s.px, s.py, 6 + pulse * 18, 0, 6.28); ctx.stroke();
         ctx.fillStyle = '#f062d2'; ctx.beginPath(); ctx.arc(s.px, s.py, on ? 7 : 5, 0, 6.28); ctx.fill();
-        ctx.font = '600 ' + (W < 420 ? 11 : 13) + 'px Archivo, sans-serif';
+        ctx.font = '600 ' + (W < 420 ? 11 : 13) + 'px "Archivo Expanded", sans-serif';
         var lbl = s.n, tw = ctx.measureText(lbl).width, lx = s.px + 12, ly = s.py - 12;
         if (lx + tw + 16 > W) { lx = s.px - tw - 28; }
         ctx.fillStyle = on ? 'rgba(240,98,210,.95)' : 'rgba(13,10,13,.8)';
