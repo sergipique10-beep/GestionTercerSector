@@ -269,3 +269,5 @@ a.hx-cap:hover .hx-go{transform:translateX(3px)}
 .hx:has(.hx-foto) .hx-art{opacity:.45;mix-blend-mode:screen}
 @media (max-width:900px){.hx-foto img{object-position:58% 60%}.hx-foto::after{background:linear-gradient(0deg,rgba(13,10,13,.95) 0%,rgba(13,10,13,.55) 55%,rgba(13,10,13,.45) 100%)}}
 @media (prefers-reduced-motion:reduce){.hx-foto img{animation:none;transform:none}}
+/* Noticias de la portada: el espacio sobrante va a la fila del título, así categoría, fecha y título empiezan a la misma altura en las tres tarjetas (Sergi Pique - 2026-12-07) */
+.nb{grid-template-rows:auto auto 1fr}.nb-m,.nb h3{align-self:start}

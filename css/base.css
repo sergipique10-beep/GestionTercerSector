@@ -352,3 +352,5 @@ html.cx-lamas-llega::after{content:"gestióntercersector";position:fixed;left:50
 p,.list li,.fx-chk li,.cn-chk li,blockquote{font-family:var(--text)}
 /* La imagen de cabecera del artículo de Search Console trae un marco blanco de 19 px arriba y a la izquierda; se recorta al mostrarla (Sergi Pique - 2026-12-07) */
 img.img-borde{object-view-box:inset(2.2% 0 0 0.8%);object-fit:cover}
+/* Móvil: los títulos con tamaño fijo en línea (56 px) hacían salir palabras largas como «autodiagnóstico» por la derecha y aparecía scroll lateral (Sergi Pique - 2026-12-07) */
+@media (max-width:600px){.h2[style*="font-size"]{font-size:clamp(30px,9.5vw,44px) !important}.h1,.h2,h1,h2{overflow-wrap:break-word;hyphens:auto}}
